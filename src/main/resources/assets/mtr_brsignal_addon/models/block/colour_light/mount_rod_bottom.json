@@ -1,0 +1,322 @@
+{
+  "credit": "Original BR Signal Addon artwork; strict 1/64-block grid",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "steel_dark": "mtr_brsignal_addon:block/colour_light/steel_dark",
+    "particle": "mtr_brsignal_addon:block/colour_light/steel"
+  },
+  "elements": [
+    {
+      "name": "bottom_shoe",
+      "from": [
+        5.5,
+        0,
+        6.25
+      ],
+      "to": [
+        6,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        10,
+        0,
+        6.25
+      ],
+      "to": [
+        10.5,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        5.5,
+        0,
+        6.25
+      ],
+      "to": [
+        10.5,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        5.5,
+        0,
+        6.25
+      ],
+      "to": [
+        10.5,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        5.5,
+        0,
+        6.25
+      ],
+      "to": [
+        10.5,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        5.5,
+        0,
+        6.25
+      ],
+      "to": [
+        6,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        10,
+        0,
+        6.25
+      ],
+      "to": [
+        10.5,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        6,
+        0,
+        10
+      ],
+      "to": [
+        10,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        5.5,
+        0,
+        6.25
+      ],
+      "to": [
+        6,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        10,
+        0,
+        6.25
+      ],
+      "to": [
+        10.5,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "bottom_shoe",
+      "from": [
+        6,
+        0,
+        10
+      ],
+      "to": [
+        10,
+        0.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

@@ -25,7 +25,8 @@ MTR `immutablePath` is the physical source of truth. Requests describe the compl
 - `src/main/java/org/mtrbr/server/MovementGate.java`: runtime movement veto.
 - `src/main/java/org/mtrbr/server/SignalTopology.java`: persisted signal/node topology.
 - `src/main/java/org/mtrbr/web/DepotPathEditorService.java`: LINE path validation/rebuild.
-- `src/main/java/org/mtrbr/mixin/RenderSignalBaseMixin.java`: expanded native client node lookup.
+- `src/main/java/org/mtrbr/mixin/RenderSignalBaseMixin.java`: expanded native client node lookup and native signal renderer distance aligned with the addon.
+- `docs/colour-light-signals.md`: single-sided 1–4-aperture heads, mounting, exact dimensions, rendering and resource-authoring contracts. `ColourLightSignalBlock`, `ColourLightSignalRenderer`, `SignalSupportBlock` and `SignalConnections` implement the shared models and physical connection ports.
 - `src/main/java/org/mtrbr/server/ShuntSignalPolicy.java`: requires a bound position light and matching `shunt=` route. Passing an entry immediately permits the next one-Block request; consecutive shunts advance the window only after each node is passed. Passing an ordinary main-signal node restores normal lookahead. Removing the last device restores normal signalling. Preserve clearance publication checks on approach and at the exit.
 - `src/main/java/org/mtrbr/block/SpeedSignMount.java` and `render/SpeedSignRenderer.java`: decorative PSR/AWI signs. Signs have bottom/center/top mounts, arrows bottom/top only; all top mounts have full-height poles. Never change movement authority from these signs.
 - `src/main/java/org/mtrbr/data/WebTokenPermissionsSavedData.java`: UUID-based generation bans stored in the overworld. Bans survive restarts but do not revoke existing tokens; token and Web dispatch operations still require OP.
@@ -33,9 +34,11 @@ MTR `immutablePath` is the physical source of truth. Requests describe the compl
 
 ## Current release and resources
 
-The current build is 0.2.2 and uses network protocol 11. Minecraft 1.20.1, Forge 47.4.18 and MTR Forge 4.0.3 requirements are unchanged. Install the same addon build on server and clients. See `CHANGELOG.md` and `内容说明.md` for current behavior. `build_deploy_alpha4.ps1` is local-only and ignored; keep it on disk but out of commits.
+The current build is 0.2.3-dev.3 and uses network protocol 11. Minecraft 1.20.1, Forge 47.4.18 and MTR Forge 4.0.3 requirements are unchanged. Install the same addon build on server and clients. See `CHANGELOG.md` and `内容说明.md` for current behavior. `build_deploy_alpha4.ps1` is local-only and ignored; keep it on disk but out of commits.
 
 `tools/generate_speed_signs.py` uses the bundled Alte DIN 1451 Mittelschrift Regular font (OFL 1.1) and rewrites only speed-sign resources and `build/previews/speed_signs.png`. `tools/check_speed_signs.py` needs Pillow. Do not regenerate unrelated hand-edited LED or position-light source models to prepare a release.
+
+`tools/generate_colour_light_signals.py` owns only the new colour-light family. Models use a strict 0.25 model-unit grid. Preserve the original flat automatic mast cap and use it for embedded post tops; do not replace the independent manual cap. Post visual displacement does not move collision bounds. Sign adaptation changes only rod texture, preserving artwork, rod height and fittings. Arrow debug-tool right-click cycles both heights and both materials in four states. Adjacent parallel rods have no horizontal links; beam connections require matching physical ports. See the colour-light resource and installation checks before regenerating this family.
 
 All previews belong in `build/previews/`. Restore the eight indicator sheets with `python tools/preview_indicators.py`; call `preview()` from `tools/check_position_light_signals.py` to render the position lights without regenerating authored models. Avoid `gradlew clean` when previews must be retained: it deletes the whole build directory. Preview generator scripts belong in `tools/`, not `build/`.
 

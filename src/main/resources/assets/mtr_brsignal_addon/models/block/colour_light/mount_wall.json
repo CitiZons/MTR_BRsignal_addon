@@ -1,0 +1,539 @@
+{
+  "credit": "Original BR Signal Addon artwork; strict 1/64-block grid",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "steel": "mtr_brsignal_addon:block/colour_light/steel",
+    "steel_dark": "mtr_brsignal_addon:block/colour_light/steel_dark",
+    "particle": "mtr_brsignal_addon:block/colour_light/steel"
+  },
+  "elements": [
+    {
+      "name": "wall_plate",
+      "from": [
+        5,
+        2,
+        15
+      ],
+      "to": [
+        6.5,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        9.5,
+        2,
+        15
+      ],
+      "to": [
+        11,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6.5,
+        2,
+        15
+      ],
+      "to": [
+        9.5,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6.5,
+        4,
+        15
+      ],
+      "to": [
+        9.5,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6.5,
+        12,
+        15
+      ],
+      "to": [
+        9.5,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5,
+        2,
+        15
+      ],
+      "to": [
+        11,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5,
+        2,
+        15
+      ],
+      "to": [
+        11,
+        14,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5,
+        2,
+        15
+      ],
+      "to": [
+        11,
+        14,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5,
+        2,
+        15
+      ],
+      "to": [
+        11,
+        14,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5,
+        2,
+        15
+      ],
+      "to": [
+        11,
+        14,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "upper_standoff",
+      "from": [
+        6.5,
+        11,
+        11.25
+      ],
+      "to": [
+        9.5,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "upper_standoff",
+      "from": [
+        6.5,
+        11,
+        11.25
+      ],
+      "to": [
+        9.5,
+        12,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "upper_standoff",
+      "from": [
+        6.5,
+        11,
+        11.25
+      ],
+      "to": [
+        9.5,
+        12,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "upper_standoff",
+      "from": [
+        6.5,
+        11,
+        11.25
+      ],
+      "to": [
+        9.5,
+        12,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "upper_standoff",
+      "from": [
+        6.5,
+        11,
+        11.25
+      ],
+      "to": [
+        9.5,
+        12,
+        15
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_standoff",
+      "from": [
+        6.5,
+        3,
+        11.25
+      ],
+      "to": [
+        9.5,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_standoff",
+      "from": [
+        6.5,
+        3,
+        11.25
+      ],
+      "to": [
+        9.5,
+        4,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_standoff",
+      "from": [
+        6.5,
+        3,
+        11.25
+      ],
+      "to": [
+        9.5,
+        4,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_standoff",
+      "from": [
+        6.5,
+        3,
+        11.25
+      ],
+      "to": [
+        9.5,
+        4,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_standoff",
+      "from": [
+        6.5,
+        3,
+        11.25
+      ],
+      "to": [
+        9.5,
+        4,
+        15
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

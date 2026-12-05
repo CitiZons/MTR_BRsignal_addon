@@ -9,6 +9,7 @@ import org.mtr.mod.block.BlockSignalBase;
 import org.mtrbr.block.ColorLightIndicatorBlockEntity;
 import org.mtrbr.block.LedIndicatorBlockEntity;
 import org.mtrbr.block.RepeatingSignalBlockEntity;
+import org.mtrbr.api.SignalDeviceCatalog;
 
 /** Minimal server-side validation for privileged signal configuration packets. */
 final class PacketValidation {
@@ -23,7 +24,7 @@ final class PacketValidation {
 	}
 
 	static boolean isSignal(ServerLevel level, BlockPos position) {
-		return level.getBlockState(position).getBlock() instanceof BlockSignalBase
+		return SignalDeviceCatalog.isMainSignal(level.getBlockState(position))
 				&& level.getBlockEntity(position) instanceof BlockSignalBase.BlockEntityBase;
 	}
 

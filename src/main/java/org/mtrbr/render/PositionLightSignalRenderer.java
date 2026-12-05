@@ -20,6 +20,8 @@ import org.mtrbr.logic.SignalLogic;
 import java.util.*;
 
 public final class PositionLightSignalRenderer implements BlockEntityRenderer<PositionLightSignalBlockEntity> {
+    @Override public int getViewDistance() { return SignalFarRenderer.viewDistance(); }
+
     private static final Map<String, List<RepeatingSignalModel.Surface>> SURFACES = new HashMap<>();
     public PositionLightSignalRenderer(BlockEntityRendererProvider.Context context) {}
     public static void clearModelCache() { SURFACES.clear(); }
@@ -41,6 +43,7 @@ public final class PositionLightSignalRenderer implements BlockEntityRenderer<Po
     @Override
     public void render(PositionLightSignalBlockEntity entity, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
         final var state = entity.getBlockState();
+        ColourLightSignalRenderer.legacyAttachment(entity,SignalLogic.getIndicatorAngle(state),light);
         final boolean proceed = state.getValue(PositionLightSignalBlock.PROCEED);
         if (!proceed && IndicatorMount.isHanging(state)) return;
         final String display = proceed ? "proceed" : ((PositionLightSignalBlock) state.getBlock()).isYellow() ? "yellow" : "red";

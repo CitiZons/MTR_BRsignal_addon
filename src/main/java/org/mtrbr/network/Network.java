@@ -40,5 +40,12 @@ public final class Network {
 		CHANNEL.registerMessage(nextId++, SetSpeedSignPacket.class, SetSpeedSignPacket::encode, SetSpeedSignPacket::decode, SetSpeedSignPacket::handle);
 		CHANNEL.registerMessage(nextId++, OpenWebTokenPacket.class, OpenWebTokenPacket::encode, OpenWebTokenPacket::decode,
 				OpenWebTokenPacket::handle, java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT));
+		CHANNEL.registerMessage(nextId++, SetColourLightConfigurationPacket.class, SetColourLightConfigurationPacket::encode,
+				SetColourLightConfigurationPacket::decode, SetColourLightConfigurationPacket::handle,
+				java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));
+		CHANNEL.registerMessage(nextId++, SetSignalRodPacket.class, SetSignalRodPacket::encode, SetSignalRodPacket::decode,
+				SetSignalRodPacket::handle, java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(nextId++, CycleArrowSignPacket.class, CycleArrowSignPacket::encode, CycleArrowSignPacket::decode,
+                CycleArrowSignPacket::handle, java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));
 	}
 }

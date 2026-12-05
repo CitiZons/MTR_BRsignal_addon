@@ -21,6 +21,7 @@ public final class SpeedSignScreen extends Screen {
     private SpeedSignMount mount;
     private final Button[] mountButtons = new Button[SpeedSignMount.values().length];
     private Button save;
+    private boolean adaptedRod;
     private boolean doubleLine;
     private TextSignPoleMount poleMount = TextSignPoleMount.CENTER;
     private final Button[] poleButtons = new Button[3];
@@ -38,6 +39,7 @@ public final class SpeedSignScreen extends Screen {
         }
         SpeedSignBlock signBlock = (SpeedSignBlock) entity.getBlockState().getBlock();
         boolean textSign = signBlock.isTextSign();
+        adaptedRod=org.mtrbr.block.SignalRodMount.adapted(entity.getBlockState());
         if (textSign) poleMount = entity.getBlockState().getValue(SpeedSignBlock.TEXT_POLE);
         doubleLine = signBlock.isDoubleLine();
         String previousUpper = upper == null ? entity.text().upper() : upper.getValue();
@@ -66,10 +68,12 @@ public final class SpeedSignScreen extends Screen {
             int i=option.ordinal(); poleButtons[i]=addRenderableWidget(Button.builder(Component.translatable("screen.mtr_brsignal_addon.speed_sign.pole."+option.name().toLowerCase()), b -> { poleMount=option; for(int k=0;k<3;k++) poleButtons[k].active=k!=option.ordinal(); }).bounds(x+i*w/3,y+90,w/3-2,20).build());
             poleButtons[i].active = i != poleMount.ordinal();
         }
+        addRenderableWidget(Button.builder(rodLabel(),button->{adaptedRod=!adaptedRod;button.setMessage(rodLabel());})
+                .bounds(x,y+(textSign?114:90),w,20).build());
         save = addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> confirm())
-                .bounds(x, y + (textSign ? 122 : 98), (w - 8) / 2, 20).build());
+                .bounds(x, y + (textSign ? 142 : 118), (w - 8) / 2, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), button -> onClose())
-                .bounds(x + (w + 8) / 2, y + (textSign ? 122 : 98), (w - 8) / 2, 20).build());
+                .bounds(x + (w + 8) / 2, y + (textSign ? 142 : 118), (w - 8) / 2, 20).build());
         upper.setResponder(value -> validate());
         if (lower != null) lower.setResponder(value -> validate());
         validate();
@@ -77,6 +81,7 @@ public final class SpeedSignScreen extends Screen {
     }
 
     private static Component label(String key) { return Component.translatable("screen.mtr_brsignal_addon.speed_sign." + key); }
+    private Component rodLabel() { return Component.translatable("screen.mtr_brsignal_addon.rod."+(adaptedRod?"adapted":"original")); }
 
     private SpeedSignText validated() {
         SpeedSignBlock block = (SpeedSignBlock) minecraft.level.getBlockState(pos).getBlock();
@@ -97,6 +102,7 @@ public final class SpeedSignScreen extends Screen {
         SpeedSignText text = validated();
         if (text == null) return;
         Network.CHANNEL.sendToServer(new SetSpeedSignPacket(pos, text.upper(), text.lower(), mount, poleMount));
+        Network.CHANNEL.sendToServer(new org.mtrbr.network.SetSignalRodPacket(pos,adaptedRod));
         onClose();
     }
 

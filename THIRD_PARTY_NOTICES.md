@@ -110,3 +110,17 @@ licence.
 Source: https://github.com/be5invis/Sarasa-Gothic
 
 The Web UI bundles Sarasa Gothic CL (Simplified Chinese), HC (Hong Kong Traditional Chinese) and J (Japanese) regular fonts for its language modes. Sarasa Gothic is distributed under the SIL Open Font License, Version 1.1; the upstream license and notices apply.
+
+## British Colour-Light Signal References
+
+The colour-light heads and modular supports under
+`assets/mtr_brsignal_addon/models/block/colour_light/`, with their associated
+`textures/block/colour_light/` resources, are original project artwork.
+
+British signal appearance and construction vocabulary were referenced from:
+https://www.railsigns.uk/
+and Unipart Dorman's public technical-document catalogue.
+
+These sources are visual references; their photographs, drawings, models and
+textures are not redistributed. The user-supplied Chinese signal-image
+collection is supplementary reference only and is not packaged in the JAR.

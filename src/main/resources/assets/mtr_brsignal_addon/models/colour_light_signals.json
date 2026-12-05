@@ -1,0 +1,4113 @@
+{
+  "grid": 64,
+  "heads": [
+    {
+      "id": "colour_light_classic_1",
+      "style": "classic",
+      "aspects": 1,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        11.5,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_classic_1",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 6.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    },
+    {
+      "id": "colour_light_classic_2",
+      "style": "classic",
+      "aspects": 2,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        16.0,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_classic_2",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 5.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 1,
+          "x": 8,
+          "y": 10.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    },
+    {
+      "id": "colour_light_classic_3",
+      "style": "classic",
+      "aspects": 3,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        19.0,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_classic_3",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 4.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 1,
+          "x": 8,
+          "y": 9.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 2,
+          "x": 8,
+          "y": 14.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    },
+    {
+      "id": "colour_light_classic_4",
+      "style": "classic",
+      "aspects": 4,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        24.0,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_classic_4",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 4.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 1,
+          "x": 8,
+          "y": 9.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 2,
+          "x": 8,
+          "y": 14.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 3,
+          "x": 8,
+          "y": 19.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    },
+    {
+      "id": "colour_light_led_1",
+      "style": "led",
+      "aspects": 1,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        11.5,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_led_1",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 6.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    },
+    {
+      "id": "colour_light_led_2",
+      "style": "led",
+      "aspects": 2,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        16.0,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_led_2",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 5.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 1,
+          "x": 8,
+          "y": 10.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    },
+    {
+      "id": "colour_light_led_3",
+      "style": "led",
+      "aspects": 3,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        19.0,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_led_3",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 4.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 1,
+          "x": 8,
+          "y": 9.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 2,
+          "x": 8,
+          "y": 14.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    },
+    {
+      "id": "colour_light_led_4",
+      "style": "led",
+      "aspects": 4,
+      "bounds": [
+        4,
+        1.5,
+        3,
+        12,
+        24.0,
+        11.75
+      ],
+      "model": "mtr_brsignal_addon:block/colour_light/colour_light_led_4",
+      "lamps": [
+        {
+          "index": 0,
+          "x": 8,
+          "y": 4.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 1,
+          "x": 8,
+          "y": 9.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 2,
+          "x": 8,
+          "y": 14.5,
+          "z": 5.75,
+          "size": 3.5
+        },
+        {
+          "index": 3,
+          "x": 8,
+          "y": 19.5,
+          "z": 5.75,
+          "size": 3.5
+        }
+      ]
+    }
+  ],
+  "supports": [
+    {
+      "id": "signal_mast",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast",
+      "bounds": [
+        6,
+        0,
+        6,
+        10,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_mast_base",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_base",
+      "bounds": [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    },
+    {
+      "id": "signal_mast_cap",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_cap",
+      "bounds": [
+        5.75,
+        0,
+        5.75,
+        10.25,
+        16,
+        10.25
+      ]
+    },
+    {
+      "id": "signal_mast_short",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_short",
+      "bounds": [
+        4.5,
+        0,
+        4.5,
+        11.5,
+        8,
+        11.5
+      ]
+    },
+    {
+      "id": "signal_arm_left",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_wall_bracket",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_hanger",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_hanger",
+      "bounds": [
+        4,
+        0,
+        4,
+        12,
+        16,
+        12
+      ]
+    },
+    {
+      "id": "signal_mast_auto",
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_auto",
+      "bounds": [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_0",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_0",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_1",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_1",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_2",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_2",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_3",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_3",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_4",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_4",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_5",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_5",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_6",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_6",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_7",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_7",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_8",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_8",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_9",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_9",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_10",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_10",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_11",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_11",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_12",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_12",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_13",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_13",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_14",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_14",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_15",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_15",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_16",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_16",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_17",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_17",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_18",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_18",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_19",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_19",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_20",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_20",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_21",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_21",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_22",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_22",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_23",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_23",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_24",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_24",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_25",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_25",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_26",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_26",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_27",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_27",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_28",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_28",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_29",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_29",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_30",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_30",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_31",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_31",
+      "bounds": [
+        0,
+        0,
+        0,
+        10,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_32",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_32",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_33",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_33",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_34",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_34",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_35",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_35",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_36",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_36",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_37",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_37",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_38",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_38",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_39",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_39",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_40",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_40",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_41",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_41",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_42",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_42",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_43",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_43",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_44",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_44",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_45",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_45",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_46",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_46",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_47",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_47",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_48",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_48",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_49",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_49",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_50",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_50",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_51",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_51",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_52",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_52",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_53",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_53",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_54",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_54",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_55",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_55",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_56",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_56",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_57",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_57",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_58",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_58",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_59",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_59",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_60",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_60",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_61",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_61",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_62",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_62",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_left_connections_63",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_left_connections_63",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_0",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_0",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_1",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_1",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_2",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_2",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_3",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_3",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_4",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_4",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_5",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_5",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_6",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_6",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_7",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_7",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_8",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_8",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_9",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_9",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_10",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_10",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_11",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_11",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_12",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_12",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_13",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_13",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_14",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_14",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_15",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_15",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_16",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_16",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_17",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_17",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_18",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_18",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_19",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_19",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_20",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_20",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_21",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_21",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_22",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_22",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_23",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_23",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_24",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_24",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_25",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_25",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_26",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_26",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_27",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_27",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_28",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_28",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_29",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_29",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_30",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_30",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_31",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_31",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_32",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_32",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_33",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_33",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_34",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_34",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_35",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_35",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_36",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_36",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_37",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_37",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_38",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_38",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_39",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_39",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_40",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_40",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_41",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_41",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_42",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_42",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_43",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_43",
+      "bounds": [
+        6,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_44",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_44",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_45",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_45",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_46",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_46",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_47",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_47",
+      "bounds": [
+        6,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_48",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_48",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_49",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_49",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_50",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_50",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_51",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_51",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_52",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_52",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_53",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_53",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_54",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_54",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_55",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_55",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_56",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_56",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_57",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_57",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_58",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_58",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_59",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_59",
+      "bounds": [
+        0,
+        0,
+        5.5,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_60",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_60",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_61",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_61",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_62",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_62",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_arm_right_connections_63",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_arm_right_connections_63",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_0",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_0",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_1",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_1",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_2",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_2",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_3",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_3",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_4",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_4",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_5",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_5",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_6",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_6",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_7",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_7",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_8",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_8",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_9",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_9",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_10",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_10",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_11",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_11",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_12",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_12",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_13",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_13",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_14",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_14",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_15",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_15",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_16",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_16",
+      "bounds": [
+        0,
+        2,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_17",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_17",
+      "bounds": [
+        0,
+        0,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_18",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_18",
+      "bounds": [
+        0,
+        2,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_19",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_19",
+      "bounds": [
+        0,
+        0,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_20",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_20",
+      "bounds": [
+        0,
+        2,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_21",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_21",
+      "bounds": [
+        0,
+        0,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_22",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_22",
+      "bounds": [
+        0,
+        2,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_23",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_23",
+      "bounds": [
+        0,
+        0,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_24",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_24",
+      "bounds": [
+        0,
+        2,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_25",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_25",
+      "bounds": [
+        0,
+        0,
+        6,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_26",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_26",
+      "bounds": [
+        0,
+        2,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_27",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_27",
+      "bounds": [
+        0,
+        0,
+        6,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_28",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_28",
+      "bounds": [
+        0,
+        2,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_29",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_29",
+      "bounds": [
+        0,
+        0,
+        0,
+        11.5,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_30",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_30",
+      "bounds": [
+        0,
+        2,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_31",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_31",
+      "bounds": [
+        0,
+        0,
+        0,
+        11.5,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_32",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_32",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_33",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_33",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_34",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_34",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_35",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_35",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_36",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_36",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_37",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_37",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_38",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_38",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_39",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_39",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_40",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_40",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_41",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_41",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_42",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_42",
+      "bounds": [
+        4.5,
+        2,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_43",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_43",
+      "bounds": [
+        4.5,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_44",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_44",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_45",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_45",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_46",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_46",
+      "bounds": [
+        4.5,
+        2,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_47",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_47",
+      "bounds": [
+        4.5,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_48",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_48",
+      "bounds": [
+        0,
+        2,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_49",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_49",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_50",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_50",
+      "bounds": [
+        0,
+        2,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_51",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_51",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_52",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_52",
+      "bounds": [
+        0,
+        2,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_53",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_53",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_54",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_54",
+      "bounds": [
+        0,
+        2,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_55",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_55",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_56",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_56",
+      "bounds": [
+        0,
+        2,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_57",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_57",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_58",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_58",
+      "bounds": [
+        0,
+        2,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_59",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_59",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_60",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_60",
+      "bounds": [
+        0,
+        2,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_61",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_61",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_62",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_62",
+      "bounds": [
+        0,
+        2,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_wall_bracket_connections_63",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_wall_bracket_connections_63",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_0",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_0",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_1",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_1",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_2",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_2",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_3",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_3",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_4",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_4",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_5",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_5",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_6",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_6",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_7",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_7",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_8",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_8",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_9",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_9",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_10",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_10",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_11",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_11",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_12",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_12",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_13",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_13",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_14",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_14",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_15",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_15",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_16",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_16",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_17",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_17",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_18",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_18",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_19",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_19",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_20",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_20",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_21",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_21",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_22",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_22",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_23",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_23",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_24",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_24",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_25",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_25",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_26",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_26",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_27",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_27",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_28",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_28",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_29",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_29",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_30",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_30",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_31",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_31",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_32",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_32",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_33",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_33",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_34",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_34",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_35",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_35",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_36",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_36",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_37",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_37",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_38",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_38",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_39",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_39",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_40",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_40",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_41",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_41",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_42",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_42",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_43",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_43",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_44",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_44",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_45",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_45",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_46",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_46",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_47",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_47",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_48",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_48",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_49",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_49",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_50",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_50",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_51",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_51",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_52",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_52",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_53",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_53",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_54",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_54",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_55",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_55",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_56",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_56",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_57",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_57",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_58",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_58",
+      "bounds": [
+        0,
+        6,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_59",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_59",
+      "bounds": [
+        0,
+        0,
+        6,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_60",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_60",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_61",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_61",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_62",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_62",
+      "bounds": [
+        0,
+        6,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_gantry_beam_connections_63",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_gantry_beam_connections_63",
+      "bounds": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "signal_mast_auto_single",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_auto_single",
+      "bounds": [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    },
+    {
+      "id": "signal_mast_auto_bottom",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_auto_bottom",
+      "bounds": [
+        3,
+        0,
+        3,
+        13,
+        16,
+        13
+      ]
+    },
+    {
+      "id": "signal_mast_auto_middle",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_auto_middle",
+      "bounds": [
+        6,
+        0,
+        6,
+        10,
+        16,
+        10
+      ]
+    },
+    {
+      "id": "signal_mast_auto_top",
+      "variant": true,
+      "model": "mtr_brsignal_addon:block/colour_light/signal_mast_auto_top",
+      "bounds": [
+        5.75,
+        0,
+        5.75,
+        10.25,
+        16,
+        10.25
+      ]
+    }
+  ],
+  "mounts": [
+    {
+      "id": "floor",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_floor",
+      "bounds": [
+        4,
+        0,
+        5,
+        12,
+        3.5,
+        12
+      ]
+    },
+    {
+      "id": "post",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_post",
+      "bounds": [
+        5.5,
+        0,
+        5.25,
+        10.5,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "wall",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_wall",
+      "bounds": [
+        5,
+        2,
+        11.25,
+        11,
+        14,
+        16
+      ]
+    },
+    {
+      "id": "left",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_left",
+      "bounds": [
+        0,
+        0,
+        6,
+        9.5,
+        11,
+        14
+      ]
+    },
+    {
+      "id": "right",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_right",
+      "bounds": [
+        6.5,
+        0,
+        6,
+        16,
+        11,
+        14
+      ]
+    },
+    {
+      "id": "hanging",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_hanging",
+      "bounds": [
+        4,
+        7,
+        11.25,
+        12,
+        16,
+        15
+      ]
+    },
+    {
+      "id": "gantry",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_gantry",
+      "bounds": [
+        5,
+        0,
+        6,
+        11,
+        4,
+        12
+      ]
+    },
+    {
+      "id": "legacy_post",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_legacy_post",
+      "bounds": [
+        5.5,
+        3,
+        5.5,
+        10.5,
+        9.75,
+        10.5
+      ]
+    },
+    {
+      "id": "legacy_hanging",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_legacy_hanging",
+      "bounds": [
+        5.5,
+        3,
+        5.5,
+        10.5,
+        9.75,
+        10.5
+      ]
+    },
+    {
+      "id": "speed_sign_bottom",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_speed_sign_bottom",
+      "bounds": [
+        5.25,
+        3,
+        6,
+        10.75,
+        4,
+        10.25
+      ]
+    },
+    {
+      "id": "speed_sign_center",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_speed_sign_center",
+      "bounds": [
+        5.25,
+        7,
+        6,
+        10.75,
+        8,
+        10.25
+      ]
+    },
+    {
+      "id": "speed_sign_top",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_speed_sign_top",
+      "bounds": [
+        5.25,
+        11,
+        6,
+        10.75,
+        12,
+        10.25
+      ]
+    },
+    {
+      "id": "device_rod",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_device_rod",
+      "bounds": [
+        5.5,
+        0,
+        6,
+        10.5,
+        16,
+        12.25
+      ]
+    },
+    {
+      "id": "display_rod",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_display_rod",
+      "bounds": [
+        5.5,
+        0,
+        0.0,
+        10.5,
+        16,
+        6
+      ]
+    },
+    {
+      "id": "repeater_rod",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_repeater_rod",
+      "bounds": [
+        5.5,
+        0,
+        0.0,
+        10.5,
+        16,
+        5
+      ]
+    },
+    {
+      "id": "led_rod",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_led_rod",
+      "bounds": [
+        5.5,
+        0,
+        11,
+        10.5,
+        16,
+        16.0
+      ]
+    },
+    {
+      "id": "rear_offset_joint",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_rear_offset_joint",
+      "bounds": [
+        6,
+        0,
+        6,
+        10,
+        4,
+        15.5
+      ]
+    },
+    {
+      "id": "front_offset_joint",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_front_offset_joint",
+      "bounds": [
+        6,
+        0,
+        0.5,
+        10,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "side_joint_left",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_side_joint_left",
+      "bounds": [
+        0,
+        6,
+        6,
+        6,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "side_joint_right",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_side_joint_right",
+      "bounds": [
+        10,
+        6,
+        6,
+        16,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "rod_top",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_rod_top",
+      "bounds": [
+        5.75,
+        15.75,
+        6.25,
+        10.25,
+        16,
+        10.25
+      ]
+    },
+    {
+      "id": "rod_bottom",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_rod_bottom",
+      "bounds": [
+        5.5,
+        0,
+        6.25,
+        10.5,
+        0.75,
+        10.5
+      ]
+    },
+    {
+      "id": "post_top",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_post_top",
+      "bounds": [
+        5.5,
+        0,
+        5.25,
+        10.5,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "post_bottom_top",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_post_bottom_top",
+      "bounds": [
+        5.5,
+        1,
+        5.25,
+        10.5,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "post_bottom",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_post_bottom",
+      "bounds": [
+        5.5,
+        1,
+        5.25,
+        10.5,
+        16,
+        10.5
+      ]
+    },
+    {
+      "id": "led_rod_bottom",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_led_rod_bottom",
+      "bounds": [
+        5.5,
+        1,
+        11,
+        10.5,
+        16,
+        16.0
+      ]
+    },
+    {
+      "id": "display_rod_bottom",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_display_rod_bottom",
+      "bounds": [
+        5.5,
+        1,
+        0.0,
+        10.5,
+        16,
+        6
+      ]
+    },
+    {
+      "id": "repeater_rod_bottom",
+      "model": "mtr_brsignal_addon:block/colour_light/mount_repeater_rod_bottom",
+      "bounds": [
+        5.5,
+        1,
+        0.0,
+        10.5,
+        16,
+        5
+      ]
+    }
+  ]
+}

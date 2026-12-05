@@ -22,6 +22,8 @@ import org.mtrbr.logic.SignalLogic;
 import java.util.*;
 
 public final class RepeatingSignalRenderer implements BlockEntityRenderer<RepeatingSignalBlockEntity> {
+    @Override public int getViewDistance() { return SignalFarRenderer.viewDistance(); }
+
     private static final Map<RepeatingSignalDisplay,List<RepeatingSignalModel.Surface>> SURFACES = new EnumMap<>(RepeatingSignalDisplay.class);
     public RepeatingSignalRenderer(BlockEntityRendererProvider.Context context) {}
     public static void clearModelCache() { SURFACES.clear(); }
@@ -45,6 +47,7 @@ public final class RepeatingSignalRenderer implements BlockEntityRenderer<Repeat
         if(bound==null) bound=entity.getBoundSignalPos();
         final var display=RepeatingSignalDisplay.forBinding(bound!=null, bound==null ? null : ServerAspectCache.get(bound,false));
         final float angle=SignalLogic.getIndicatorAngle(state);
+        ColourLightSignalRenderer.legacyAttachment(entity,angle+180,packedLight);
         final double height=IndicatorMount.offset(state);
         for(final var surface:surfaces(display)) {
             final ResourceLocation texture=new ResourceLocation(surface.texture());

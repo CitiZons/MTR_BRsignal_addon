@@ -243,8 +243,9 @@ class SixRoutes(unittest.TestCase):
                 return {(mat,x,y,z) for mat,b in parts for x,y,z in itertools.product(*(range(round(b[i]*4),round(b[i+3]*4)) for i in range(3)))}
             self.assertEqual(cells(a),cells(b),prefix)
         far=read(JAVA/'render/SignalFarRenderer.java')
-        self.assertIn('instanceof ColorLightIndicatorBlockEntity',far)
-        self.assertIn('instanceof LedIndicatorBlockEntity',far)
+        self.assertIn('getEffectiveRenderDistance()',far)
+        self.assertIn('getViewDistance() { return SignalFarRenderer.viewDistance(); }',read(JAVA/'render/ColorLightIndicatorRenderer.java'))
+        self.assertIn('getViewDistance() { return SignalFarRenderer.viewDistance(); }',read(JAVA/'render/LedIndicatorRenderer.java'))
         renderer=read(JAVA/'render/ColorLightIndicatorRenderer.java')
         self.assertIn('QueuedRenderLayer.LIGHT',renderer)
         self.assertIn('GraphicsHolder.getDefaultLight()',renderer)

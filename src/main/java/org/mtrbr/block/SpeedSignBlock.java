@@ -41,7 +41,7 @@ public final class SpeedSignBlock extends Block implements EntityBlock {
         this.doubleLine = doubleLine;
         this.arrow = arrow;
         this.textSign = textSign;
-        registerDefaultState(defaultBlockState().setValue(ROTATION, 0).setValue(HANGING, false).setValue(CENTERED, false).setValue(TEXT_POLE, TextSignPoleMount.CENTER));
+        registerDefaultState(defaultBlockState().setValue(ROTATION, 0).setValue(HANGING, false).setValue(CENTERED, false).setValue(TEXT_POLE, TextSignPoleMount.CENTER).setValue(SignalRodMount.ADAPTED,false));
     }
 
     public boolean isWarning() { return warning; }
@@ -67,7 +67,7 @@ public final class SpeedSignBlock extends Block implements EntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ROTATION, HANGING, CENTERED, TEXT_POLE);
+        builder.add(ROTATION, HANGING, CENTERED, TEXT_POLE, SignalRodMount.ADAPTED);
     }
 
     @Override

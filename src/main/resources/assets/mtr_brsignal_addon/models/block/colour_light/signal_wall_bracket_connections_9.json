@@ -1,0 +1,2124 @@
+{
+  "credit": "Original BR Signal Addon artwork; strict 1/64-block grid",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "bolt": "mtr_brsignal_addon:block/colour_light/bolt",
+    "steel": "mtr_brsignal_addon:block/colour_light/steel",
+    "steel_dark": "mtr_brsignal_addon:block/colour_light/steel_dark",
+    "particle": "mtr_brsignal_addon:block/colour_light/steel"
+  },
+  "elements": [
+    {
+      "name": "wall_plate",
+      "from": [
+        4.5,
+        2,
+        14.5
+      ],
+      "to": [
+        5.0,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5.0,
+        2,
+        14.5
+      ],
+      "to": [
+        6,
+        2.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5.0,
+        3.5,
+        14.5
+      ],
+      "to": [
+        6,
+        12.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        5.0,
+        13.5,
+        14.5
+      ],
+      "to": [
+        6,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        11.0,
+        2,
+        14.5
+      ],
+      "to": [
+        11.5,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        10,
+        2,
+        14.5
+      ],
+      "to": [
+        11.0,
+        2.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        10,
+        3.5,
+        14.5
+      ],
+      "to": [
+        11.0,
+        12.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        10,
+        13.5,
+        14.5
+      ],
+      "to": [
+        11.0,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6,
+        2,
+        14.5
+      ],
+      "to": [
+        10,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6,
+        6.5,
+        14.5
+      ],
+      "to": [
+        7.5,
+        9.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        8.5,
+        6.5,
+        14.5
+      ],
+      "to": [
+        10,
+        9.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6,
+        12,
+        14.5
+      ],
+      "to": [
+        10,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        4.5,
+        2,
+        14.5
+      ],
+      "to": [
+        6,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6,
+        2,
+        14.5
+      ],
+      "to": [
+        7.5,
+        6,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6,
+        6.5,
+        14.5
+      ],
+      "to": [
+        7.5,
+        9.5,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        6,
+        10,
+        14.5
+      ],
+      "to": [
+        7.5,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        10,
+        2,
+        14.5
+      ],
+      "to": [
+        11.5,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        8.5,
+        2,
+        14.5
+      ],
+      "to": [
+        10,
+        6,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        8.5,
+        6.5,
+        14.5
+      ],
+      "to": [
+        10,
+        9.5,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        8.5,
+        10,
+        14.5
+      ],
+      "to": [
+        10,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        7.5,
+        2,
+        14.5
+      ],
+      "to": [
+        8.5,
+        6,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        7.5,
+        10,
+        14.5
+      ],
+      "to": [
+        8.5,
+        14,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        4.5,
+        2,
+        14.5
+      ],
+      "to": [
+        11.5,
+        14,
+        16
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        4.5,
+        2,
+        14.5
+      ],
+      "to": [
+        11.5,
+        14,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        4.5,
+        2,
+        14.5
+      ],
+      "to": [
+        11.5,
+        14,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_plate",
+      "from": [
+        4.5,
+        2,
+        14.5
+      ],
+      "to": [
+        11.5,
+        14,
+        16
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "wall_standoff_lower",
+      "from": [
+        6,
+        4,
+        10
+      ],
+      "to": [
+        10,
+        6,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "wall_standoff_lower",
+      "from": [
+        6,
+        4,
+        10
+      ],
+      "to": [
+        10,
+        6,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "wall_standoff_lower",
+      "from": [
+        6,
+        4,
+        10
+      ],
+      "to": [
+        10,
+        6,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "wall_standoff_upper",
+      "from": [
+        6,
+        10,
+        10
+      ],
+      "to": [
+        10,
+        12,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "wall_standoff_upper",
+      "from": [
+        6,
+        10,
+        10
+      ],
+      "to": [
+        10,
+        12,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "wall_standoff_upper",
+      "from": [
+        6,
+        10,
+        10
+      ],
+      "to": [
+        10,
+        12,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        4,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        6.5,
+        6
+      ],
+      "to": [
+        7.5,
+        9.5,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        8.5,
+        6.5,
+        6
+      ],
+      "to": [
+        10,
+        9.5,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        12,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        6,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        6.5,
+        6
+      ],
+      "to": [
+        10,
+        9.5,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        10,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        9.5,
+        6
+      ],
+      "to": [
+        10,
+        10,
+        8
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        6.5,
+        8
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        6,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        6.5,
+        6
+      ],
+      "to": [
+        10,
+        9.5,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        10,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        9.5,
+        6
+      ],
+      "to": [
+        10,
+        10,
+        8
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        6.5,
+        8
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_upright",
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        2.5,
+        14
+      ],
+      "to": [
+        6.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        2.5,
+        14
+      ],
+      "to": [
+        6.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        2.5,
+        14
+      ],
+      "to": [
+        6.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        2.5,
+        14
+      ],
+      "to": [
+        6.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        2.5,
+        14
+      ],
+      "to": [
+        6.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        12.5,
+        14
+      ],
+      "to": [
+        6.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        12.5,
+        14
+      ],
+      "to": [
+        6.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        12.5,
+        14
+      ],
+      "to": [
+        6.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        12.5,
+        14
+      ],
+      "to": [
+        6.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        5.0,
+        12.5,
+        14
+      ],
+      "to": [
+        6.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        2.5,
+        14
+      ],
+      "to": [
+        11.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        2.5,
+        14
+      ],
+      "to": [
+        11.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        2.5,
+        14
+      ],
+      "to": [
+        11.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        2.5,
+        14
+      ],
+      "to": [
+        11.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        2.5,
+        14
+      ],
+      "to": [
+        11.0,
+        3.5,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        12.5,
+        14
+      ],
+      "to": [
+        11.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        12.5,
+        14
+      ],
+      "to": [
+        11.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        12.5,
+        14
+      ],
+      "to": [
+        11.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        12.5,
+        14
+      ],
+      "to": [
+        11.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "wall_anchor",
+      "from": [
+        10.0,
+        12.5,
+        14
+      ],
+      "to": [
+        11.0,
+        13.5,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "lower_extension",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_extension",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        2,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_extension",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        2,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_extension",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        2,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "lower_extension",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        2,
+        10
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "extension_web",
+      "from": [
+        7.5,
+        6.5,
+        8
+      ],
+      "to": [
+        8.5,
+        9.5,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "extension_web",
+      "from": [
+        7.5,
+        6.5,
+        10
+      ],
+      "to": [
+        8.5,
+        9.5,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "extension_web",
+      "from": [
+        7.5,
+        6.5,
+        10
+      ],
+      "to": [
+        8.5,
+        9.5,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "extension_lower_flange",
+      "from": [
+        6,
+        6,
+        8
+      ],
+      "to": [
+        10,
+        6.5,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_lower_flange",
+      "from": [
+        6,
+        6,
+        8
+      ],
+      "to": [
+        10,
+        6.5,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_lower_flange",
+      "from": [
+        6,
+        6,
+        8
+      ],
+      "to": [
+        10,
+        6.5,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_lower_flange",
+      "from": [
+        6,
+        6,
+        10
+      ],
+      "to": [
+        7.5,
+        6.5,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_lower_flange",
+      "from": [
+        8.5,
+        6,
+        10
+      ],
+      "to": [
+        10,
+        6.5,
+        14.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_upper_flange",
+      "from": [
+        6,
+        9.5,
+        8
+      ],
+      "to": [
+        10,
+        10,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_upper_flange",
+      "from": [
+        6,
+        9.5,
+        8
+      ],
+      "to": [
+        10,
+        10,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_upper_flange",
+      "from": [
+        6,
+        9.5,
+        8
+      ],
+      "to": [
+        10,
+        10,
+        14.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_upper_flange",
+      "from": [
+        6,
+        9.5,
+        10
+      ],
+      "to": [
+        7.5,
+        10,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "extension_upper_flange",
+      "from": [
+        8.5,
+        9.5,
+        10
+      ],
+      "to": [
+        10,
+        10,
+        14.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

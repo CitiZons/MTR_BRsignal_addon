@@ -21,6 +21,8 @@ import java.util.Map;
 
 /** Smooth, normally lit decoration. Uses a shared atlas, never a per-sign GPU texture. */
 public final class SpeedSignRenderer implements BlockEntityRenderer<SpeedSignBlockEntity> {
+    @Override public int getViewDistance() { return SignalFarRenderer.viewDistance(); }
+
     private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
     private static JsonObject artwork;
     private static boolean loadFailed;
@@ -73,7 +75,9 @@ public final class SpeedSignRenderer implements BlockEntityRenderer<SpeedSignBlo
         }
         stack.pushPose();
         stack.translate(0, poleStart, 0);
-        pole(stack.last(), buffers.getBuffer(RenderType.entitySolid(texture("mtr_signal_pole"))), poleHeight, light, overlay);
+        var rodTexture = org.mtrbr.block.SignalRodMount.adapted(state)
+                ? ResourceLocation.fromNamespaceAndPath(MTRBR.MOD_ID,"textures/block/colour_light/steel.png") : texture("mtr_signal_pole");
+        pole(stack.last(), buffers.getBuffer(RenderType.entitySolid(rodTexture)), poleHeight, light, overlay);
         stack.popPose();
         stack.translate(0, offset, 0);
         String front = shape + "_" + color + (block.isArrow() ? "_" + block.arrow() : "");

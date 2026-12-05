@@ -82,6 +82,11 @@ public final class SignalDebugScreen extends Screen {
 		boundIndicatorPositions.removeIf(unboundIndicators::contains);
 		addRenderableWidget(Button.builder(Component.literal("刷新"), button -> needsRebuild = true).bounds(sx(110), height - 28, 50, 18).build());
 		addRenderableWidget(Button.builder(Component.literal("关闭"), button -> onClose()).bounds(sx(280), height - 28, 50, 18).build());
+		if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getBlockState(signalPos).getBlock() instanceof org.mtrbr.block.ColourLightSignalBlock) {
+			addRenderableWidget(Button.builder(Component.translatable("screen.mtr_brsignal_addon.colour_light.title"),
+					button -> Minecraft.getInstance().setScreen(new ColourLightConfigurationScreen(this, signalPos)))
+					.bounds(sx(170), height - 28, 100, 18).build());
+		}
 
 		nameBox = new EditBox(font, sx(NAME_EDIT), NAME_ROW_TOP, 105, 16, Component.literal("命名"));
 		nameBox.setMaxLength(40);

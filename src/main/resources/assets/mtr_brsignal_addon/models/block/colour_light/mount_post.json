@@ -1,0 +1,1307 @@
+{
+  "credit": "Original BR Signal Addon artwork; strict 1/64-block grid",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "steel": "mtr_brsignal_addon:block/colour_light/steel",
+    "steel_dark": "mtr_brsignal_addon:block/colour_light/steel_dark",
+    "particle": "mtr_brsignal_addon:block/colour_light/steel"
+  },
+  "elements": [
+    {
+      "name": "mast",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        3.75,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        9.75,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        3,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        3.75,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        9.75,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        3,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        3.75,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        9.75,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        3,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        3.75,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        9.75,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        3,
+        5.5
+      ],
+      "to": [
+        6.5,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        9.5,
+        3,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6.5,
+        3,
+        5.5
+      ],
+      "to": [
+        9.5,
+        3.25,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        3,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        3,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        3,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        3,
+        5.5
+      ],
+      "to": [
+        6,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        10,
+        3,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        3,
+        5.5
+      ],
+      "to": [
+        6.5,
+        3.75,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        9.5,
+        3,
+        5.5
+      ],
+      "to": [
+        10,
+        3.75,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        3,
+        10
+      ],
+      "to": [
+        10,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        3,
+        5.5
+      ],
+      "to": [
+        6,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        10,
+        3,
+        5.5
+      ],
+      "to": [
+        10.5,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        3,
+        5.5
+      ],
+      "to": [
+        10,
+        3.75,
+        6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        3,
+        10
+      ],
+      "to": [
+        10,
+        3.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        9,
+        5.5
+      ],
+      "to": [
+        6.5,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        9.5,
+        9,
+        5.5
+      ],
+      "to": [
+        10.5,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6.5,
+        9,
+        5.5
+      ],
+      "to": [
+        9.5,
+        9.25,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        9,
+        5.5
+      ],
+      "to": [
+        10.5,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        9,
+        5.5
+      ],
+      "to": [
+        10.5,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        9,
+        5.5
+      ],
+      "to": [
+        10.5,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        9,
+        5.5
+      ],
+      "to": [
+        6,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        10,
+        9,
+        5.5
+      ],
+      "to": [
+        10.5,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        9,
+        5.5
+      ],
+      "to": [
+        6.5,
+        9.75,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        9.5,
+        9,
+        5.5
+      ],
+      "to": [
+        10,
+        9.75,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        9,
+        10
+      ],
+      "to": [
+        10,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        5.5,
+        9,
+        5.5
+      ],
+      "to": [
+        6,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        10,
+        9,
+        5.5
+      ],
+      "to": [
+        10.5,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        9,
+        5.5
+      ],
+      "to": [
+        10,
+        9.75,
+        6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [
+        6,
+        9,
+        10
+      ],
+      "to": [
+        10,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        3.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        3.75,
+        5.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        3.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        3.75,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        3.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        3.75,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        3.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        3.75,
+        5.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        9.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        9.75,
+        5.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        9.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        9.75,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        9.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        9.75,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "front_head_bridge",
+      "from": [
+        6.5,
+        9.25,
+        5.25
+      ],
+      "to": [
+        9.5,
+        9.75,
+        5.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

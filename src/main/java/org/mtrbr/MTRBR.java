@@ -174,6 +174,7 @@ public final class MTRBR {
                 output.accept(new ItemStack(SIGNAL_BRACKET_1_RIGHT_ITEM.get()));
                 output.accept(new ItemStack(SIGNAL_BRACKET_1_LEFT_ITEM.get()));
 				for (var item : SpeedSigns.ITEMS) output.accept(new ItemStack(item.get()));
+				for (var item : ColourLightSignals.ITEMS) output.accept(new ItemStack(item.get()));
 				// Japanese signal items will be appended here as they are registered.
 			})
 			.build());
@@ -181,6 +182,7 @@ public final class MTRBR {
 	public MTRBR() {
 		final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		SpeedSigns.init();
+		ColourLightSignals.init();
 		ITEMS.register(modEventBus);
 		BLOCKS.register(modEventBus);
 		BLOCK_ENTITIES.register(modEventBus);

@@ -1,0 +1,684 @@
+{
+  "credit": "Original BR Signal Addon artwork; strict 1/64-block grid",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "texture_size": [
+    128,
+    128
+  ],
+  "textures": {
+    "bolt": "mtr_brsignal_addon:block/colour_light/bolt",
+    "steel": "mtr_brsignal_addon:block/colour_light/steel",
+    "steel_dark": "mtr_brsignal_addon:block/colour_light/steel_dark",
+    "particle": "mtr_brsignal_addon:block/colour_light/steel"
+  },
+  "elements": [
+    {
+      "name": "sign_collar",
+      "from": [
+        5.75,
+        7,
+        6.25
+      ],
+      "to": [
+        10.25,
+        7.75,
+        10.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "sign_collar",
+      "from": [
+        5.75,
+        7,
+        7
+      ],
+      "to": [
+        10.25,
+        7.75,
+        10.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "sign_collar",
+      "from": [
+        5.75,
+        7,
+        7
+      ],
+      "to": [
+        10.25,
+        7.75,
+        10.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "sign_collar",
+      "from": [
+        5.75,
+        7,
+        6.5
+      ],
+      "to": [
+        10.25,
+        7.75,
+        10.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "sign_collar",
+      "from": [
+        5.75,
+        7,
+        6.5
+      ],
+      "to": [
+        10.25,
+        7.75,
+        10.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "sign_plate_lug",
+      "from": [
+        6.5,
+        7.25,
+        6
+      ],
+      "to": [
+        9.5,
+        8,
+        6.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "sign_plate_lug",
+      "from": [
+        6.5,
+        7.75,
+        6
+      ],
+      "to": [
+        9.5,
+        8,
+        6.25
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "sign_plate_lug",
+      "from": [
+        6.5,
+        7.25,
+        6
+      ],
+      "to": [
+        9.5,
+        8,
+        6.25
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "sign_plate_lug",
+      "from": [
+        6.5,
+        7.25,
+        6
+      ],
+      "to": [
+        9.5,
+        8,
+        6.25
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "sign_plate_lug",
+      "from": [
+        6.5,
+        7.25,
+        6
+      ],
+      "to": [
+        9.5,
+        8,
+        6.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "sign_plate_lug",
+      "from": [
+        6.5,
+        7.25,
+        6
+      ],
+      "to": [
+        9.5,
+        8,
+        6.25
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        5.25,
+        7,
+        6.25
+      ],
+      "to": [
+        5.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        5.25,
+        7,
+        6.5
+      ],
+      "to": [
+        5.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        5.25,
+        7,
+        6.5
+      ],
+      "to": [
+        5.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        5.25,
+        7,
+        6.5
+      ],
+      "to": [
+        5.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        10.25,
+        7,
+        6.25
+      ],
+      "to": [
+        10.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        10.25,
+        7,
+        6.5
+      ],
+      "to": [
+        10.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        10.25,
+        7,
+        6.5
+      ],
+      "to": [
+        10.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_bolt",
+      "from": [
+        10.25,
+        7,
+        6.5
+      ],
+      "to": [
+        10.75,
+        7.75,
+        7
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bolt"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_plate",
+      "from": [
+        5.25,
+        7,
+        6.25
+      ],
+      "to": [
+        6.5,
+        7.75,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_plate",
+      "from": [
+        9.5,
+        7,
+        6.25
+      ],
+      "to": [
+        10.75,
+        7.75,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_plate",
+      "from": [
+        6.5,
+        7,
+        6.25
+      ],
+      "to": [
+        9.5,
+        7.25,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_plate",
+      "from": [
+        5.25,
+        7,
+        6.25
+      ],
+      "to": [
+        10.75,
+        7.75,
+        6.5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_plate",
+      "from": [
+        5.25,
+        7,
+        6.25
+      ],
+      "to": [
+        10.75,
+        7.75,
+        6.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_plate",
+      "from": [
+        5.25,
+        7,
+        6.25
+      ],
+      "to": [
+        10.75,
+        7.75,
+        6.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    },
+    {
+      "name": "rear_fixing_plate",
+      "from": [
+        5.25,
+        7,
+        6.25
+      ],
+      "to": [
+        10.75,
+        7.75,
+        6.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel_dark"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    }
+  }
+}

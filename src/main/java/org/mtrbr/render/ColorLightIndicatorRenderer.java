@@ -26,6 +26,8 @@ import org.mtrbr.logic.SignalLogic;
  * 方块本体只提供固定外壳；路线图片通过全亮渲染层叠加，避免环境光照影响发光。
  */
 public final class ColorLightIndicatorRenderer implements BlockEntityRenderer<ColorLightIndicatorBlockEntity> {
+    @Override public int getViewDistance() { return SignalFarRenderer.viewDistance(); }
+
 
 	private static final org.mtr.mapping.holder.Identifier WHITE_TEXTURE = new org.mtr.mapping.holder.Identifier(MTRBR.MOD_ID, "textures/block/white.png");
 	public ColorLightIndicatorRenderer(BlockEntityRendererProvider.Context context) {
@@ -43,6 +45,7 @@ public final class ColorLightIndicatorRenderer implements BlockEntityRenderer<Co
 			return;
 		}
 		final float angle = SignalLogic.getIndicatorAngle(state);
+		ColourLightSignalRenderer.legacyAttachment(blockEntity, angle + 180, packedLight);
 
 		BlockPos boundSignalPos = ClientIndicatorBindings.get(pos);
 		if (boundSignalPos == null) {

@@ -16,7 +16,7 @@ It also provides a dispatcher, a private Web UI, BR-aware redstone sensors and p
 |---|---|
 | **Fixed-block protection** | Tracks occupancy, reservations, locks, junction resources and safe release. |
 | **Route authority** | Projects only the safe prefix of a requested route and enforces it server-side. |
-| **British signal displays** | Provides colour-light signals, LED route indicators, repeaters and position-light shunts. |
+| **British signal displays** | Provides single-sided 1–4-aperture colour-light heads, route indicators, repeaters and position-light shunts. |
 | **Dispatcher tools** | Adds an in-game console, searchable Web UI, audits and private operator tokens. |
 | **BR redstone sensors** | Triggers redstone from authorized routes, approach sections and optional target sections. |
 | **Railway signs** | Adds editable PSR/AWI speed signs, text signs and signal brackets. |
@@ -25,17 +25,25 @@ The signalling engine is separated from the display layer through public device,
 
 ## Install
 
-Requires Minecraft 1.20.1, Forge 47.4.18 and MTR Forge 4.0.3. Put `mtr_brsignal_addon-0.2.3-dev.2.jar` in the `mods/` folder on both the client and server.
+Requires Minecraft 1.20.1, Forge 47.4.18 and MTR Forge 4.0.3. Put `mtr_brsignal_addon-0.2.3-dev.3.jar` in the `mods/` folder on both the client and server.
 
 This build uses network protocol `11`; clients and servers must use the same addon build.
 
 ## First setup
 
-1. Place MTR signals, rail nodes and any displays you want to use.
+1. Place native MTR or addon colour-light signals, rail nodes and any displays you want to use.
 2. Right-click a signal with the signal debug tool and bind its controlled node.
 3. Select the signal with the route tool, then Shift-right-click the destination node.
 4. Shift-right-click a route indicator or repeater, then the main signal, to bind the display.
 5. Run `/mtrbr protection regenerate` after the initial topology is ready.
+
+## Colour-light signals and supports
+
+Single-sided heads with one, two, three or four lamp apertures supplement the native MTR signals. A single-aperture head can show red/green or red/yellow/green; the four-aperture head also shows double yellow. Bind nodes, name signals and edit routes with the existing tools. Use **Signal installation** in the debug screen to select ground, mast, wall, left/right offset, suspended or gantry mounting.
+
+Independent masts, automatic masts, bases, caps, short masts, arms, wall brackets, gantry beams and hangers support modular assemblies. Automatic masts recognize connected rods and device poles above and below. Beams connect to compatible supports in all six directions; adjacent parallel rods do not connect sideways. Arms, wall brackets and beams use four cardinal headings; heads retain sixteen headings.
+
+Lamp faces render at full brightness with a lens-sized glow. Housings remain naturally lit, and rendering follows the effective client render distance. Editable block JSON, dimensions and authoring commands are documented in [Single-sided colour-light signals](docs/colour-light-signals.md).
 
 ## Routes and displays
 
@@ -73,13 +81,13 @@ The Web UI lists sensor names, dimensions, coordinates, loaded state and output 
 
 ## Speed signs
 
-PSR signs are red circles and AWI signs are yellow triangles. Both support single- and double-line variants, editable lettering and left, both-way or right arrows. Centre, bottom and top mounting options are available. These signs are decorative and do not change train speed, routing or authority.
+PSR signs are red circles and AWI signs are yellow triangles. Both support single- and double-line variants, editable lettering and left, both-way or right arrows. Centre, bottom and top mounting options are available. Select the signal-rod material manually in the sign editor; plate artwork, mounting geometry and fittings stay unchanged. With the debug tool, right-click an arrow sign to cycle bottom/original rod, top/original rod, bottom/signal rod and top/signal rod. These signs are decorative and do not change train speed, routing or authority.
 
 <p align="center"><img src="build/previews/speed_signs.png" width="720" alt="PSR and AWI speed sign preview sheet"></p>
 
 ## Text signs and brackets
 
-Text signs use a grey circular border and black lettering. The debug tool edits one to three letters or digits; text is normalized to uppercase, scaled and centred automatically. Separate controls select the plate and pole mounting.
+Text signs use a grey circular border and black lettering. The debug tool edits one to three letters or digits; text is normalized to uppercase, scaled and centred automatically. Separate controls select the plate and pole mounting, with a manual signal-rod material option that preserves the original plate and fittings.
 
 Brackets are available in type (1), type (2), double-sided versions and type (1) left/right guards. Type (1) and guard variants support 16 orientations; the other variants use the four cardinal directions.
 

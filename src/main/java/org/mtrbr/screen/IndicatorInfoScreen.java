@@ -35,6 +35,7 @@ public final class IndicatorInfoScreen extends Screen {
 	private final boolean isRepeater;
 	private final boolean isShunt;
 	private Button mountButton;
+    private Button rodButton;
 	private boolean needsRebuild = false;
 	private boolean unbindRequested = false;
 
@@ -66,6 +67,11 @@ public final class IndicatorInfoScreen extends Screen {
 
     @Override
     protected void init() {
+        rodButton=addRenderableWidget(Button.builder(rodLabel(),button->{
+            if(minecraft.level!=null) Network.CHANNEL.sendToServer(new org.mtrbr.network.SetSignalRodPacket(indicatorPos,
+                    !org.mtrbr.block.SignalRodMount.adapted(minecraft.level.getBlockState(indicatorPos))));
+        }).bounds(width/2-140,height-100,280,20).build());
+        rodButton.active=minecraft!=null && minecraft.player!=null && minecraft.player.hasPermissions(2);
         mountButton = addRenderableWidget(Button.builder(mountLabel(), button ->
             Network.CHANNEL.sendToServer(new SetIndicatorMountPacket(indicatorPos, !isHanging())))
             .bounds(width / 2 - 140, height - 58, 280, 20).build());
@@ -84,6 +90,7 @@ public final class IndicatorInfoScreen extends Screen {
 			init();
 		}
 		if (mountButton != null) mountButton.setMessage(mountLabel());
+        if(rodButton!=null) rodButton.setMessage(rodLabel());
 		guiGraphics.fillGradient(0, 0, width, height, 0xB0404040, 0xB0404040);
 		super.render(guiGraphics, mouseX, mouseY, partialTick);
 
@@ -140,6 +147,10 @@ public final class IndicatorInfoScreen extends Screen {
 	public boolean isPauseScreen() {
 		return false;
 	}
+    private Component rodLabel() {
+        boolean adapted=minecraft!=null && minecraft.level!=null && org.mtrbr.block.SignalRodMount.adapted(minecraft.level.getBlockState(indicatorPos));
+        return Component.translatable("screen.mtr_brsignal_addon.rod."+(adapted?"adapted":"original"));
+    }
 
 	private BlockPos getBoundSignal() {
 		if (unbindRequested) {

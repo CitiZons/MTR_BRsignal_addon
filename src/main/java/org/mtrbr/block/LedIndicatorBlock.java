@@ -57,12 +57,12 @@ public final class LedIndicatorBlock extends Block implements EntityBlock {
 
 	public LedIndicatorBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(getStateDefinition().any().setValue(IndicatorMount.HANGING, false).setValue(FACING, Direction.NORTH).setValue(IS_22_5, false).setValue(IS_45, false));
+		registerDefaultState(getStateDefinition().any().setValue(IndicatorMount.HANGING, false).setValue(SignalRodMount.ADAPTED,false).setValue(FACING, Direction.NORTH).setValue(IS_22_5, false).setValue(IS_45, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(IndicatorMount.HANGING, FACING, IS_22_5, IS_45);
+		builder.add(SignalRodMount.ADAPTED, IndicatorMount.HANGING, FACING, IS_22_5, IS_45);
 	}
 
 	@Override

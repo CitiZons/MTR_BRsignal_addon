@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "mtr_brsignal_addon:block/colour_light/steel"
+  },
+  "elements": []
+}

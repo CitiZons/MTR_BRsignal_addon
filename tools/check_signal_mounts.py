@@ -121,7 +121,9 @@ class SignalMounts(unittest.TestCase):
             self.assertTrue(all(e['rotation']['origin']==[8,0,-8] for e in model['elements']),suffix)
 
     def test_bind_ui_far_render_and_mount_height_integrated(self):
-        for f in ('network/BindIndicatorPacket.java','network/UnbindIndicatorPacket.java','network/PacketValidation.java','item/DebugToolItem.java','screen/IndicatorInfoScreen.java','screen/SignalDebugScreen.java','render/SignalFarRenderer.java'):
+        self.assertIn('getViewDistance() { return SignalFarRenderer.viewDistance(); }',(JAVA/'render/RepeatingSignalRenderer.java').read_text())
+        self.assertIn('getEffectiveRenderDistance()',(JAVA/'render/SignalFarRenderer.java').read_text())
+        for f in ('network/BindIndicatorPacket.java','network/UnbindIndicatorPacket.java','network/PacketValidation.java','item/DebugToolItem.java','screen/IndicatorInfoScreen.java','screen/SignalDebugScreen.java'):
             self.assertIn('RepeatingSignalBlockEntity',(JAVA/f).read_text(encoding='utf-8'),f)
         for renderer in ('LedIndicatorRenderer','ColorLightIndicatorRenderer','RepeatingSignalRenderer'):
             text=(JAVA/f'render/{renderer}.java').read_text(encoding='utf-8')

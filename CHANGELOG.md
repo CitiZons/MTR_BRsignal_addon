@@ -1,5 +1,39 @@
 # 更新记录 / Changelog
 
+## 0.2.3-dev.3 (2026-12-05)
+
+本开发版继续使用 Minecraft 1.20.1、Forge 47.4.18、MTR Forge 4.0.3 及网络协议 `11`。客户端与服务端使用同一 `mtr_brsignal_addon-0.2.3-dev.3.jar`。
+
+This development build keeps Minecraft 1.20.1, Forge 47.4.18, MTR Forge 4.0.3 and network protocol `11`. Install the same `mtr_brsignal_addon-0.2.3-dev.3.jar` on client and server.
+
+### 色灯信号机与支撑 / Colour-light signals and supports
+
+- 新增单面单、双、三、四灯孔色灯信号机，作为 MTR 原版信号机的补充。单灯孔可选择红／绿或红／黄／绿，双灯孔采用红／绿，三灯孔将双黄映射为单黄，四灯孔显示完整英式灯序。
+- 新信号机接入既有服务端信号面、节点绑定、命名、进路编辑和授权显示；调试面板增加“信号机安装”，可选择落地、贴杆、墙面、左右悬臂、下挂和门架安装。
+- 新增普通杆、自动杆、底座、顶帽、短杆、左右悬臂、墙面支架、门架横梁和吊杆。自动杆识别上下端部及设备内相接杆段，横梁按六方向物理端口连接；相邻平行杆不作横向连接。悬臂、墙面支架和横梁仅四方位，灯头保留 16 方位。
+- 统一灯头比例和 1/64 方块建模网格，提供可编辑 Java 方块 JSON。灯面全亮并带有灯面范围内的光晕，机壳按环境光照绘制。贴杆灯头仅作视觉前移，碰撞范围不随此前移；碰撞高度不超过一格。
+
+Single-sided colour-light heads with one to four apertures supplement native MTR signals and share the existing server-owned bindings, routes and authority. A new installation screen selects seven mounting families. Modular supports include automatic mast endpoints and six-direction beam connections, with no sideways links between parallel rods. Models use a common scale and strict 1/64-block grid; lamps are fullbright with lens-sized glow, while post displacement leaves collision bounds unchanged.
+
+### 既有设备适配 / Existing device adaptation
+
+- 进路指示器、复示信号机、调车信号及标牌增加手动选择的信号杆适配选项，默认保留原有外观。所有标牌只替换杆体材质，牌面、文字、尺寸、杆高和原有抱箍保持不变。
+- 箭头牌的调试工具右键由触底／触顶切换扩展为四种组合：触底／原杆、触顶／原杆、触底／信号杆、触顶／信号杆；组合由服务端校验并一次保存。
+
+Existing displays, shunts and signs gain a manual signal-rod option with their original appearance retained by default. Sign adaptation changes only rod material. Arrow signs now cycle both mounting heights and both rod materials in four server-validated states.
+
+### 修复 / Fixed
+
+- 统一新增信号机、支撑及已有显示设备的方块实体渲染距离，使其随客户端有效渲染距离调整；MTR 原版信号机灯面使用同一距离入口，避免远处机壳仍在而色灯提前消失。
+
+Block-entity render distance follows the effective client render distance for the new signals, supports and existing displays. Native MTR lamp rendering uses the same distance entry point so lamps do not disappear before their housings.
+
+### 验证 / Validation
+
+`.\gradlew.bat build --offline --no-daemon --console=plain` 通过，包含色灯显示／碰撞回归、模型网格与安装检查及既有 Java、资源、线路、调度和 Web 会话回归。成品版本、模型资源、Mixin 和 refmap 已核对。离线检查不代替游戏内朝向、光影和远距显示验收。
+
+`.\gradlew.bat build --offline --no-daemon --console=plain` passes, including colour-light display/collision regression, model-grid and installation checks, and the existing Java, resource, route, dispatch and Web session regressions. Packaged version, models, Mixins and refmap are verified. Offline checks do not replace in-game orientation, shader and distance acceptance.
+
 ## 0.2.3-dev.2 (2026-11-14)
 
 本开发版继续使用 Minecraft 1.20.1、Forge 47.4.18、MTR Forge 4.0.3 及网络协议 `11`。客户端与服务端使用同一 `mtr_brsignal_addon-0.2.3-dev.2.jar`。

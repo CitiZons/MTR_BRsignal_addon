@@ -26,7 +26,7 @@ public final class PositionLightSignalBlock extends Block implements EntityBlock
         this.yellow = yellow;
         registerDefaultState(defaultBlockState().setValue(RepeatingSignalBlock.FACING, Direction.NORTH)
             .setValue(RepeatingSignalBlock.IS_22_5, false).setValue(RepeatingSignalBlock.IS_45, false)
-            .setValue(IndicatorMount.HANGING, false).setValue(PROCEED, false));
+            .setValue(SignalRodMount.ADAPTED,false).setValue(IndicatorMount.HANGING, false).setValue(PROCEED, false));
     }
 
     public boolean isYellow() { return yellow; }
@@ -34,7 +34,7 @@ public final class PositionLightSignalBlock extends Block implements EntityBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(RepeatingSignalBlock.FACING, RepeatingSignalBlock.IS_22_5, RepeatingSignalBlock.IS_45,
-            IndicatorMount.HANGING, PROCEED);
+            IndicatorMount.HANGING, PROCEED, SignalRodMount.ADAPTED);
     }
 
     @Override

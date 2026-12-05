@@ -24,7 +24,24 @@ def validate():
         return result
     for block in ("position_light_signal", "yellow_position_light_signal"):
         variants = json.loads((ASSETS / "blockstates" / (block + ".json")).read_text())["variants"]
-        assert len(variants) == 64
+        assert len(variants) == 128
+        for state,variant in variants.items():
+            if 'adapted_rod=true' not in state: continue
+            original=variants[state.replace('adapted_rod=true','adapted_rod=false')]
+            expected=load(original['model'].split('block/')[1])
+            actual=load(variant['model'].split('block/')[1])
+            expected['textures']['adapted_steel']='mtr_brsignal_addon:block/colour_light/steel'
+            for element in expected['elements']:
+                if element.get('name') in ('mtr_pole','ground_post','ground_foot','pole_clamp'):
+                    for face in element['faces'].values(): face['texture']='#adapted_steel'
+            def used_textures(model):
+                used={face['texture'][1:] for e in model['elements'] for face in e['faces'].values() if face['texture'].startswith('#')}
+                used.add('particle')
+                return {k:v for k,v in model['textures'].items() if k in used}
+            expected['textures']=used_textures(expected)
+            actual['textures']=used_textures(actual)
+            assert actual==expected
+        variants={k:v for k,v in variants.items() if 'adapted_rod=false' in k}
         for state, variant in variants.items():
             model = load(variant["model"].split("block/")[1])
             properties = dict(pair.split("=") for pair in state.split(","))

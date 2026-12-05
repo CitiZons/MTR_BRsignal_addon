@@ -183,3 +183,14 @@ tasks.register("resourceRegression", Exec) {
     commandLine providers.gradleProperty("pythonExecutable").getOrElse("python"), "-B", "tools/check_resources.py"
 }
 tasks.named("check") { dependsOn "resourceRegression" }
+
+tasks.register("colourLightRegression", JavaExec) {
+    group = "verification"
+    description = "Checks colour-light modes, source grid, collision bounds and authored lamps"
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "org.mtrbr.render.ColourLightRegression"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+    workingDir = projectDir
+}
+tasks.named("check") { dependsOn "colourLightRegression" }

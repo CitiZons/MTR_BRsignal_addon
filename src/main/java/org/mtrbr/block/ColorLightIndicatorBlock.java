@@ -40,12 +40,12 @@ public final class ColorLightIndicatorBlock extends Block implements EntityBlock
 	public ColorLightIndicatorBlock(Properties properties, VoxelShape[] directionalShapes) {
 		super(properties);
 		this.directionalShapes = directionalShapes;
-		registerDefaultState(getStateDefinition().any().setValue(IndicatorMount.HANGING, false).setValue(FACING, Direction.NORTH).setValue(IS_22_5, false).setValue(IS_45, false).setValue(ROUTE, ColorLightRoute.OFF));
+		registerDefaultState(getStateDefinition().any().setValue(IndicatorMount.HANGING, false).setValue(SignalRodMount.ADAPTED,false).setValue(FACING, Direction.NORTH).setValue(IS_22_5, false).setValue(IS_45, false).setValue(ROUTE, ColorLightRoute.OFF));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(IndicatorMount.HANGING, FACING, IS_22_5, IS_45, ROUTE);
+		builder.add(SignalRodMount.ADAPTED, IndicatorMount.HANGING, FACING, IS_22_5, IS_45, ROUTE);
 	}
 
 	@Override

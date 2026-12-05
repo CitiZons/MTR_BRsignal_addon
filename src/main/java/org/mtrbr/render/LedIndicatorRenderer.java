@@ -29,6 +29,8 @@ import org.mtrbr.logic.SignalLogic;
  * 图层贴图按 ContentTextureRegistry 约定命名，贴图缺失时自动跳过。
  */
 public final class LedIndicatorRenderer implements BlockEntityRenderer<LedIndicatorBlockEntity> {
+    @Override public int getViewDistance() { return SignalFarRenderer.viewDistance(); }
+
 
 
 	public LedIndicatorRenderer(BlockEntityRendererProvider.Context context) {
@@ -46,6 +48,7 @@ public final class LedIndicatorRenderer implements BlockEntityRenderer<LedIndica
 			return;
 		}
 		final float angle = SignalLogic.getIndicatorAngle(state);
+		ColourLightSignalRenderer.legacyAttachment(blockEntity, angle, packedLight);
 
 		BlockPos boundSignalPos = ClientIndicatorBindings.get(pos);
 		if (boundSignalPos == null) {

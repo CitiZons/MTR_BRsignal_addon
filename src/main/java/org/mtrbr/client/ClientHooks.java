@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraftforge.common.MinecraftForge;
 import org.mtrbr.render.SignalOverlayRenderer;
-import org.mtrbr.render.SignalFarRenderer;
 import org.mtrbr.render.VehicleHudRenderer;
 import org.mtrbr.screen.IndicatorInfoScreen;
 import org.mtrbr.screen.RouteTextInputScreen;
@@ -18,7 +17,6 @@ public final class ClientHooks {
 
 	public static void init() {
 		MinecraftForge.EVENT_BUS.addListener(SignalOverlayRenderer::onRenderLevel);
-		MinecraftForge.EVENT_BUS.addListener(SignalFarRenderer::onRenderLevel);
 		MinecraftForge.EVENT_BUS.addListener(VehicleHudRenderer::onRenderGui);
 		MinecraftForge.EVENT_BUS.addListener(CenterToast::onRenderGui);
 		MinecraftForge.EVENT_BUS.addListener(TooltipRenderer::onTooltipPre);

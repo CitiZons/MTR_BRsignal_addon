@@ -23,6 +23,7 @@ public final class ClientSetup {
 
 	@SubscribeEvent
 	public static void onReloadListeners(RegisterClientReloadListenersEvent event) {
+		event.registerReloadListener((ResourceManagerReloadListener) manager -> org.mtrbr.render.ColourLightSignalRenderer.clearCache());
 		event.registerReloadListener((ResourceManagerReloadListener) manager -> org.mtrbr.render.SpeedSignRenderer.clearCache());
 		event.registerReloadListener((ResourceManagerReloadListener) manager -> org.mtrbr.render.PositionLightSignalRenderer.clearModelCache());
 		event.registerReloadListener((ResourceManagerReloadListener) manager -> RepeatingSignalRenderer.clearModelCache());
@@ -30,6 +31,8 @@ public final class ClientSetup {
 
 	@SubscribeEvent
 	public static void onClientSetup(FMLClientSetupEvent event) {
+		BlockEntityRenderers.register(org.mtrbr.ColourLightSignals.ENTITY.get(), org.mtrbr.render.ColourLightSignalRenderer::new);
+		BlockEntityRenderers.register(org.mtrbr.ColourLightSignals.SUPPORT_ENTITY.get(), org.mtrbr.render.SignalSupportRenderer::new);
 		BlockEntityRenderers.register(org.mtrbr.SpeedSigns.ENTITY.get(), org.mtrbr.render.SpeedSignRenderer::new);
 		BlockEntityRenderers.register(MTRBR.POSITION_LIGHT_BLOCK_ENTITY.get(), org.mtrbr.render.PositionLightSignalRenderer::new);
 		ItemBlockRenderTypes.setRenderLayer(MTRBR.REPEATING_SIGNAL_BLOCK.get(), RenderType.cutout());
