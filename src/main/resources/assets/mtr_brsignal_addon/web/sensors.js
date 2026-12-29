@@ -168,13 +168,14 @@ function bindSensor(group) {
 }
 
 function selectSensorSection(event) {
-  if (!canDispatch) return;
+  if (!canDispatch || !sensorDraft || !sensorBinding) return;
   const id = sensorSectionAt(event);
   if (!id) return;
   if (sensorBinding === 'targets' && !sensorDraft.approach.includes(id)) { sensorMessage('TARGET MUST BELONG TO APPROACH', 'warn'); return; }
   if (!event.ctrlKey) sensorSelection.clear();
   if (sensorSelection.has(id)) sensorSelection.delete(id);
   else sensorSelection.add(id);
+  sensorMessage('SELECTING ' + sensorBinding.toUpperCase(), 'warn');
   renderSensorEditor();
   draw();
 }
@@ -242,6 +243,17 @@ function sensorConfig(sensor) {
   return { name: sensor.name, enabled: sensor.enabled, pulse: sensor.pulse, pulseTicks: sensor.pulseTicks, approach: [...sensor.approach], targets: [...sensor.targets] };
 }
 
+function readSensorConfig() {
+  return {
+    name: document.querySelector('#sensor-name').value,
+    enabled: document.querySelector('#sensor-mode').value === 'advanced',
+    pulse: document.querySelector('#sensor-output').value === 'pulse',
+    pulseTicks: Number(document.querySelector('#sensor-ticks').value),
+    approach: sensorDraft.approach,
+    targets: sensorDraft.targets
+  };
+}
+
 canvas.addEventListener('contextmenu', event => {
   const sensor = sensorAt(event);
   if (sensor) { event.preventDefault(); openSensor(sensor); }
@@ -267,21 +279,17 @@ for (const group of ['approach', 'targets']) {
   });
 }
 document.querySelector('#sensor-cancel').addEventListener('click', () => {
+  if (!sensorDraft || !sensorBinding) return;
   sensorBinding = null;
   sensorSelection.clear();
+  const dirty = JSON.stringify(readSensorConfig()) !== JSON.stringify(sensorBaseline);
+  sensorMessage(dirty ? 'UNSAVED' : '', dirty ? 'warn' : '');
   renderSensorEditor();
   draw();
 });
 document.querySelector('#sensor-save').addEventListener('click', async () => {
   if (!canDispatch || !sensorDraft || sensorBinding) return;
-  const config = {
-    name: document.querySelector('#sensor-name').value,
-    enabled: document.querySelector('#sensor-mode').value === 'advanced',
-    pulse: document.querySelector('#sensor-output').value === 'pulse',
-    pulseTicks: Number(document.querySelector('#sensor-ticks').value),
-    approach: sensorDraft.approach,
-    targets: sensorDraft.targets
-  };
+  const config = readSensorConfig();
   if (!Number.isInteger(config.pulseTicks) || config.pulseTicks < 1 || config.pulseTicks > 1200) { sensorMessage('PULSE LENGTH MUST BE 1-1200 TICKS', 'warn'); return; }
   try {
     const response = await fetch('api/sensors/save', {

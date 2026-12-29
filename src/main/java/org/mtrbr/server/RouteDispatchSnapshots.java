@@ -252,17 +252,17 @@ final class RouteDispatchSnapshots {
 	}
 
 	static double currentSpeedKmh(VehicleState vehicle) {
-		final double speed = Math.max(0, ((org.mtrbr.mixin.VehicleAccess) vehicle.vehicle).mtrbr$getSpeed());
-		if (speed > 0.0001) {
-			return speed * 3.6;
+		final double speed = ((org.mtrbr.mixin.VehicleAccess) vehicle.vehicle).mtrbr$getSpeed();
+		// MTR's native speed is metres per millisecond, not metres per second.
+		if (Double.isFinite(speed) && speed > 0) {
+			return speed * 3600;
 		}
-		// The dispatcher snapshot can be taken on the tick immediately after a
-		// simulator update, when MTR has not published its speed field yet.  Use
-		// the authoritative rail-progress delta as a short-lived display fallback.
-		if (vehicle.lastSnapshotTick > 0) {
-			final long tickDelta = Math.max(1, SectionStateManager.getCurrentTick() - vehicle.lastSnapshotTick);
+		// The snapshot can precede publication of the native speed field; use
+		// measured metres per tick only when a previous tick is available.
+		final long tickDelta = SectionStateManager.getCurrentTick() - vehicle.lastSnapshotTick;
+		if (vehicle.lastSnapshotTick > 0 && tickDelta > 0) {
 			final double distanceDelta = Math.abs(vehicle.head - vehicle.lastSnapshotHead);
-			return Math.min(300, distanceDelta / tickDelta * 20 * 3.6);
+			if (Double.isFinite(distanceDelta)) return Math.min(300, distanceDelta / tickDelta * 20 * 3.6);
 		}
 		return 0;
 	}

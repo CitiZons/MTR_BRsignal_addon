@@ -102,8 +102,22 @@ public final class NativeTrainPathStartRegression {
     for(var result:List.of(leg(g,s,a,-1,true),leg(g,a,b,0,true),leg(g,b,a,1,true))){var next=new ObjectArrayList<>(result.path);if(SidingPathFinder.overlappingPaths(all,next))next.remove(0);all.addAll(next);}
     continuous(all);var ids=all.stream().filter(x->x.getSavedRailBaseId()!=0).map(PathData::getSavedRailBaseId).toList();var indices=all.stream().filter(x->x.getSavedRailBaseId()!=0).map(PathData::getStopIndex).toList();require(ids.equals(List.of(a.getId(),b.getId(),a.getId()))&&indices.equals(List.of(0,1,2)),"Repeated station occurrence changed");System.out.println("REPEATED STATION PASS: A(0), B(1), A(2), continuity and orientation valid");
   }
+  // A connected rail graph may still have no legal entry/return path.
+  static void directionalNoPath()throws Exception{
+    for(boolean outbound:List.of(true,false))for(boolean blocked:List.of(true,false)){
+      var g=new Graph(TransportMode.TRAIN);var siding=g.siding(at(88),at(118));var platform=g.platform(at(0),at(10));
+      boolean allowPlatformToSiding=outbound==blocked;
+      long fromPlatform=allowPlatformToSiding?80:0;
+      g.connect(at(10),at(88),fromPlatform,80-fromPlatform);
+      SavedRailBase<?,?> from=outbound?siding:platform,to=outbound?platform:siding;
+      var vanilla=leg(g,from,to,-1,false);var fixed=leg(g,from,to,-1,true);
+      require(vanilla.path.isEmpty()==blocked&&fixed.path.isEmpty()==blocked,"Direction constraint must hold with and without repair");
+      if(!blocked){continuous(fixed.path);exact(vanilla.path,fixed.path);}
+    }
+    System.out.println("DIRECTIONAL NO PATH PASS: blocked and valid outbound/return paths preserved");
+  }
   public static void run(){
-    try {fourNode();oneWay();noPath();equalCostAndOtherMode();turnback();repeated();System.out.println("ALL NATIVE START REPAIR REGRESSIONS PASS");}
+    try {fourNode();oneWay();noPath();equalCostAndOtherMode();turnback();repeated();directionalNoPath();System.out.println("ALL NATIVE START REPAIR REGRESSIONS PASS");}
     catch(Exception e){throw new AssertionError("Native train path repair fixture failed",e);}
   }
   public static void main(String[] args){run();}

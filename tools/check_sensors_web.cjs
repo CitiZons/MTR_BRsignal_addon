@@ -29,7 +29,8 @@ const server = http.createServer((req, res) => {
 });
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const browser = await chromium.launch({ ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
+    ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : { channel: 'msedge' }), headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const errors = []; page.on('pageerror', e => errors.push(e.message));
@@ -49,9 +50,26 @@ const server = http.createServer((req, res) => {
     assert.deepEqual(await page.evaluate(() => [...sensorSelection].sort()), ['A', 'T']);
     await page.locator('#sensor-cancel').click();
     assert.deepEqual(await page.evaluate(() => sensorDraft.approach), ['A', 'T']);
+    assert.equal(await page.locator('#sensor-status').textContent(), '');
+    assert.equal(await page.locator('#sensor-status').getAttribute('data-tone'), '');
+    assert.equal(await page.locator('#sensor-approach-bind').textContent(), 'BIND');
     await page.locator('#sensor-targets-bind').click();
     await select(75, 15);
     assert.match(await page.locator('#sensor-status').textContent(), /MUST BELONG/);
+    await select(75, 0);
+    assert.equal(await page.locator('#sensor-status').textContent(), 'SELECTING TARGETS');
+    await page.locator('#sensor-cancel').click();
+    assert.equal(await page.locator('#sensor-status').textContent(), '');
+    assert.deepEqual(await page.evaluate(() => sensorDraft.targets), ['T']);
+    await page.locator('#sensor-name').fill('Crossing East modified');
+    await page.locator('#sensor-targets-bind').click();
+    await select(75, 15);
+    await page.locator('#sensor-cancel').click();
+    assert.equal(await page.locator('#sensor-status').textContent(), 'UNSAVED');
+    assert.deepEqual(await page.evaluate(() => sensorDraft.targets), ['T']);
+    assert.equal(sensor.name, 'Crossing East');
+    await page.locator('#sensor-name').fill('Crossing East');
+    await page.locator('#sensor-targets-bind').click();
     await select(75, 0); await page.locator('#sensor-targets-bind').click();
     await page.locator('#sensor-output').selectOption('pulse');
     await page.locator('#sensor-ticks').fill('8');

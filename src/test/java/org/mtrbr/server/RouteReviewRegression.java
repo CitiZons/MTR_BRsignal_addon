@@ -37,6 +37,8 @@ public final class RouteReviewRegression {
         run("handover reclaims old owner metadata without unlocking new owner", RouteReviewRegression::ownerTransfer);
         run("stale cleanup retains pending owners and reclaims orphan metadata", RouteReviewRegression::ownerSweep);
         run("empty and failed reservations do not retain owner metadata", RouteReviewRegression::ownerFailure);
+        run("native depot reports incomplete siding generation", ignored -> NativeDepotGenerationStatusRegression.run());
+        run("dispatcher converts native speed and fallback to km/h", RouteReviewRegression::dispatcherSpeed);
         run("audit history retains only the latest 256 events", RouteReviewRegression::auditBound);
         run("audit publication reuses unchanged snapshots and freezes older snapshots", RouteReviewRegression::auditSnapshots);
         if (failures > 0) throw new AssertionError("Route review regression: " + failures + "/" + cases + " cases failed");
@@ -268,6 +270,28 @@ public final class RouteReviewRegression {
         check(RouteRequestManager.getAudit(f.simulator).equals(List.of("before", "after")), "new snapshot contains new event");
         try { first.add("invalid"); throw new AssertionError("published history is mutable"); }
         catch (UnsupportedOperationException expected) { }
+    }
+
+    private static void dispatcherSpeed(RetainedProtectionRegression.Fixture f) {
+        var state = new VehicleState();
+        var vehicle = new TestVehicle();
+        state.vehicle = vehicle;
+        vehicle.mtrbr$setSpeed(0.0154);
+        check(Math.abs(RouteDispatchSnapshots.currentSpeedKmh(state) - 55.44) < 1e-9, "native m/ms to km/h");
+        vehicle.mtrbr$setSpeed(0.00001);
+        check(Math.abs(RouteDispatchSnapshots.currentSpeedKmh(state) - 0.036) < 1e-9, "native crawl is not discarded");
+        vehicle.mtrbr$setSpeed(0);
+        check(RouteDispatchSnapshots.currentSpeedKmh(state) == 0, "no snapshot means zero fallback");
+        state.lastSnapshotTick = SectionStateManager.getCurrentTick();
+        state.lastSnapshotHead = 42;
+        state.head = 42.77;
+        check(RouteDispatchSnapshots.currentSpeedKmh(state) == 0, "same-tick head changes do not imply speed");
+        SectionStateManager.beginSimulation(f.simulator);
+        check(Math.abs(RouteDispatchSnapshots.currentSpeedKmh(state) - 55.44) < 1e-9, "metres per tick to km/h");
+        state.head = 42;
+        check(RouteDispatchSnapshots.currentSpeedKmh(state) == 0, "stationary fallback");
+        vehicle.mtrbr$setSpeed(Double.NaN);
+        check(RouteDispatchSnapshots.currentSpeedKmh(state) == 0, "invalid native speed");
     }
 
     private static void run(String name, Consumer<RetainedProtectionRegression.Fixture> test) {
