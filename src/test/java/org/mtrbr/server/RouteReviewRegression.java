@@ -24,6 +24,8 @@ public final class RouteReviewRegression {
         FMLPaths.loadAbsolutePaths(Path.of(".").toAbsolutePath().normalize());
         run("terminal invalidation preserves state and occupied protection", RouteReviewRegression::terminalInvalidation);
         run("terminal cleanup completes despite stale topology", RouteReviewRegression::terminalTick);
+        run("explicit priority overrides FCFS order without changing request eligibility", ignored -> DispatcherPriorityRegression.run());
+        run("native TRAIN siding paths restore a missing start without changing route choice", ignored -> NativeTrainPathStartRegression.run());
         run("dispatcher revocation rejects terminal requests", RouteReviewRegression::terminalRevoke);
         run("dispatcher approval rejects terminal requests without mutation", RouteReviewRegression::terminalApprove);
         run("one-shot override rejects terminal requests", RouteReviewRegression::terminalOverride);

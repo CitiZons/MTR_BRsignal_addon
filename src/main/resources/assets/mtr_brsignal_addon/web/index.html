@@ -37,11 +37,19 @@
     <div class="topbar-right">
       <span id="conn" class="conn" data-state="pending"><i aria-hidden="true"></i><span id="conn-text">CONNECTING</span></span>
       <span id="mode" class="mode-pill" data-state="readonly">READ ONLY</span>
+      <span id="snapshot-age" class="eyebrow" aria-label="Snapshot age">-- s</span>
     </div>
   </header>
 
   <main class="layout">
     <aside class="rail" aria-label="Console">
+      <div id="control-request-mount" class="control-only"></div>
+      <section class="panel control-only" id="route-filter-panel">
+        <header class="panel-head"><h2 data-i18n="SERVICE ROUTES">SERVICE ROUTES</h2><span id="route-filter-count" class="badge">0</span></header>
+        <div id="route-filter-list" class="list" aria-label="Service routes"></div>
+        <button id="route-filter-clear" type="button" class="btn btn-small btn-ghost" data-i18n="CLEAR ROUTE FILTER" hidden>CLEAR ROUTE FILTER</button>
+      </section>
+      <div id="control-line-mount" class="control-only"></div>
       <section class="panel">
         <header class="panel-head"><h2 data-i18n="OVERVIEW">OVERVIEW</h2></header>
         <div class="stats">
@@ -110,7 +118,15 @@
       </div>
 
       <aside id="vehicle-drawer" class="drawer" aria-hidden="true" aria-label="Request queue">
-        <div class="drawer-head"><h2 data-i18n="REQUEST QUEUE">REQUEST QUEUE</h2></div>
+        <div class="drawer-head"><h2 data-i18n="REQUEST QUEUE">REQUEST QUEUE</h2><span id="visible-request-count" class="badge">0</span></div>
+        <div class="control-only request-filters">
+          <label class="field"><span class="visually-hidden" data-i18n="Search requests">Search requests</span><input id="request-search" type="search" data-i18n-placeholder="Search requests" placeholder="Search requests" autocomplete="off"></label>
+          <div class="request-quick" role="group" aria-label="Request status quick filter">
+            <button type="button" data-request-filter="ALL" aria-pressed="true">ALL</button><button type="button" data-request-filter="WAITING" aria-pressed="false">WAITING</button><button type="button" data-request-filter="ACTIVE" aria-pressed="false">ACTIVE</button>
+          </div>
+          <label class="field"><span class="visually-hidden" data-i18n="REQUEST STATE">REQUEST STATE</span><select id="request-state-filter"><option value="ALL" data-i18n="ALL STATES">ALL STATES</option></select></label>
+        </div>
+        <div class="request-columns control-only" aria-hidden="true"><span data-i18n="TRAIN">TRAIN</span><span data-i18n="STATE">STATE</span><span>km/h</span><span data-i18n="NEXT">NEXT</span></div>
         <div id="request-list" class="list"></div>
       </aside>
 
@@ -122,6 +138,7 @@
         <div id="line-list" class="list"></div>
       </aside>
 
+      <div id="control-map-tools" class="control-only"><div id="control-fit-mount"></div><button id="control-zoom-out" class="btn btn-small" type="button" aria-label="Zoom out">−</button><button id="control-zoom-in" class="btn btn-small" type="button" aria-label="Zoom in">+</button><button id="control-reset-offsets" class="btn btn-small" type="button" data-i18n="RESET OFFSETS">RESET OFFSETS</button></div>
       <div class="map-title"><span id="map-title-text" data-i18n="TOPOLOGY">TOPOLOGY</span><span class="sep">//</span><span id="map-dimension">--</span></div>
       <div class="railroute-clock" aria-label="Dispatch clock"><span class="clock-mark">◉</span><strong id="rr-clock">--:--:--</strong><small data-i18n="STATUS">STATUS</small></div>
       <div class="scale"><i aria-hidden="true"></i><span id="scale-label">-- m</span></div>
@@ -179,15 +196,12 @@
         <button type="submit" class="btn btn-small btn-primary" data-i18n="SAVE">SAVE</button>
       </form>
 
-      <div id="vehicle-delete-form" class="popover popover-danger" hidden>
-        <button id="vehicle-quarantine" class="btn btn-small" type="button" data-i18n="QUARANTINE">QUARANTINE</button>
-        <button id="vehicle-delete" class="btn btn-small btn-warn" type="button" data-i18n="DELETE" disabled>DELETE</button>
-        <button id="vehicle-delete-confirm" class="btn btn-small btn-danger" type="button" data-i18n="CONFIRM" disabled>CONFIRM</button>
-      </div>
+
 
       <aside id="line-edit-prompt" class="editor editor-line" hidden>
         <div class="editor-head"><h2 data-i18n="PATH EDIT">PATH EDIT</h2></div>
         <p id="node-info" class="mono-note"></p>
+        <p id="path-preview-info" class="mono-note" hidden>EXISTING: LINE · PREVIEW: CANDIDATE</p>
         <div class="node-actions">
           <button id="node-change" type="button" class="btn btn-small" data-i18n="CHANGE">CHANGE</button>
           <button id="node-add" type="button" class="btn btn-small" data-i18n="ADD">ADD</button>
@@ -201,7 +215,8 @@
     </section>
 
     <aside class="inspector" aria-label="Indications">
-      <section class="panel">
+      <div id="control-editor-mount" class="control-only"></div>
+      <section class="panel" id="indications-panel">
         <header class="panel-head"><h2 data-i18n="INDICATIONS">INDICATIONS</h2></header>
         <div class="legend">
           <div class="legend-row"><i class="sw sw-rail" aria-hidden="true"></i><span data-i18n="TRACK">TRACK</span></div>
@@ -210,19 +225,43 @@
           <div class="legend-row realtime-legend"><i class="sw sw-occupied" aria-hidden="true"></i><span data-i18n="OCCUPIED">OCCUPIED</span></div>
           <div class="legend-row realtime-legend"><i class="sw sw-locked" aria-hidden="true"></i><span data-i18n="LOCKED">LOCKED</span></div>
           <div class="legend-row realtime-legend"><i class="sw sw-reserved" aria-hidden="true"></i><span data-i18n="RESERVED">RESERVED</span></div>
+          <div class="legend-row realtime-legend"><i class="sw sw-requested" aria-hidden="true"></i><span data-i18n="REQUESTED">REQUESTED</span></div>
         </div>
       </section>
-      <section class="panel panel-grow">
+      <section class="panel panel-grow dispatch-status">
         <header class="panel-head"><h2 data-i18n="STATUS">STATUS</h2></header>
-        <p id="status" class="status-line">CONNECTING</p>
+        <p id="snapshot-health" class="status-line" role="status">CONNECTING</p>
+        <p id="status" class="status-line" role="status">--</p>
         <div id="action-drawer" class="actions" hidden>
-          <div class="actions-head"><span class="eyebrow" data-i18n="SELECTED">SELECTED</span><b id="action-code">--</b></div>
+          <div class="actions-head"><span class="eyebrow" data-i18n="SELECTED VEHICLE">SELECTED VEHICLE</span><div class="selected-heading-line"><b id="action-code">--</b><span id="action-state" class="control-only"></span></div></div>
+          <div id="vehicle-overview" class="control-only"></div>
+          <section id="vehicle-dispatch-result" class="control-only diagnostic-section" aria-labelledby="vehicle-dispatch-result-title">
+            <h3 id="vehicle-dispatch-result-title" data-i18n="DISPATCH RESULT">DISPATCH RESULT</h3>
+            <div id="vehicle-dispatch-result-body" class="dispatch-result-body" aria-live="polite"></div>
+          </section>
+          <div id="vehicle-detail" class="vehicle-detail"></div>
+          <h3 class="control-only dispatch-control-heading" data-i18n="DISPATCH CONTROL">DISPATCH CONTROL</h3>
           <div class="btn-stack">
             <button data-action="approve" class="btn btn-ok" type="button" data-i18n="APPROVE">APPROVE</button>
             <button data-action="revoke" class="btn" type="button" data-i18n="REVOKE">REVOKE</button>
             <button data-action="override" class="btn btn-warn" type="button" data-i18n="OVERRIDE">OVERRIDE</button>
           </div>
+          <div class="maintenance-control">
+            <button id="vehicle-maintenance" class="btn btn-small btn-ghost" type="button" aria-expanded="false" aria-controls="vehicle-delete-form" data-i18n="REMOVAL / MAINTENANCE">REMOVAL / MAINTENANCE</button>
+          </div>
+      <div id="vehicle-delete-form" class="maintenance-popup" role="group" aria-label="Removal and maintenance" hidden>
+        <div class="maintenance-heading"><strong data-i18n="REMOVAL / MAINTENANCE">REMOVAL / MAINTENANCE</strong><button id="vehicle-delete-close" class="btn btn-small btn-ghost" type="button" data-i18n="CLOSE">CLOSE</button></div>
+        <p class="hint" data-i18n="REMOVAL DOES NOT STOP THE VEHICLE">REMOVAL DOES NOT STOP THE VEHICLE</p>
+        <button id="vehicle-quarantine" class="btn btn-small" type="button">MARK FOR REMOVAL</button>
+        <button id="vehicle-delete" class="btn btn-small btn-warn" type="button" data-i18n="DELETE" disabled>DELETE</button>
+        <button id="vehicle-delete-confirm" class="btn btn-small btn-danger" type="button" data-i18n="CONFIRM" disabled>CONFIRM</button>
+      </div>
         </div>
+        <p id="vehicle-empty" class="hint" data-i18n="SELECT A VEHICLE FROM MAP OR REQUEST QUEUE">SELECT A VEHICLE FROM MAP OR REQUEST QUEUE</p>
+        <details class="command-history" open>
+          <summary data-i18n="RECENT EVENTS">RECENT EVENTS</summary>
+          <ol id="command-history" class="list" aria-live="polite"></ol>
+        </details>
       </section>
       <section class="panel">
         <header class="panel-head"><h2 data-i18n="SHORTCUTS">SHORTCUTS</h2></header>
@@ -235,7 +274,7 @@
 
   <footer>
     <span data-i18n="TOPOLOGY SNAPSHOT">TOPOLOGY SNAPSHOT</span>
-    <span class="footer-hint">MTRBR · WEB DISPATCH</span>
+    <span class="footer-hint">MTRBR · WEB DISPATCH</span><div id="night-legend-mount" class="control-only" aria-label="Indications"></div>
     <span id="updated">--:--:--</span>
   </footer>
 

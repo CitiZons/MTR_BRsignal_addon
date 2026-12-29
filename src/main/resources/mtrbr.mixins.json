@@ -16,6 +16,9 @@
     "VehicleExtraDataAccess",
 	"DepotManualPathMixin",
     "SidingAccess",
+    "SidingDepartureMixin",
+    "PathFinderStartAccess",
+    "SidingPathFinderStartMixin",
 	"SidingLifecycleMixin",
     "ServerSignalAspectMixin"
   ],

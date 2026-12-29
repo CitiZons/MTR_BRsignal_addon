@@ -6,8 +6,9 @@ import java.util.Optional;
 
 /** Deterministic automatic dispatcher. Manual dispatch may replace this selector. */
 public final class Dispatcher {
-	private static final Comparator<RouteRequest> FCFS_ORDER = Comparator
-			.comparingLong(RouteRequest::getCreatedTick)
+	static final Comparator<RouteRequest> DISPATCH_ORDER = Comparator
+			.comparingInt(RouteRequest::getManualPriority).reversed()
+			.thenComparingLong(RouteRequest::getCreatedTick)
 			.thenComparingLong(RouteRequest::getVehicleId);
 
 	private Dispatcher() {
@@ -21,6 +22,6 @@ public final class Dispatcher {
 				.filter(request -> request.getState() == RequestState.WAITING
 						|| request.getState() == RequestState.AUTHORIZED
 						|| request.getState() == RequestState.ACTIVE)
-				.min(FCFS_ORDER);
+				.min(DISPATCH_ORDER);
 	}
 }

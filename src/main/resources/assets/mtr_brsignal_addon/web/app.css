@@ -1684,6 +1684,21 @@ body[data-theme="swiss"] .map-title { background: var(--surface); color: var(--t
 body[data-theme="metro"] .map-title,
 body[data-theme="swiss"] .map-title { left: calc(var(--rail-w) + 34px); top: 18px; }
 
+.dispatch-status { overflow-y: auto; }
+.dispatch-status > * { flex-shrink: 0; }
+.vehicle-detail { min-width: 0; overflow-wrap: anywhere; }
+.vehicle-detail dl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 4px 8px; margin: 8px 0; font-size: 11px; }
+.vehicle-detail dt { color: var(--text-mute); }
+.vehicle-detail dd { margin: 0; text-align: right; }
+.vehicle-detail details, .command-history { font-size: 11px; padding: 5px 0; }
+.vehicle-detail details p { max-height: 116px; overflow: auto; margin: 3px 0; font-family: "Plex Mono", monospace; }
+.command-history ol { max-height: 126px; padding: 0 0 0 16px; overflow: auto; }
+.command-history li { padding: 3px 0; overflow-wrap: anywhere; }
+.command-history li[data-tone="error"] { color: var(--danger); }
+.command-history li[data-tone="warn"] { color: var(--warn); }
+.command-history li[data-tone="ok"] { color: var(--ok); }
+#snapshot-age { white-space: nowrap; }
+#snapshot-health { white-space: normal; }
 /* Schematic keeps the paper-grid language while using Day's compact panel rhythm. */
 body[data-theme="schematic"] .layout { grid-template-columns: var(--rail-w) minmax(0,1fr) var(--inspector-w); gap: 16px; padding: 16px; }
 body[data-theme="schematic"] .rail,
@@ -1738,3 +1753,198 @@ body[data-theme="bento"] .theme-toggle {
   font: 700 11px "Plex Sans", sans-serif; letter-spacing: .06em; box-shadow: 0 4px 12px rgba(34,48,71,.08);
 }
 body[data-theme="bento"] .theme-toggle::before { content: "▦"; color: var(--accent); margin-right: 7px; }
+
+/* Keep the original Night control-room style. New rules only place existing live controls
+   without obstructing the map; all other original visual styles remain selectable. */
+.control-only {display:none}
+body[data-theme="night"] #control-request-mount,
+body[data-theme="night"] #route-filter-panel,
+body[data-theme="night"] #control-line-mount,
+body[data-theme="night"] #control-editor-mount,
+body[data-theme="night"] .request-filters,
+body[data-theme="night"] .request-speed {display:block}
+body[data-theme="night"] #control-line-mount:has(#line-drawer:not(.open)),
+body[data-theme="night"] #control-editor-mount:has(.editor[hidden]):not(:has(.editor:not([hidden]))) {display:none}
+body[data-theme="night"] #control-request-mount .drawer,
+body[data-theme="night"] #control-line-mount .drawer {position:static;width:100%;max-height:none;transform:none;zoom:1;visibility:visible;opacity:1;transition:none;box-shadow:none;background:var(--surface-2);padding:9px;border-color:var(--line);gap:6px}
+body[data-theme="night"] #request-list {max-height:260px;gap:2px}
+body[data-theme="night"] .request {grid-template-columns:46px minmax(0,1fr) auto;gap:2px 5px;padding:5px;min-height:28px}
+body[data-theme="night"] .request-code {font-size:11px}
+body[data-theme="night"] .request-state {font-size:9.5px;letter-spacing:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-theme="night"] .request-speed {font:10px "Plex Mono",monospace;color:var(--text-mute);white-space:nowrap}
+body[data-theme="night"] .request-detail {font-size:9.5px}
+body[data-theme="night"] .request-filters {display:grid;gap:5px}
+body[data-theme="night"] .request-quick {display:flex;gap:3px}
+body[data-theme="night"] .request-quick button {flex:1;min-height:26px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font:10px "Plex Sans",sans-serif;color:var(--text-dim);cursor:pointer}
+body[data-theme="night"] .request-quick button[data-request-filter="WAITING"] {color:var(--warn)}
+body[data-theme="night"] .request-quick button[data-request-filter="ACTIVE"] {color:var(--ok)}
+body[data-theme="night"] .request-quick button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+body[data-theme="night"] .route-filter {display:flex;justify-content:space-between;gap:6px;width:100%;min-height:26px;padding:4px 6px;text-align:left;font:11px "Plex Sans",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text);cursor:pointer}
+body[data-theme="night"] .route-filter span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-theme="night"] .route-filter b {color:var(--text-mute);font:10px "Plex Mono",monospace}
+body[data-theme="night"] .route-filter.selected {border-color:var(--accent);background:var(--accent-soft)}
+body[data-theme="night"] #route-filter-list {max-height:144px}
+body[data-theme="night"] #control-editor-mount .editor {position:static;max-height:none;width:100%;zoom:1;box-shadow:none;margin-bottom:5px}
+body[data-theme="night"] #control-editor-mount .editor[hidden] {display:none}
+body[data-theme="night"] .inspector:has(#sensor-editor:not([hidden])) #action-drawer,
+body[data-theme="night"] .inspector:has(#line-edit-prompt:not([hidden])) #action-drawer,
+body[data-theme="night"] .inspector:has(#sensor-editor:not([hidden])) #vehicle-empty,
+body[data-theme="night"] .inspector:has(#line-edit-prompt:not([hidden])) #vehicle-empty {display:none}
+body[data-theme="night"] .rail .panel-grow {flex:none;min-height:auto}
+body[data-theme="night"] .stage-rail {left:auto;right:12px;transform:none}
+body[data-theme="night"] .map-title {max-width:calc(100% - 240px);overflow:hidden;white-space:nowrap}
+body[data-theme="night"] .map-title span {overflow:hidden;text-overflow:ellipsis}
+body[data-theme="night"] .dispatch-status {overflow:visible;flex:none}
+body[data-theme="night"] .vehicle-detail dl {font-size:11.5px}
+body[data-theme="night"] .actions-head b {font-size:16px}
+body[data-theme="night"] .btn-stack {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body[data-theme="night"] .btn-stack [data-action=override],body[data-theme="night"] #vehicle-maintenance {grid-column:1/-1}
+.maintenance-popup {margin:8px 0 0;padding:8px;border:1px solid var(--danger);border-radius:var(--radius-sm);background:var(--surface-2);display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.maintenance-popup[hidden],#vehicle-empty[hidden],#route-filter-clear[hidden] {display:none!important}
+.maintenance-heading,.maintenance-popup .hint,.maintenance-popup #vehicle-quarantine {grid-column:1/-1}
+.maintenance-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px}
+.maintenance-popup .hint {font-size:10px;line-height:1.4;margin:0;color:var(--text-dim)}
+@media(max-width:1200px){body[data-theme="night"] .map-title #map-dimension,body[data-theme="night"] .map-title .sep {display:none}}
+
+/* Free requested sections share the existing route colour. */
+.sw-requested {background:var(--accent)}
+body[data-theme="night"] .sw-requested {background:#5aa9e6;height:3px}
+
+/* Selected vehicle is the primary content. Flatten only the Night sidebars;
+   the original map, palette, themes, topbar and all other workspaces remain unchanged. */
+.maintenance-control {margin-top:8px}
+.maintenance-control #vehicle-maintenance {width:100%}
+body[data-theme="night"] .rail,body[data-theme="night"] .inspector {padding:0;gap:0}
+body[data-theme="night"] .rail .panel,body[data-theme="night"] .inspector .panel {
+  padding:9px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;flex:none
+}
+body[data-theme="night"] .rail .panel-head,body[data-theme="night"] .inspector .panel-head {margin-bottom:6px}
+body[data-theme="night"] .rail .panel-head h2,body[data-theme="night"] .inspector .panel-head h2,
+body[data-theme="night"] .drawer-head h2 {font-size:12px;font-weight:650;letter-spacing:.015em;color:var(--text)}
+body[data-theme="night"] .rail .badge {min-width:0;padding:0;background:none;border:0;color:var(--text-dim)}
+body[data-theme="night"] #control-request-mount .drawer,body[data-theme="night"] #control-line-mount .drawer {
+  border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 12px;background:transparent
+}
+body[data-theme="night"] #request-list {gap:0;max-height:274px}
+body[data-theme="night"] .request-columns,body[data-theme="night"] .request {
+  display:grid;grid-template-columns:46px minmax(61px,1fr) 37px minmax(60px,1fr);align-items:baseline;gap:3px 6px
+}
+body[data-theme="night"] .request-columns {font:10px "Plex Sans",sans-serif;color:var(--text-mute);padding:4px 5px 0}
+body[data-theme="night"] .request {border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:5px;min-height:30px}
+body[data-theme="night"] .request:hover {background:var(--surface-2)}
+body[data-theme="night"] .request.selected {background:var(--accent-soft);box-shadow:inset 2px 0 var(--accent)}
+body[data-theme="night"] .request-code {font-size:11px;font-weight:600}
+body[data-theme="night"] .request-state {font-size:10px;letter-spacing:0}
+body[data-theme="night"] .request-speed {font-size:10px;text-align:right;min-width:0}
+body[data-theme="night"] .request-next {display:block;font-size:10px;min-width:0;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-theme="night"] .request-detail {grid-column:1/-1;overflow-wrap:anywhere;white-space:normal;line-height:1.25;color:var(--text-dim);font-size:10px}
+body[data-theme="night"] .route-filter {border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:4px 6px;gap:8px}
+body[data-theme="night"] .route-filter span {white-space:normal;overflow-wrap:anywhere}
+body[data-theme="night"] .route-filter.selected {box-shadow:inset 2px 0 var(--accent)}
+body[data-theme="night"] .item,body[data-theme="night"] .player,body[data-theme="night"] .line-row {border:0;border-top:1px solid var(--line);border-radius:0;padding:4px 5px;background:transparent}
+body[data-theme="night"] .item[aria-current="true"],body[data-theme="night"] .item.selected,body[data-theme="night"] .line-row.selected {background:var(--accent-soft)}
+body[data-theme="night"] .rail .panel-grow #sensor-list {max-height:168px}
+body[data-theme="night"] .inspector #control-editor-mount {order:-1;padding:6px}
+body[data-theme="night"] .inspector #control-editor-mount:not(:has(.editor:not([hidden]))) {display:none}
+body[data-theme="night"] .inspector .dispatch-status {order:0;padding:10px 13px;display:flex;flex-direction:column;overflow:visible;min-height:0}
+body[data-theme="night"] .inspector #indications-panel {order:2}
+body[data-theme="night"] .inspector > .panel:last-child {order:3}
+body[data-theme="night"] .inspector .dispatch-status #action-drawer,body[data-theme="night"] .inspector #vehicle-empty {order:0}
+body[data-theme="night"] #action-drawer {margin:0;padding:0;border:0}
+body[data-theme="night"] #action-drawer[hidden] {display:none}
+body[data-theme="night"] .actions-head {display:block;margin:0 0 6px}
+body[data-theme="night"] .actions-head .eyebrow {font-size:11px;font-weight:600;color:var(--text-dim);letter-spacing:.04em}
+body[data-theme="night"] .selected-heading-line {display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:3px}
+body[data-theme="night"] .actions-head #action-code {font-size:26px;font-weight:650;letter-spacing:-.04em;line-height:1.2;color:var(--text)}
+body[data-theme="night"] #action-state {display:block;font-size:12px;font-weight:650;letter-spacing:.02em;padding-left:7px;border-left:2px solid currentColor;text-align:right}
+body[data-theme="night"] #vehicle-overview {display:block}
+body[data-theme="night"] .selected-identifiers {display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;margin:6px 0 8px;font-size:12px}
+body[data-theme="night"] .selected-identifiers dt {color:var(--text-dim);font-size:10.5px}
+body[data-theme="night"] .selected-identifiers dd {margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere;word-break:normal}
+body[data-theme="night"] .selected-identifiers dd:last-child {font:10px "Plex Mono",monospace;color:var(--text-dim)}
+body[data-theme="night"] .selected-readouts {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding:7px 0 9px;border-top:1px solid var(--line)}
+body[data-theme="night"] .selected-readouts>div+div {border-left:1px solid var(--line);padding-left:10px}
+body[data-theme="night"] .selected-readouts span {display:block;font-size:10.5px;color:var(--text-dim)}
+body[data-theme="night"] .selected-readouts strong {display:block;line-height:1.25;font-size:22px;font-weight:500;margin-top:2px;font-family:"Plex Mono",monospace}
+body[data-theme="night"] .selected-readouts strong small {font-size:10px;color:var(--text-dim);white-space:nowrap}
+body[data-theme="night"] .selected-readouts>div+div strong {font-family:"Plex Sans",sans-serif;font-size:15px;overflow-wrap:anywhere;line-height:1.3;margin-top:3px}
+body[data-theme="night"] #vehicle-dispatch-result {display:block}
+body[data-theme="night"] .diagnostic-section {border-top:1px solid var(--line);padding:7px 0}
+body[data-theme="night"] .diagnostic-section h3,body[data-theme="night"] .dispatch-control-heading {font-size:11.5px;letter-spacing:.02em;font-weight:650;margin:0 0 5px;color:var(--text)}
+body[data-theme="night"] .dispatch-result-body {padding:5px 7px 5px 9px;border-left:2px solid var(--line);font-size:11px;overflow-wrap:anywhere;background:var(--surface-2)}
+body[data-theme="night"] .dispatch-result-body[data-tone="error"] {border-left-color:var(--danger)}
+body[data-theme="night"] .dispatch-result-body[data-tone="ok"] {border-left-color:var(--ok)}
+body[data-theme="night"] .dispatch-result-body[data-tone="warn"] {border-left-color:var(--warn)}
+body[data-theme="night"] .dispatch-result-body[data-tone="error"] strong {color:var(--danger)}
+body[data-theme="night"] .dispatch-result-body[data-tone="ok"] strong {color:var(--ok)}
+body[data-theme="night"] .dispatch-result-body[data-tone="warn"] strong {color:var(--warn)}
+body[data-theme="night"] .dispatch-result-meta {display:flex;justify-content:space-between;gap:6px;font:10px "Plex Mono",monospace;color:var(--text-dim)}
+body[data-theme="night"] .dispatch-result-body strong {display:block;font-weight:600;font-size:12px;margin:2px 0}
+body[data-theme="night"] .dispatch-result-body p {margin:0;line-height:1.35;color:var(--text)}
+body[data-theme="night"] .result-empty {font-size:10.5px;color:var(--text-dim)}
+body[data-theme="night"] .vehicle-detail dl {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);font-size:11.5px;gap:3px 8px;margin:0}
+body[data-theme="night"] .vehicle-detail dt {color:var(--text-dim);font-size:10.5px;overflow-wrap:anywhere}
+body[data-theme="night"] .vehicle-detail dd {font-weight:500;overflow-wrap:anywhere}
+body[data-theme="night"] .request-distance-meter {appearance:none;width:100%;height:4px;display:block;margin:5px 0 6px;background:var(--line)}
+body[data-theme="night"] .request-distance-meter::-webkit-progress-bar {background:var(--line)}
+body[data-theme="night"] .request-distance-meter::-webkit-progress-value {background:var(--accent)}
+body[data-theme="night"] .request-distance-meter::-moz-progress-bar {background:var(--accent)}
+body[data-theme="night"] .evidence-counts {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 10px;font-size:9.5px;line-height:1.3;color:var(--text-dim)}
+body[data-theme="night"] .evidence-counts span {display:flex;justify-content:space-between;gap:4px;overflow-wrap:anywhere}
+body[data-theme="night"] .evidence-counts b {font:11px "Plex Mono",monospace;color:var(--text);white-space:nowrap}
+body[data-theme="night"] .section-evidence details {font-size:10.5px;margin:5px 0 0;padding:4px 0 0;border-top:1px solid var(--line)}
+body[data-theme="night"] .section-evidence summary {font-weight:600;color:var(--text);cursor:pointer}
+body[data-theme="night"] .evidence-list {max-height:160px;overflow:auto;margin-top:3px}
+body[data-theme="night"] .evidence-row {display:grid;grid-template-columns:minmax(38px,auto) minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--line);align-items:start}
+body[data-theme="night"] .evidence-id {font:11px "Plex Mono",monospace;overflow-wrap:anywhere;word-break:break-word}
+body[data-theme="night"] .evidence-flags {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 7px;font-size:9.5px;line-height:1.35;min-width:0}
+body[data-theme="night"] .evidence-flag {overflow-wrap:anywhere}
+body[data-theme="night"] .flag-occupied {color:var(--danger)}
+body[data-theme="night"] .flag-locked {color:var(--text)}
+body[data-theme="night"] .flag-reserved {color:var(--warn)}
+body[data-theme="night"] .flag-authorized {color:var(--ok)}
+body[data-theme="night"] .flag-requested {color:var(--accent)}
+body[data-theme="night"] .dispatch-control-heading {display:block;border-top:1px solid var(--line);padding-top:7px}
+body[data-theme="night"] #action-drawer .btn-stack {gap:5px}
+body[data-theme="night"] #action-drawer .btn-stack .btn {min-height:27px;border-radius:3px}
+body[data-theme="night"] .maintenance-control {padding-top:7px;border-top:1px solid var(--line);margin-top:7px}
+body[data-theme="night"] .maintenance-control #vehicle-maintenance {font-size:11px;text-align:left;color:var(--danger)}
+body[data-theme="night"] .maintenance-popup {border-radius:3px}
+body[data-theme="night"] .dispatch-status>.panel-head {order:1;border-top:1px solid var(--line);padding-top:6px;margin-top:7px}
+body[data-theme="night"] #snapshot-health {order:2;margin:3px 0;padding:4px 5px;min-height:auto}
+body[data-theme="night"] #snapshot-health[data-tone="ok"] {display:none}
+body[data-theme="night"] #status {order:3;margin:3px 0;padding:5px 6px;min-height:auto}
+body[data-theme="night"] #status[data-empty="true"],body[data-theme="night"] #status[data-duplicate="true"] {display:none}
+body[data-theme="night"] .dispatch-status:has(#snapshot-health[data-tone="ok"]):has(#status[data-empty="true"])>.panel-head,
+body[data-theme="night"] .dispatch-status:has(#snapshot-health[data-tone="ok"]):has(#status[data-duplicate="true"])>.panel-head {display:none}
+body[data-theme="night"] .command-history {order:4;border-top:1px solid var(--line);padding:6px 0 0;margin-top:7px}
+body[data-theme="night"] #indications-panel .legend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
+body[data-theme="night"] #indications-panel .legend-row {padding:0;font-size:10px;gap:6px}
+body[data-theme="night"] #indications-panel .legend-row span {overflow-wrap:anywhere}
+body[data-theme="night"] .maintenance-control #vehicle-maintenance:disabled {color:var(--text-mute)}
+@media(max-width:1500px){body[data-theme="night"] .rail .panel,body[data-theme="night"] .inspector .panel{padding:8px 10px}}
+
+/* Same complete indications, in the existing global footer; no map overlay. */
+body[data-theme="night"] #indications-panel{display:none}
+body[data-theme="night"] #night-legend-mount{display:flex;min-width:0;flex:1;justify-content:center}
+body[data-theme="night"] #night-legend-mount .legend{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+body[data-theme="night"] #night-legend-mount .legend-row{padding:0;gap:5px;font-size:9.5px;white-space:nowrap}
+body[data-theme="night"] footer .footer-hint{display:none}
+body[data-theme="night"] #night-legend-mount .sw{height:3px}
+body[data-theme="night"] #night-legend-mount .sw-signal{height:9px}
+body[data-theme="night"] #night-legend-mount .sw-platform{height:5px}
+@media(max-height:850px) {
+ body[data-theme="night"] .inspector .dispatch-status{padding:7px 10px}
+ body[data-theme="night"] .actions-head{margin-bottom:4px}
+ body[data-theme="night"] .actions-head #action-code{font-size:23px}
+ body[data-theme="night"] .selected-identifiers{gap:2px 6px;margin:3px 0 5px;font-size:11.5px}
+ body[data-theme="night"] .selected-readouts{padding:5px 0 6px}
+ body[data-theme="night"] .selected-readouts strong{font-size:20px}
+ body[data-theme="night"] .diagnostic-section{padding:5px 0}
+ body[data-theme="night"] .diagnostic-section h3,body[data-theme="night"] .dispatch-control-heading{margin-bottom:3px}
+ body[data-theme="night"] .vehicle-detail dl{gap:2px 6px}
+ body[data-theme="night"] .dispatch-result-body{padding:4px 6px}
+ body[data-theme="night"] #action-drawer .btn-stack{gap:4px}
+ body[data-theme="night"] #action-drawer .btn-stack .btn{min-height:25px}
+ body[data-theme="night"] .maintenance-control{padding-top:4px;margin-top:4px}
+}

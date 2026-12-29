@@ -28,8 +28,6 @@ import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.WeakHashMap;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.TimeUnit;
 
 /** Rebuilds a Depot path from an ordered draft of real MTR rail-graph nodes. */
 public final class DepotPathEditorService {
@@ -47,7 +45,7 @@ public final class DepotPathEditorService {
 		if (simulator == null) return loggedPathResult("WEB-PATH-SAVE", actor, request, failure("DIMENSION_NOT_FOUND"));
 		final ServerLevel level = level(server, request);
 		if (level == null) return loggedPathResult("WEB-PATH-SAVE", actor, request, failure("DIMENSION_NOT_FOUND"));
-		return loggedPathResult("WEB-PATH-SAVE", actor, request, onSimulationThread(simulator, () -> saveNodes(simulator, level, request)));
+		return loggedPathResult("WEB-PATH-SAVE", actor, request, onSimulationThread(simulator, () -> WebSessionManager.access(server, token, deviceId).canDispatch() ? saveNodes(simulator, level, request) : failure("FORBIDDEN")));
 	}
 
 	public static JsonObject previewNodes(MinecraftServer server, String token, String deviceId, JsonObject request) {
@@ -56,7 +54,7 @@ public final class DepotPathEditorService {
 		final String actor = WebSessionManager.operator(server, token);
 		final Simulator simulator = simulator(server, request);
 		if (simulator == null) return loggedPathResult("WEB-PATH-PREVIEW", actor, request, failure("DIMENSION_NOT_FOUND"));
-		return loggedPathResult("WEB-PATH-PREVIEW", actor, request, onSimulationThread(simulator, () -> previewNodes(simulator, request)));
+		return loggedPathResult("WEB-PATH-PREVIEW", actor, request, onSimulationThread(simulator, () -> WebSessionManager.access(server, token, deviceId).canDispatch() ? previewNodes(simulator, request) : failure("FORBIDDEN")));
 	}
 
 	private static JsonObject saveNodes(Simulator simulator, ServerLevel level, JsonObject request) {
@@ -75,7 +73,7 @@ public final class DepotPathEditorService {
 
 		final JsonObject result = success();
 		result.addProperty("fingerprint", fingerprint(depot));
-		result.add("segments", segments(depot.getPath()));
+		result.add("segments", WebTopologySnapshot.lineSegments(depot.getPath()));
 		result.add("nodes", editorNodesJson(depot.getPath()));
 		return result;
 	}
@@ -147,17 +145,23 @@ public final class DepotPathEditorService {
 	/** Validate the actual MTR representation before any path/cache/status is replaced. */
 	private static ObjectArrayList<PathData> rebuildPath(List<PathData> original, List<DirectedRail> edges) {
 		if (directedContinuityFailure(edges, original) != null) return null;
+		final Map<Integer, PathData> stops = scheduledStopAssignments(original, edges);
+		if (stops == null) return null;
 		final ObjectArrayList<PathData> rebuilt = new ObjectArrayList<>();
-		for (final DirectedRail edge : edges) rebuilt.add(pathData(edge, original));
-		for (int index = 0; index + 1 < rebuilt.size(); index++) {
-			final PathData before = rebuilt.get(index);
-			if (before.isOppositeRail(rebuilt.get(index + 1)) && before.getDwellTime() <= 0) {
-				// MTR's automatic stopping-index scan requires positive dwell even on a
-				// turnback rail. Native SidingPathFinder uses 1 for a non-platform reverse.
-				final PathData stop = original.stream().filter(segment -> segment.getRail() == before.getRail()
-						&& segment.getDwellTime() > 0).findFirst().orElse(before);
-				rebuilt.set(index, directedPathData(edges.get(index), stop.getSavedRailBaseId(),
-						Math.max(1, stop.getDwellTime()), stop.getStopIndex()));
+		int stopIndex = original.isEmpty() ? -1 : original.get(0).getStopIndex();
+		for (int index = 0; index < edges.size(); index++) {
+			final DirectedRail edge = edges.get(index);
+			final PathData stop = stops.get(index);
+			if (stop != null) {
+				stopIndex = stop.getStopIndex();
+				rebuilt.add(directedPathData(edge, stop.getSavedRailBaseId(), stop.getDwellTime(), stopIndex));
+			} else {
+				// Native SidingPathFinder: an ordinary edge retains the current leg's
+				// stopIndex; an additional real reversal stops for 1 ms, not at a new platform.
+				final boolean reverses = index + 1 < edges.size()
+						&& edge.rail() == edges.get(index + 1).rail()
+						&& edge.start().equals(edges.get(index + 1).end());
+				rebuilt.add(directedPathData(edge, 0, reverses ? 1 : 0, stopIndex));
 			}
 		}
 		SidingPathFinder.generatePathDataDistances(rebuilt, 0);
@@ -179,9 +183,13 @@ public final class DepotPathEditorService {
 		if (prepared.failure() != null) return prepared.failure();
 		final SolveResult solved = solve(prepared.graph(), prepared.nodes(), prepared.depot().getPath());
 		if (solved.failure() != null) return solved.failure();
-		if (rebuildPath(prepared.depot().getPath(), solved.edges()) == null) return failure("PATH_DISCONNECTED");
+		final JsonObject directedFailure = directedContinuityFailure(solved.edges(), prepared.depot().getPath());
+		if (directedFailure != null) return directedFailure;
+		final var rebuilt = rebuildPath(prepared.depot().getPath(), solved.edges());
+		if (rebuilt == null) return failure("PATH_DISCONNECTED");
 		final JsonObject result = success();
-		result.addProperty("segmentCount", solved.edges().size());
+		result.addProperty("segmentCount", rebuilt.size());
+		result.add("segments", WebTopologySnapshot.lineSegments(rebuilt));
 		return result;
 	}
 
@@ -226,7 +234,9 @@ public final class DepotPathEditorService {
 			states.clear();
 			states.putAll(nextStates);
 		}
-		return SolveResult.success(states.values().stream().min(Comparator.comparingDouble(PlannedRoute::cost)).orElseThrow().edges());
+		final List<DirectedRail> result = states.values().stream().min(Comparator.comparingDouble(PlannedRoute::cost)).orElseThrow().edges();
+		if (scheduledStopAssignments(original, result) == null) return SolveResult.failure(failure("PATH_STOP_SEQUENCE_MISMATCH"));
+		return SolveResult.success(result);
 	}
 
 	private static List<Leg> findLegs(Map<Position, List<DirectedRail>> outgoing, Position start, DirectedRail incoming, Position end, Set<Rail> scheduledStops) {
@@ -286,16 +296,73 @@ public final class DepotPathEditorService {
 		return edge.rail().getHexId() + ":" + edge.start().getX() + "," + edge.start().getY() + "," + edge.start().getZ() + "->" + edge.end().getX() + "," + edge.end().getY() + "," + edge.end().getZ();
 	}
 
-	private static PathData pathData(DirectedRail edge, List<PathData> original) {
+	/**
+	 * Match native scheduled stops by occurrence, not by the first use of a physical rail.
+	 * A legacy cache may duplicate exactly the same stop index on both directions; keep
+	 * one canonical record, but reject conflicting metadata. Distinct indices on a
+	 * revisited platform remain distinct scheduled stops.
+	 */
+	private static Map<Integer, PathData> scheduledStopAssignments(List<PathData> original, List<DirectedRail> edges) {
+		final List<PathData> scheduled = new ArrayList<>();
+		final Map<Integer, PathData> byStopIndex = new HashMap<>();
 		for (final PathData segment : original) {
-			if (segment.getRail() == edge.rail() && travelStart(segment).equals(edge.start()) && travelEnd(segment).equals(edge.end())) return new PathData(segment, segment.getStartDistance(), segment.getEndDistance());
-		}
-		for (final PathData segment : original) {
-			if (segment.getRail() == edge.rail()) {
-				return directedPathData(edge, segment.getSavedRailBaseId(), segment.getDwellTime(), segment.getStopIndex());
+			if (segment.getSavedRailBaseId() == 0) continue;
+			final Rail rail = segment.getRail();
+			if (segment.getDwellTime() <= 0 || segment.getStopIndex() < 0 || !(rail.isPlatform() || rail.isSiding())) return null;
+			final PathData previous = byStopIndex.putIfAbsent(segment.getStopIndex(), segment);
+			if (previous != null) {
+				if (previous.getSavedRailBaseId() != segment.getSavedRailBaseId()
+						|| previous.getDwellTime() != segment.getDwellTime()
+						|| !stopRailKey(previous.getRail()).equals(stopRailKey(rail))) return null;
+				continue;
 			}
+			if (!scheduled.isEmpty() && scheduled.get(scheduled.size() - 1).getStopIndex() >= segment.getStopIndex()) return null;
+			scheduled.add(segment);
 		}
-		return directedPathData(edge, 0, 0, -1);
+		final Map<Integer, PathData> result = new HashMap<>();
+		if (scheduled.isEmpty()) return result;
+
+		final Map<String, List<Integer>> occurrences = new HashMap<>();
+		final Map<StopDirection, List<Integer>> directedOccurrences = new HashMap<>();
+		for (int index = 0; index < edges.size(); index++) {
+			final DirectedRail edge = edges.get(index);
+			final String key = stopRailKey(edge.rail());
+			occurrences.computeIfAbsent(key, ignored -> new ArrayList<>()).add(index);
+			directedOccurrences.computeIfAbsent(new StopDirection(key, edge.start(), edge.end()), ignored -> new ArrayList<>()).add(index);
+		}
+
+		// Backwards feasibility establishes the latest possible occurrence for each
+		// remaining scheduled stop. Forward selection can then prefer the original
+		// direction without skipping an otherwise reachable later stop.
+		final int[] latest = new int[scheduled.size()];
+		int bound = edges.size() - 1;
+		for (int i = scheduled.size() - 1; i >= 0; i--) {
+			latest[i] = stopOccurrence(occurrences.get(stopRailKey(scheduled.get(i).getRail())), bound, false);
+			if (latest[i] < 0) return null;
+			bound = latest[i] - 1;
+		}
+		int first = 0;
+		for (int i = 0; i < scheduled.size(); i++) {
+			final PathData stop = scheduled.get(i);
+			final String key = stopRailKey(stop.getRail());
+			int selected = stopOccurrence(directedOccurrences.get(new StopDirection(key, travelStart(stop), travelEnd(stop))), first, true);
+			if (selected < 0 || selected > latest[i]) selected = stopOccurrence(occurrences.get(key), first, true);
+			if (selected < 0 || selected > latest[i]) return null;
+			result.put(selected, stop);
+			first = selected + 1;
+		}
+		return result;
+	}
+
+	private static String stopRailKey(Rail rail) {
+		return rail.getHexId() + ":" + rail.isPlatform() + ":" + rail.isSiding();
+	}
+
+	private static int stopOccurrence(List<Integer> occurrences, int bound, boolean forward) {
+		if (occurrences == null) return -1;
+		int index = Collections.binarySearch(occurrences, bound);
+		if (index < 0) index = forward ? -index - 1 : -index - 2;
+		return index < 0 || index >= occurrences.size() ? -1 : occurrences.get(index);
 	}
 
 	private static PathData directedPathData(DirectedRail edge, long savedRailBaseId, long dwellTime, int stopIndex) {
@@ -403,32 +470,7 @@ public final class DepotPathEditorService {
 	}
 
 
-	private static JsonArray segments(List<PathData> path) {
-		final JsonArray result = new JsonArray();
-		for (int index = 0; index < path.size(); index++) {
-			final PathData segment = path.get(index);
-			final JsonObject value = new JsonObject();
-			value.addProperty("index", index);
-			value.addProperty("rail", segment.getHexId(false));
-			value.addProperty("platform", segment.getRail().isPlatform());
-			value.add("points", points(segment));
-			result.add(value);
-		}
-		return result;
-	}
 
-	private static JsonArray points(PathData segment) {
-		final int count = Math.max(2, Math.min(64, (int) Math.ceil(segment.getRailLength() / 2) + 1));
-		final JsonArray result = new JsonArray();
-		for (int index = 0; index < count; index++) {
-			final var point = segment.getPosition(segment.getRailLength() * index / (count - 1));
-			final JsonArray coordinate = new JsonArray();
-			coordinate.add(point.x);
-			coordinate.add(point.z);
-			result.add(coordinate);
-		}
-		return result;
-	}
 
 	private static Depot depot(Simulator simulator, String id) {
 		try {
@@ -471,18 +513,11 @@ public final class DepotPathEditorService {
 	}
 
 	private static JsonObject onSimulationThread(Simulator simulator, java.util.function.Supplier<JsonObject> action) {
-		final CompletableFuture<JsonObject> result = new CompletableFuture<>();
-		simulator.run(() -> {
-			try {
-				result.complete(action.get());
-			} catch (RuntimeException exception) {
-				result.complete(failure("EDITOR_ERROR"));
-			}
-		});
 		try {
-			return result.get(2, TimeUnit.SECONDS);
-		} catch (Exception ignored) {
-			return failure("EDITOR_BUSY");
+			return WebTopologySnapshot.runQueued(simulator::run, action, 2000, failure("EDITOR_BUSY"),
+					() -> failure("EDITOR_IN_PROGRESS"));
+		} catch (RuntimeException exception) {
+			return failure("EDITOR_ERROR");
 		}
 	}
 
@@ -564,6 +599,8 @@ public final class DepotPathEditorService {
 
 	private record DirectedRail(Position start, Position end, Rail rail, boolean existingPathEdge) {
 		private String sectionId() { return rail.getHexId(); }
+	}
+	private record StopDirection(String railKey, Position from, Position to) {
 	}
 	private record RouteState(String sectionId, Angle facing) {
 	}

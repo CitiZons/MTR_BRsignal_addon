@@ -5,6 +5,7 @@ import org.mtr.libraries.javax.servlet.http.HttpServletRequest;
 import org.mtr.libraries.javax.servlet.http.HttpServletResponse;
 import org.mtr.libraries.com.google.gson.JsonObject;
 import org.mtr.libraries.com.google.gson.JsonParser;
+import org.mtrbr.server.RouteRequestManager.DispatchResult;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,6 +16,7 @@ public final class MtrbrWebServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		secure(response);
 		final String path = request.getPathInfo() == null || request.getPathInfo().equals("/") ? "/index.html" : request.getPathInfo();
+		if (path.startsWith("/api/")) response.setHeader("Cache-Control", "no-store");
 		 switch (path) {
             case "/api/sensors" -> protectedJson(response, token(request), deviceId(request), org.mtrbr.server.SensorManager.published());
 			case "/api/topology" -> protectedJson(response, token(request), deviceId(request), WebTopologySnapshot.topologyJson());
@@ -40,34 +42,65 @@ public final class MtrbrWebServlet extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
 		secure(response);
+		response.setHeader("Cache-Control", "no-store");
+		final String path = request.getPathInfo();
+		if (!"/api/sensors/save".equals(path) && !"/api/lines/preview-nodes".equals(path)
+				&& !"/api/lines/save-nodes".equals(path) && !"/api/commands".equals(path)) {
+			response.sendError(HttpServletResponse.SC_NOT_FOUND);
+			return;
+		}
+		final JsonObject body;
+		try {
+			body = JsonParser.parseReader(request.getReader()).getAsJsonObject();
+		} catch (RuntimeException exception) {
+			send(response, HttpServletResponse.SC_BAD_REQUEST, "application/json; charset=UTF-8", "{\"ok\":false,\"reason\":\"INVALID_REQUEST\"}");
+			return;
+		}
 		if ("/api/sensors/save".equals(request.getPathInfo())) {
             try {
-                final JsonObject result = SensorWebService.save(token(request), deviceId(request), JsonParser.parseReader(request.getReader()).getAsJsonObject());
+                final JsonObject result = SensorWebService.save(token(request), deviceId(request), body);
                 send(response, result.get("ok").getAsBoolean() ? 200 : 400, "application/json; charset=UTF-8", result.toString());
             } catch (RuntimeException e) { send(response, 400, "application/json; charset=UTF-8", "{\"ok\":false,\"reason\":\"INVALID_REQUEST\"}"); }
         } else if ("/api/lines/preview-nodes".equals(request.getPathInfo())) {
-			final JsonObject body = JsonParser.parseReader(request.getReader()).getAsJsonObject();
 			final JsonObject result = DepotPathEditorService.previewNodes(WebTopologySnapshot.server(), token(request), deviceId(request), body);
 			send(response, result.get("ok").getAsBoolean() ? HttpServletResponse.SC_OK : HttpServletResponse.SC_CONFLICT, "application/json; charset=UTF-8", result.toString());
 		} else if ("/api/lines/save-nodes".equals(request.getPathInfo())) {
-			final JsonObject body = JsonParser.parseReader(request.getReader()).getAsJsonObject();
 			final JsonObject result = DepotPathEditorService.saveNodes(WebTopologySnapshot.server(), token(request), deviceId(request), body);
 			send(response, result.get("ok").getAsBoolean() ? HttpServletResponse.SC_OK : HttpServletResponse.SC_CONFLICT, "application/json; charset=UTF-8", result.toString());
 		} else if ("/api/commands".equals(request.getPathInfo())) {
-			final JsonObject body = JsonParser.parseReader(request.getReader()).getAsJsonObject();
-			final String action = body.has("action") ? body.get("action").getAsString() : "";
+			final String action = body.has("action") && body.get("action").isJsonPrimitive() ? body.get("action").getAsString() : "";
 			final boolean accepted;
 			if ("name_signal".equals(action)) {
 				accepted = body.has("signalId") && WebTopologySnapshot.renameSignal(token(request), deviceId(request), body.get("signalId").getAsString(), body.has("name") ? body.get("name").getAsString() : "");
 			} else {
 				final long vehicleId;
 				try {
-					vehicleId = body.has("vehicleId") ? Long.parseLong(body.get("vehicleId").getAsString()) : Long.MIN_VALUE;
+					vehicleId = body.has("vehicleId") && body.get("vehicleId").isJsonPrimitive() ? Long.parseLong(body.get("vehicleId").getAsString()) : Long.MIN_VALUE;
 				} catch (NumberFormatException exception) {
 					send(response, HttpServletResponse.SC_BAD_REQUEST, "application/json; charset=UTF-8", "{\"ok\":false,\"reason\":\"INVALID_VEHICLE_ID\"}");
 					return;
 				}
-				accepted = WebTopologySnapshot.dispatch(token(request), deviceId(request), action, vehicleId);
+				if (WebTopologySnapshot.isRouteAction(action)) {
+					final String expectedRequestId = body.has("requestId") && body.get("requestId").isJsonPrimitive() ? body.get("requestId").getAsString() : null;
+					final DispatchResult result;
+					try {
+						result = WebTopologySnapshot.dispatchRoute(token(request), deviceId(request), action, vehicleId, expectedRequestId);
+					} catch (RuntimeException exception) {
+						send(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "application/json; charset=UTF-8", commandJson(new DispatchResult(false, "DISPATCH_ERROR", "")));
+						return;
+					}
+					send(response, commandStatus(result), "application/json; charset=UTF-8", commandJson(result));
+					return;
+				}
+				try {
+					accepted = WebTopologySnapshot.dispatch(token(request), deviceId(request), action, vehicleId);
+				} catch (WebTopologySnapshot.RemovalInProgressException exception) {
+					send(response, HttpServletResponse.SC_CONFLICT, "application/json; charset=UTF-8", "{\"ok\":false,\"reason\":\"REMOVAL_IN_PROGRESS\"}");
+					return;
+				} catch (RuntimeException exception) {
+					send(response, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "application/json; charset=UTF-8", "{\"ok\":false,\"reason\":\"REMOVAL_ERROR\"}");
+					return;
+				}
 			}
 			if (accepted) {
 				send(response, "application/json; charset=UTF-8", "{\"ok\":true}");
@@ -77,6 +110,19 @@ public final class MtrbrWebServlet extends HttpServlet {
 		} else {
 			response.sendError(HttpServletResponse.SC_NOT_FOUND);
 		}
+	}
+
+	static int commandStatus(DispatchResult result) {
+		if (result.accepted()) return HttpServletResponse.SC_OK;
+		return "DISPATCH_REJECTED".equals(result.reason()) ? HttpServletResponse.SC_FORBIDDEN : HttpServletResponse.SC_CONFLICT;
+	}
+
+	static String commandJson(DispatchResult result) {
+		final JsonObject body = new JsonObject();
+		body.addProperty("ok", result.accepted());
+		body.addProperty("reason", result.reason());
+		body.addProperty("detail", result.detail());
+		return body.toString();
 	}
 
 	/** Defence in depth for the private operator console: no framing, no MIME sniffing,

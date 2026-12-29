@@ -179,9 +179,9 @@ function selectSensorSection(event) {
   draw();
 }
 
-async function refreshSensors() {
+async function refreshSensors(signal = AbortSignal.timeout(5000)) {
   try {
-    const response = await fetch('api/sensors', { cache: 'no-store', ...requestOptions });
+    const response = await api('api/sensors', { signal });
     if (!response.ok) return;
     sensors = await response.json();
     renderSensorList();

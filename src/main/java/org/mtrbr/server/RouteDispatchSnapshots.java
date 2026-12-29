@@ -151,7 +151,11 @@ final class RouteDispatchSnapshots {
 						currentSpeedKmh(vehicle),
 						routeName(vehicle), routeDestination(vehicle), routeNextStation(vehicle),
 						countOccupiedBlocks(simulator, vehicle),
-						countAuthorizedBlocks(vehicle), countLockedBlocks(simulator, vehicle)))
+						countAuthorizedBlocks(vehicle), countLockedBlocks(simulator, vehicle),
+						vehicle.request == null ? "" : vehicle.request.getRequestId(),
+						vehicle.request == null ? "" : vehicle.request.getReason(),
+						RouteRequestManager.approveCandidate(vehicle), RouteRequestManager.revokeCandidate(vehicle),
+						RouteOverride.canGrantOneShotOverride(vehicle) && vehicle.overrideState != OverrideState.ONE_SHOT))
 				.toList());
 		final long snapshotTick = SectionStateManager.getCurrentTick();
 		state.vehicles.values().forEach(vehicle -> {

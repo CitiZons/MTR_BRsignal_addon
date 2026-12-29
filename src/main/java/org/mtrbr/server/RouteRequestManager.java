@@ -6,7 +6,6 @@ import org.mtr.core.simulation.Simulator;
 import org.mtrbr.mixin.SidingAccess;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -447,7 +446,7 @@ public final class RouteRequestManager {
 			}
 		}
 		waiting.stream()
-				.sorted(Comparator.comparingLong(RouteRequest::getCreatedTick).thenComparingLong(RouteRequest::getVehicleId))
+				.sorted(Dispatcher.DISPATCH_ORDER)
 				.forEach(item -> MtrbrDebugLog.event("MTRBR-FCFS-ORDER", "vehicle=" + item.getVehicleId()
 						+ " request=" + item.getRequestId() + " sequence=" + item.getCreatedTick()
 						+ " priority=" + item.getManualPriority()));
@@ -673,11 +672,7 @@ public final class RouteRequestManager {
 	public record DispatchResult(boolean accepted, String reason, String detail) {}
 
 	public static void approveWaiting(Simulator simulator, long vehicleId, java.util.function.Consumer<DispatchResult> reply) {
-		simulator.run(() -> {
-			final State state = STATES.get(simulator);
-			final VehicleState vehicle = state == null ? null : state.vehicles.get(vehicleId);
-			reply.accept(approveAuthorization(simulator, state, vehicle));
-		});
+		simulator.run(() -> reply.accept(dispatchOnSimulationThread(simulator, vehicleId, "approve", null)));
 	}
 
 	/** Simulation-thread operation shared with behavior regression fixtures. */
@@ -706,17 +701,7 @@ public final class RouteRequestManager {
 	}
 
 	public static void revokePendingAuthorization(Simulator simulator, long vehicleId, java.util.function.Consumer<DispatchResult> reply) {
-		simulator.run(() -> {
-			final State state = STATES.get(simulator);
-			final VehicleState vehicle = state == null ? null : state.vehicles.get(vehicleId);
-			final DispatchResult result = RouteAuthorizationLifecycle.revokeAuthorization(simulator, vehicle);
-			if (result.accepted()) {
-				state.audit.add("tick=" + SectionStateManager.getCurrentTick() + " dispatcher-revoke vehicle=" + vehicleId);
-			} else {
-				MtrbrDebugLog.event("DISPATCH", "revoke vehicle=" + vehicleId + " accepted=false reason=" + result.reason());
-			}
-			reply.accept(result);
-		});
+		simulator.run(() -> reply.accept(dispatchOnSimulationThread(simulator, vehicleId, "revoke", null)));
 	}
 
 	/** 一次性越过当前红灯：执行层放行一个信号边界后自动失效。 */
@@ -725,30 +710,62 @@ public final class RouteRequestManager {
 	}
 
 	public static void grantOneShotOverride(Simulator simulator, long vehicleId, java.util.function.Consumer<DispatchResult> reply) {
-		simulator.run(() -> {
-			final State state = STATES.get(simulator);
-			final VehicleState vehicle = state == null ? null : state.vehicles.get(vehicleId);
-			final boolean eligible = RouteOverride.canGrantOneShotOverride(vehicle);
-			final OverrideFace target = eligible ? RouteOverride.nextRedOverrideFace(simulator, vehicle) : null;
-			if (eligible && target != null && Double.isFinite(target.distance())) {
-				vehicle.overridePermit = new OverridePermit(OverrideState.ONE_SHOT, vehicleId, vehicle.request.getRequestId(), target.key(),
-						vehicle.head, target.distance(), vehicle.path.getFingerprint(), SectionStateManager.getTopologyRevision(simulator), SectionStateManager.getCurrentTick());
-				vehicle.overrideEndDistance = target.distance();
-				vehicle.oneShotOverride = true;
-				vehicle.overrideState = OverrideState.ONE_SHOT;
-				MtrbrDebugLog.event("OVERRIDE", "vehicle=" + vehicleId + " request=" + vehicle.request.getRequestId() + " face=" + target.key() + " boundary=" + target.distance());
-				state.audit.add("tick=" + SectionStateManager.getCurrentTick() + " dispatcher-override vehicle=" + vehicleId + " until=" + vehicle.overrideEndDistance);
-				reply.accept(new DispatchResult(true, "override", ""));
-			} else {
-				final String reason = vehicle == null || vehicle.request == null ? "REQUEST_NOT_READY"
-						: RouteAuthorizationLifecycle.isTerminal(vehicle.request.getState()) ? "REQUEST_TERMINAL"
-						: vehicle.path == null || vehicle.path.isEmpty() ? "PATH_EMPTY"
-						: vehicle.authorization != null ? "ALREADY_AUTHORIZED"
-						: target == null ? "NO_RED_FACE" : "INVALID_TARGET";
-				MtrbrDebugLog.event("OVERRIDE", "vehicle=" + vehicleId + " accepted=false reason=" + reason);
-				reply.accept(new DispatchResult(false, reason.toLowerCase(java.util.Locale.ROOT), ""));
+		simulator.run(() -> reply.accept(dispatchOnSimulationThread(simulator, vehicleId, "override", null)));
+	}
+
+	/** Run one dispatcher operation on the owning simulator thread. The Web caller waits for the actual result. */
+	public static DispatchResult dispatchOnSimulationThread(Simulator simulator, long vehicleId, String action, String expectedRequestId) {
+		final State state = STATES.get(simulator);
+		final VehicleState vehicle = state == null ? null : state.vehicles.get(vehicleId);
+		if (expectedRequestId != null && (vehicle == null || vehicle.request == null || !expectedRequestId.equals(vehicle.request.getRequestId()))) {
+			return new DispatchResult(false, "request_changed", "");
+		}
+		return switch (action) {
+			case "approve" -> approveAuthorization(simulator, state, vehicle);
+			case "revoke" -> {
+				final DispatchResult result = RouteAuthorizationLifecycle.revokeAuthorization(simulator, vehicle);
+				if (result.accepted()) state.audit.add("tick=" + SectionStateManager.getCurrentTick() + " dispatcher-revoke vehicle=" + vehicleId);
+				else MtrbrDebugLog.event("DISPATCH", "revoke vehicle=" + vehicleId + " accepted=false reason=" + result.reason());
+				yield result;
 			}
-		});
+			case "override" -> grantOverride(simulator, state, vehicle, vehicleId);
+			default -> new DispatchResult(false, "unknown_action", "");
+		};
+	}
+
+	static boolean approveCandidate(VehicleState vehicle) {
+		if (vehicle == null || vehicle.request == null || vehicle.path == null || RouteAuthorizationLifecycle.isTerminal(vehicle.request.getState())) return false;
+		return vehicle.authorization == null
+				? vehicle.request.getState() == RequestState.WAITING || vehicle.request.canTransitionTo(RequestState.CHECKING)
+				: vehicle.request.getState() == RequestState.AUTHORIZED || vehicle.request.getState() == RequestState.ACTIVE;
+	}
+
+	static boolean revokeCandidate(VehicleState vehicle) {
+		return vehicle != null && vehicle.request != null && !RouteAuthorizationLifecycle.isTerminal(vehicle.request.getState())
+				&& vehicle.request.canTransitionTo(RequestState.REVOKED);
+	}
+
+	private static DispatchResult grantOverride(Simulator simulator, State state, VehicleState vehicle, long vehicleId) {
+		final boolean eligible = RouteOverride.canGrantOneShotOverride(vehicle);
+		final OverrideFace target = eligible ? RouteOverride.nextRedOverrideFace(simulator, vehicle) : null;
+		if (eligible && target != null && Double.isFinite(target.distance())) {
+			vehicle.overridePermit = new OverridePermit(OverrideState.ONE_SHOT, vehicleId, vehicle.request.getRequestId(), target.key(),
+					vehicle.head, target.distance(), vehicle.path.getFingerprint(), SectionStateManager.getTopologyRevision(simulator), SectionStateManager.getCurrentTick());
+			vehicle.overrideEndDistance = target.distance();
+			vehicle.oneShotOverride = true;
+			vehicle.overrideState = OverrideState.ONE_SHOT;
+			MtrbrDebugLog.event("OVERRIDE", "vehicle=" + vehicleId + " request=" + vehicle.request.getRequestId() + " face=" + target.key() + " boundary=" + target.distance());
+			state.audit.add("tick=" + SectionStateManager.getCurrentTick() + " dispatcher-override vehicle=" + vehicleId + " until=" + vehicle.overrideEndDistance);
+			return new DispatchResult(true, "override", "");
+		} else {
+			final String reason = vehicle == null || vehicle.request == null ? "REQUEST_NOT_READY"
+					: RouteAuthorizationLifecycle.isTerminal(vehicle.request.getState()) ? "REQUEST_TERMINAL"
+					: vehicle.path == null || vehicle.path.isEmpty() ? "PATH_EMPTY"
+					: vehicle.authorization != null ? "ALREADY_AUTHORIZED"
+					: target == null ? "NO_RED_FACE" : "INVALID_TARGET";
+			MtrbrDebugLog.event("OVERRIDE", "vehicle=" + vehicleId + " accepted=false reason=" + reason);
+			return new DispatchResult(false, reason.toLowerCase(java.util.Locale.ROOT), "");
+		}
 	}
 
 	public static boolean hasValidOneShotOverride(Simulator simulator, long vehicleId) {
@@ -903,7 +920,11 @@ public final class RouteRequestManager {
 	public record VehicleSnapshot(long vehicleId, String vehicleCode, PathSnapshot path, double head, double tail) {
 	}
 
-	public record RequestSnapshot(long vehicleId, String vehicleCode, RequestState state, double head, double controlDistance, double endDistance, double authorizationEndDistance, boolean authorized, boolean oneShotOverride, double speedKmh, String routeName, String destination, String nextStation, int occupiedBlocks, int authorizedBlocks, int lockedBlocks) {
+	public record RequestSnapshot(long vehicleId, String vehicleCode, RequestState state, double head, double controlDistance, double endDistance, double authorizationEndDistance, boolean authorized, boolean oneShotOverride, double speedKmh, String routeName, String destination, String nextStation, int occupiedBlocks, int authorizedBlocks, int lockedBlocks, String requestId, String reason, boolean approveCandidate, boolean revokeCandidate, boolean overrideCandidate) {
+		// Existing in-game network encoding and constructor remain unchanged; additions are Web-only.
+		public RequestSnapshot(long vehicleId, String vehicleCode, RequestState state, double head, double controlDistance, double endDistance, double authorizationEndDistance, boolean authorized, boolean oneShotOverride, double speedKmh, String routeName, String destination, String nextStation, int occupiedBlocks, int authorizedBlocks, int lockedBlocks) {
+			this(vehicleId, vehicleCode, state, head, controlDistance, endDistance, authorizationEndDistance, authorized, oneShotOverride, speedKmh, routeName, destination, nextStation, occupiedBlocks, authorizedBlocks, lockedBlocks, "", "", false, false, false);
+		}
 	}
 
 	private static boolean isAuthorizedFace(Authorization authorization, PathSnapshot.FaceTraversal face) {

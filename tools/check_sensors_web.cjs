@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
       Object.assign(sensor, JSON.parse(body).config); res.end('{"ok":true}');
     }); return;
   }
-  const fixtures = { topology: { dimensions: [dimension] }, state: { dimensions: [{ id: dimension.id, sections: [], requests: [], players: [], signalAspects: {} }] }, lines: { dimensions: [{ id: dimension.id, depots: [] }] }, sensors: [sensor] };
+  const fixtures = { topology: { dimensions: [dimension] }, state: { generatedAt: Date.now(), dimensions: [{ id: dimension.id, topologyRevision: dimension.revision, sections: [], requests: [], players: [], signalAspects: {} }] }, lines: { dimensions: [{ id: dimension.id, depots: [] }] }, sensors: [sensor] };
   const name = url.pathname.split('/').at(-1);
   if (fixtures[name]) { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(fixtures[name])); return; }
   const file = path.join(root, name || 'index.html');

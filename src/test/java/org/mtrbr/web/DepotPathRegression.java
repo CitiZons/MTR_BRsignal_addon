@@ -52,10 +52,15 @@ public final class DepotPathRegression {
         railCache.setAccessible(true);
         railCache.invoke(running, simulator.positionsToRail);
         railCache.invoke(platform, simulator.positionsToRail);
+        test("native unlimited train departure skips incomplete siding", org.mtrbr.server.NativeSidingDepartureRegression::run);
         test("native reverse LINE nodes are directed and read-only", DepotPathRegression::nativeNodes);
         test("LINE starting in reverse retains both endpoints", DepotPathRegression::reverseFirst);
         test("new reverse PathData uses native endpoint angles and metadata", DepotPathRegression::newReverse);
-        test("same rail reuse distinguishes inbound/outbound metadata", DepotPathRegression::reuseDirection);
+        test("directed platform stop metadata survives reversal", DepotPathRegression::reuseDirection);
+        test("repeat platform occurrences preserve distinct dwell and stop index", DepotPathRegression::orderedStopOccurrences);
+        test("LINE rejects skipped mandatory stop with unchanged native path", DepotPathRegression::requiredStopGuard);
+        test("stop order, duplicate metadata, and changed platform type are checked", DepotPathRegression::stopSequenceIntegrity);
+        test("extra path edges retain native stop index and reversal dwell", DepotPathRegression::legMetadata);
         test("platform turnback survives rebuild, distance calculation and serialization", DepotPathRegression::roundTrip);
         test("wrong-direction and disconnected PathData are rejected", DepotPathRegression::validation);
         test("invalid replacement preserves native path and generation status", DepotPathRegression::invalidApply);
@@ -94,21 +99,128 @@ public final class DepotPathRegression {
         final PathData expected = nativeSegment(platform, C, B, 12, 10000, 2);
         equal(json(expected), json(actual), "native angles, direction and stop metadata");
         check(actual.reversePositions, "C -> B must reverse");
-        final PathData runningReverse = (PathData) call("pathData", edge(running, B, A), List.of());
-        equal(json(nativeSegment(running, B, A, 0, 0, -1)), json(runningReverse), "new reverse non-platform leg");
+        final PathData runningReverse = rebuild(List.of(), List.of(edge(running, B, A))).get(0);
+        equal(json(distances(List.of(nativeSegment(running, B, A, 0, 0, -1))).get(0)), json(runningReverse), "new reverse non-platform leg");
     }
 
     private static void reuseDirection() throws Exception {
-        final PathData outbound = nativeSegment(platform, C, B, 42, 20000, 7);
-        final PathData inbound = nativeSegment(platform, B, C, 12, 10000, 1);
-        final List<PathData> original = List.of(outbound, inbound);
-        equal(json(inbound), json((PathData) call("pathData", edge(platform, B, C), original)), "do not reuse opposite occurrence");
-        equal(json(outbound), json((PathData) call("pathData", edge(platform, C, B), original)), "retain exact reverse metadata");
-        final PathData reversedFallback = (PathData) call("pathData", edge(platform, C, B), List.of(inbound));
-        check(reversedFallback.reversePositions, "fallback must not duplicate inbound direction");
-        equal(12L, reversedFallback.getSavedRailBaseId(), "fallback platform identity");
-        equal(10000L, reversedFallback.getDwellTime(), "fallback dwell");
-        equal(1, reversedFallback.getStopIndex(), "fallback stop metadata");
+        final PathData outbound = nativeSegment(platform, C, B, 12, 20000, 1);
+        final PathData inbound = nativeSegment(platform, B, C, 12, 10000, 2);
+        final List<PathData> rebuilt = rebuild(List.of(outbound, inbound),
+                List.of(edge(platform, C, B), edge(platform, B, C)));
+        check(rebuilt != null, "directed stop occurrences remain connected");
+        stopMetadata(rebuilt.get(0), 12, 20000, 1);
+        stopMetadata(rebuilt.get(1), 12, 10000, 2);
+        check(rebuilt.get(0).reversePositions && !rebuilt.get(1).reversePositions, "exact directed occurrences");
+        final PathData reversedFallback = rebuild(List.of(inbound), List.of(edge(platform, C, B))).get(0);
+        check(reversedFallback.reversePositions, "explicit reverse fallback retains actual direction");
+        stopMetadata(reversedFallback, 12, 10000, 2);
+
+        final List<PathData> extraReverse = rebuild(List.of(inbound),
+                List.of(edge(platform, C, B), edge(platform, B, C)));
+        stopMetadata(extraReverse.get(0), 0, 1, 2);
+        stopMetadata(extraReverse.get(1), 12, 10000, 2);
+    }
+
+    private static void stopMetadata(PathData path, long id, long dwell, int index) {
+        equal(id, path.getSavedRailBaseId(), "scheduled rail identity");
+        equal(dwell, path.getDwellTime(), "dwell");
+        equal(index, path.getStopIndex(), "native stop index");
+    }
+
+    private static Rail otherPlatform(Position start, Position end) {
+        return Rail.newPlatformRail(start, Angle.E, end, Angle.W, Rail.Shape.QUADRATIC, 0,
+                new ObjectArrayList<>(), TransportMode.TRAIN);
+    }
+
+    private static void orderedStopOccurrences() throws Exception {
+        final Rail terminal = otherPlatform(A, B);
+        final List<PathData> original = List.of(
+                nativeSegment(terminal, A, B, 0, 0, 0),
+                nativeSegment(platform, B, C, 12, 10000, 1),
+                nativeSegment(platform, C, B, 0, 0, 1),
+                nativeSegment(terminal, B, A, 42, 8000, 2),
+                nativeSegment(terminal, A, B, 0, 0, 2),
+                nativeSegment(platform, B, C, 12, 18000, 3),
+                nativeSegment(platform, C, B, 0, 0, 3),
+                nativeSegment(terminal, B, A, 0, 0, 3));
+        final List<Object> draft = List.of(edge(terminal, A, B), edge(platform, B, C),
+                edge(platform, C, B), edge(terminal, B, A), edge(terminal, A, B),
+                edge(platform, B, C), edge(platform, C, B), edge(terminal, B, A));
+        final List<PathData> rebuilt = rebuild(original, draft);
+        check(rebuilt != null, "repeated directed platform with distinct ordered stop indices");
+        for (int i = 0; i < original.size(); i++) {
+            final PathData source = original.get(i);
+            stopMetadata(rebuilt.get(i), source.getSavedRailBaseId(), source.getDwellTime(), source.getStopIndex());
+        }
+        final List<PathData> ordered = List.of(nativeSegment(platform, B, C, 12, 10000, 1),
+                nativeSegment(terminal, B, A, 42, 8000, 2));
+        final List<PathData> earlyReverse = rebuild(ordered, List.of(edge(platform, C, B),
+                edge(terminal, B, A), edge(terminal, A, B), edge(platform, B, C)));
+        check(earlyReverse != null, "do not prefer a later exact facing when it would skip another scheduled stop");
+        stopMetadata(earlyReverse.get(0), 12, 10000, 1);
+        stopMetadata(earlyReverse.get(1), 42, 8000, 2);
+        stopMetadata(earlyReverse.get(3), 0, 0, 2);
+    }
+
+    private static void requiredStopGuard() throws Exception {
+        final Position a = new Position(0, -60, 0);
+        final Position b = new Position(20, -60, 10);
+        final Position c = new Position(40, -60, 10);
+        final Position d = new Position(60, -60, 0);
+        final Rail entry = track(a, Angle.E, b, Angle.W, false);
+        final Rail intermediate = otherPlatform(b, c);
+        final Rail exit = track(c, Angle.E, d, Angle.W, false);
+        final Rail bypass = track(a, Angle.E, d, Angle.W, false);
+        final List<PathData> original = List.of(nativeSegment(entry, a, b, 0, 0, 0),
+                nativeSegment(intermediate, b, c, 12, 10000, 1),
+                nativeSegment(exit, c, d, 0, 0, 1));
+        final List<Object> graph = List.of(edge(entry, a, b), edge(intermediate, b, c), edge(exit, c, d), edge(bypass, a, d));
+        final Object solved = call("solve", graph, List.of(a, d), original);
+        final JsonObject rejected = (JsonObject) resultField(solved, "failure");
+        check(rejected != null, "shorter same-endpoint bypass omits mandatory platform");
+        equal("PATH_STOP_SEQUENCE_MISMATCH", rejected.get("error").getAsString(), "explicit stop sequence failure");
+        check(rebuild(original, List.of(edge(bypass, a, d))) == null, "rebuild itself must reject missing stop");
+        final Depot depot = depot(original);
+        final long generated = depot.getLastGeneratedMillis();
+        final var status = depot.getLastGeneratedStatus();
+        check(!(boolean) call("applySolvedPath", simulator, depot, List.of(edge(bypass, a, d))), "save rejected");
+        equal(original, List.copyOf(depot.getPath()), "no partial native path replacement");
+        equal(generated, depot.getLastGeneratedMillis(), "no generation timestamp change");
+        equal(status, depot.getLastGeneratedStatus(), "no false success");
+    }
+
+    private static void stopSequenceIntegrity() throws Exception {
+        final Rail terminal = otherPlatform(A, B);
+        final PathData first = nativeSegment(platform, B, C, 12, 10000, 1);
+        final PathData second = nativeSegment(terminal, B, A, 42, 8000, 2);
+        check(rebuild(List.of(first, second), List.of(edge(terminal, A, B), edge(platform, B, C))) == null,
+                "reordered mandatory stops rejected");
+        check(rebuild(List.of(first, nativeSegment(platform, C, B, 12, 18000, 1)),
+                List.of(edge(platform, B, C), edge(platform, C, B))) == null, "conflicting duplicate dwell rejected");
+        check(rebuild(List.of(first, nativeSegment(platform, C, B, 42, 10000, 1)),
+                List.of(edge(platform, B, C), edge(platform, C, B))) == null, "conflicting duplicate platform ID rejected");
+        final Rail ordinary = track(B, Angle.E, C, Angle.W, false);
+        check(rebuild(List.of(first), List.of(edge(ordinary, B, C))) == null, "ordinary replacement is not a saved platform");
+    }
+
+    private static void legMetadata() throws Exception {
+        final List<PathData> original = List.of(nativeSegment(running, A, B, 0, 0, 4),
+                nativeSegment(platform, B, C, 12, 10000, 5), nativeSegment(platform, C, B, 0, 0, 5),
+                nativeSegment(running, B, A, 0, 0, 5));
+        final Rail replacement = track(A, Angle.E, B, Angle.W, false);
+        final List<PathData> rebuilt = rebuild(original, List.of(edge(replacement, A, B), edge(platform, B, C),
+                edge(platform, C, B), edge(replacement, B, A)));
+        check(rebuilt != null, "new ordinary rails retain source leg metadata");
+        stopMetadata(rebuilt.get(0), 0, 0, 4);
+        stopMetadata(rebuilt.get(1), 12, 10000, 5);
+        stopMetadata(rebuilt.get(2), 0, 0, 5);
+        stopMetadata(rebuilt.get(3), 0, 0, 5);
+        final Rail turnback = track(A, Angle.E, B, Angle.W, true);
+        final List<PathData> reversal = rebuild(List.of(nativeSegment(turnback, A, B, 0, 0, 7)),
+                List.of(edge(turnback, A, B), edge(turnback, B, A)));
+        stopMetadata(reversal.get(0), 0, 1, 7);
+        stopMetadata(reversal.get(1), 0, 0, 7);
     }
 
     private static void roundTrip() throws Exception {
@@ -154,6 +266,15 @@ public final class DepotPathRegression {
             final JsonObject response = (JsonObject) call("previewNodes", simulator, request(depot, draft));
             check(response.get("ok").getAsBoolean(), "LINE preview supports inserting/deleting intermediate waypoint: " + response);
             equal(4, response.get("segmentCount").getAsInt(), "solver expands sparse waypoints");
+            final JsonArray segments = response.getAsJsonArray("segments");
+            equal(WebTopologySnapshot.lineSegments(rebuild(original, solve(draft))), segments, "preview returns the actual rebuilt route geometry");
+            equal(4, segments.size(), "all directed segments returned");
+            check(segments.get(1).getAsJsonObject().get("platform").getAsBoolean()
+                    && segments.get(2).getAsJsonObject().get("platform").getAsBoolean()
+                    && segments.get(1).getAsJsonObject().get("direction").getAsInt() != segments.get(2).getAsJsonObject().get("direction").getAsInt(),
+                    "preview shows the platform reversal with different travel directions");
+            check(!segments.get(2).getAsJsonObject().get("disconnected").getAsBoolean()
+                    && segments.get(2).getAsJsonObject().getAsJsonArray("points").size() >= 2, "preview reuses complete LINE geometry");
             equal(original, List.copyOf(depot.getPath()), "preview must not write path");
             equal(generated, depot.getLastGeneratedMillis(), "preview must not write status");
         }
@@ -182,6 +303,9 @@ public final class DepotPathRegression {
         equal(saved.getSections(depot.getId()), loaded.getSections(depot.getId()), "persisted LINE sections unchanged");
         check((boolean) call("restorePersistedNodes", simulator, depot, loaded.getNodes(depot.getId()), "TEST_LOAD"), "replay succeeds");
         verifyPath(depot.getPath(), ROUND_TRIP);
+        equal(1L, depot.getPath().stream().filter(path -> path.getSavedRailBaseId() != 0).count(), "identical legacy stop duplicate is repaired");
+        stopMetadata(depot.getPath().get(1), 12, 10000, 1);
+        stopMetadata(depot.getPath().get(2), 0, 0, 1);
         equal(Depot.GeneratedStatus.SUCCESSFUL, depot.getLastGeneratedStatus(), "validated restore is successful");
     }
 
@@ -222,7 +346,11 @@ public final class DepotPathRegression {
         @SuppressWarnings("unchecked") final List<Object> edges = (List<Object>) resultField(solved, "edges");
         final List<PathData> result = rebuild(nativePath(), edges);
         verifyPath(result, laps);
-        for (int i = 0; i < 3; i++) check(result.get(4 * i + 1).isOppositeRail(result.get(4 * i + 2)), "lap " + i + " reversal");
+        for (int i = 0; i < 3; i++) {
+            check(result.get(4 * i + 1).isOppositeRail(result.get(4 * i + 2)), "lap " + i + " reversal");
+            stopMetadata(result.get(4 * i + 1), i == 0 ? 12 : 0, i == 0 ? 10000 : 1, 1);
+        }
+        equal(1L, result.stream().filter(path -> path.getSavedRailBaseId() != 0).count(), "extra laps do not duplicate a scheduled platform stop");
     }
 
     private static final Position STEM = new Position(1000, -60, 0);
@@ -428,7 +556,7 @@ public final class DepotPathRegression {
 
     private static List<PathData> nativePath() {
         return List.of(nativeSegment(running, A, B, 0, 0, 0), nativeSegment(platform, B, C, 12, 10000, 1),
-                nativeSegment(platform, C, B, 12, 10000, 1), nativeSegment(running, B, A, 0, 0, 1));
+                nativeSegment(platform, C, B, 0, 0, 1), nativeSegment(running, B, A, 0, 0, 1));
     }
 
     private static PathData nativeSegment(Rail rail, Position from, Position to, long id, long dwell, int stop) {

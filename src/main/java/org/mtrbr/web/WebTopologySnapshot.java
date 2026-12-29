@@ -31,6 +31,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import org.mtrbr.server.RouteRequestManager.DispatchResult;
 
 /** Immutable JSON documents published by the server thread for the MTR webserver. */
 public final class WebTopologySnapshot {
@@ -43,9 +53,18 @@ public final class WebTopologySnapshot {
 	private static volatile MinecraftServer server;
 	private static final Map<String, TopologyCacheEntry> TOPOLOGY_CACHE = new HashMap<>();
 	private static final Map<String, LineCacheEntry> LINE_CACHE = new HashMap<>();
-	private static final Map<Long, QuarantineState> QUARANTINE_STATES = new HashMap<>();
+	private static final Map<Long, QuarantineEntry> QUARANTINE_STATES = new HashMap<>();
 
 	private enum QuarantineState { QUARANTINED, DELETE_PENDING }
+	// Each arming is a new identity, including cancel followed by re-arm.
+	static final class QuarantineEntry {
+		final QuarantineState state;
+		boolean removing;
+		QuarantineEntry(QuarantineState state) { this.state = state; }
+	}
+
+	/** The simulator has begun processing; completion cannot yet be asserted. */
+	public static final class RemovalInProgressException extends RuntimeException {}
 
 	private WebTopologySnapshot() {
 	}
@@ -56,6 +75,7 @@ public final class WebTopologySnapshot {
 		final JsonArray stateDimensions = new JsonArray();
 		final JsonArray lineDimensions = new JsonArray();
 		final Set<String> activeDimensions = new HashSet<>();
+		final long generatedAt = System.currentTimeMillis();
 		for (final ServerLevel level : server.getAllLevels()) {
 			final String dimension = level.dimension().location().getNamespace() + "/" + level.dimension().location().getPath();
 			final Simulator simulator = SectionStateManager.getSimulator(dimension);
@@ -69,7 +89,7 @@ public final class WebTopologySnapshot {
 					: new TopologyCacheEntry(simulator, topologyRevision, platformRevision, buildTopology(level, dimension, simulator));
 			TOPOLOGY_CACHE.put(dimension, topology);
 			topologyDimensions.add(topology.json());
-			stateDimensions.add(buildState(dimension, simulator));
+			stateDimensions.add(buildState(dimension, simulator, topologyRevision));
 			final String lineFingerprint = lineFingerprint(simulator);
 			final LineCacheEntry existingLines = LINE_CACHE.get(dimension);
 			final LineCacheEntry lines = existingLines != null && existingLines.matches(simulator, topologyRevision, lineFingerprint)
@@ -82,9 +102,11 @@ public final class WebTopologySnapshot {
 		LINE_CACHE.keySet().removeIf(dimension -> !activeDimensions.contains(dimension));
 		final JsonObject topology = new JsonObject();
 		topology.addProperty("schema", 1);
+		topology.addProperty("generatedAt", generatedAt);
 		topology.add("dimensions", topologyDimensions);
 		final JsonObject state = new JsonObject();
 		state.addProperty("schema", 1);
+		state.addProperty("generatedAt", generatedAt);
 		state.add("dimensions", stateDimensions);
 		final JsonArray players = new JsonArray();
 		for (final ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -149,61 +171,159 @@ public final class WebTopologySnapshot {
 		}
 		final String actor = WebSessionManager.operator(current, token);
 		if ("quarantine".equals(action) || "release".equals(action) || "delete_pending".equals(action) || "cancel_delete".equals(action)) {
-			synchronized (QUARANTINE_STATES) {
-				final QuarantineState state = QUARANTINE_STATES.get(vehicleId);
-				final boolean exists = java.util.stream.StreamSupport.stream(current.getAllLevels().spliterator(), false).map(level -> SectionStateManager.getSimulator(level.dimension().location().getNamespace() + "/" + level.dimension().location().getPath())).filter(java.util.Objects::nonNull).anyMatch(sim -> RouteRequestManager.getVehicleSnapshots(sim).stream().anyMatch(entry -> entry.vehicleId() == vehicleId));
-				final boolean accepted;
-				switch (action) {
-					case "quarantine" -> { accepted = exists && state == null; if (accepted) QUARANTINE_STATES.put(vehicleId, QuarantineState.QUARANTINED); }
-					case "release" -> { accepted = state == QuarantineState.QUARANTINED; if (accepted) QUARANTINE_STATES.remove(vehicleId); }
-					case "delete_pending" -> { accepted = state == QuarantineState.QUARANTINED; if (accepted) QUARANTINE_STATES.put(vehicleId, QuarantineState.DELETE_PENDING); }
-					case "cancel_delete" -> { accepted = state == QuarantineState.DELETE_PENDING; if (accepted) QUARANTINE_STATES.put(vehicleId, QuarantineState.QUARANTINED); }
-					default -> { accepted = false; }
-				}
-				MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " accepted=" + accepted);
-				return accepted;
-			}
+			final boolean exists = java.util.stream.StreamSupport.stream(current.getAllLevels().spliterator(), false).map(level -> SectionStateManager.getSimulator(level.dimension().location().getNamespace() + "/" + level.dimension().location().getPath())).filter(java.util.Objects::nonNull).anyMatch(sim -> RouteRequestManager.getVehicleSnapshots(sim).stream().anyMatch(entry -> entry.vehicleId() == vehicleId));
+			final boolean accepted = transitionQuarantine(vehicleId, action, exists);
+			MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " accepted=" + accepted);
+			return accepted;
 		}
 		// A quarantined vehicle may no longer have a live request snapshot. Resolve
 		// explicit removal against every simulator before applying the request gate
 		// used by approve/revoke/override.
 		if ("confirm_quarantine_removal".equals(action)) {
+			final QuarantineEntry pending = pendingRemoval(vehicleId);
+			if (pending == null) {
+				MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " accepted=false reason=NOT_DELETE_PENDING");
+				return false;
+			}
+			final long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(2);
 			for (final ServerLevel level : current.getAllLevels()) {
+				final long remaining = deadline - System.nanoTime();
+				if (remaining <= 0) break;
+				if (removalInProgress(vehicleId, pending)) throw new RemovalInProgressException();
 				final String dimension = level.dimension().location().getNamespace() + "/" + level.dimension().location().getPath();
 				final Simulator simulator = SectionStateManager.getSimulator(dimension);
-				if (simulator != null && QUARANTINE_STATES.getOrDefault(vehicleId, QuarantineState.DELETE_PENDING) == QuarantineState.DELETE_PENDING && RouteRequestManager.forceRemoveVehicle(simulator, vehicleId)) {
-					synchronized (QUARANTINE_STATES) { QUARANTINE_STATES.remove(vehicleId); }
+				if (simulator != null && runRemoval(simulator::run, () ->
+						server == current && WebSessionManager.access(current, token, deviceId).canDispatch()
+								&& consumePendingRemoval(vehicleId, pending, () -> RouteRequestManager.forceRemoveVehicle(simulator, vehicleId)),
+						TimeUnit.NANOSECONDS.toMillis(remaining))) {
 					MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " dimension=" + dimension + " accepted=true");
 					return true;
 				}
 			}
-			MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " accepted=false reason=NOT_QUARANTINED");
+			MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " accepted=false reason=REMOVAL_REJECTED");
 			return false;
 		}
+		return dispatchRoute(token, deviceId, action, vehicleId, null).accepted();
+	}
+
+	static boolean isRouteAction(String action) {
+		return "approve".equals(action) || "revoke".equals(action) || "override".equals(action);
+	}
+
+	public static DispatchResult dispatchRoute(String token, String deviceId, String action, long vehicleId, String expectedRequestId) {
+		final MinecraftServer current = server;
+		if (current == null || !WebSessionManager.access(current, token, deviceId).canDispatch()) {
+			MtrbrDebugLog.event("WEB-DISPATCH", "actor=<forbidden> action=" + action + " vehicle=" + vehicleId + " accepted=false");
+			return new DispatchResult(false, "DISPATCH_REJECTED", "");
+		}
+		final String actor = WebSessionManager.operator(current, token);
+		if (!isRouteAction(action)) return new DispatchResult(false, "unknown_action", "");
 		for (final ServerLevel level : current.getAllLevels()) {
 			final String dimension = level.dimension().location().getNamespace() + "/" + level.dimension().location().getPath();
 			final Simulator simulator = SectionStateManager.getSimulator(dimension);
 			if (simulator == null || RouteRequestManager.getRequestSnapshots(simulator).stream().noneMatch(entry -> entry.vehicleId() == vehicleId)) continue;
-			switch (action) {
-				case "approve" -> RouteRequestManager.approveWaiting(simulator, vehicleId);
-				case "revoke" -> RouteRequestManager.revokePendingAuthorization(simulator, vehicleId);
-				case "override" -> RouteRequestManager.grantOneShotOverride(simulator, vehicleId);
-				default -> {
-					MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " accepted=false reason=UNKNOWN_ACTION");
-					return false;
-				}
-			}
-			MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " dimension=" + dimension + " accepted=true");
-			return true;
+			final DispatchResult result = runDispatch(simulator::run, () ->
+					server == current && WebSessionManager.access(current, token, deviceId).canDispatch()
+							? RouteRequestManager.dispatchOnSimulationThread(simulator, vehicleId, action, expectedRequestId)
+							: new DispatchResult(false, "DISPATCH_REJECTED", ""), 2000);
+			MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId
+					+ " dimension=" + dimension + " accepted=" + result.accepted() + " reason=" + result.reason());
+			return result;
 		}
 		MtrbrDebugLog.event("WEB-DISPATCH", "actor=" + actor + " action=" + action + " vehicle=" + vehicleId + " accepted=false reason=VEHICLE_NOT_FOUND");
-		return false;
+		return new DispatchResult(false, "vehicle_not_found", "");
+	}
+
+
+	static boolean transitionQuarantine(long vehicleId, String action, boolean exists) {
+		synchronized (QUARANTINE_STATES) {
+			final QuarantineEntry entry = QUARANTINE_STATES.get(vehicleId);
+			final QuarantineState state = entry == null ? null : entry.state;
+			if (entry != null && entry.removing) return false;
+			switch (action) {
+				case "quarantine" -> { if (!exists || state != null) return false; QUARANTINE_STATES.put(vehicleId, new QuarantineEntry(QuarantineState.QUARANTINED)); }
+				case "release" -> { if (state != QuarantineState.QUARANTINED) return false; QUARANTINE_STATES.remove(vehicleId); }
+				case "delete_pending" -> { if (state != QuarantineState.QUARANTINED) return false; QUARANTINE_STATES.put(vehicleId, new QuarantineEntry(QuarantineState.DELETE_PENDING)); }
+				case "cancel_delete" -> { if (state != QuarantineState.DELETE_PENDING) return false; QUARANTINE_STATES.put(vehicleId, new QuarantineEntry(QuarantineState.QUARANTINED)); }
+				default -> { return false; }
+			}
+			return true;
+		}
+	}
+
+	static QuarantineEntry pendingRemoval(long vehicleId) {
+		synchronized (QUARANTINE_STATES) {
+			final QuarantineEntry entry = QUARANTINE_STATES.get(vehicleId);
+			return entry != null && entry.state == QuarantineState.DELETE_PENDING ? entry : null;
+		}
+	}
+
+	private static boolean removalInProgress(long vehicleId, QuarantineEntry expected) {
+		synchronized (QUARANTINE_STATES) {
+			return QUARANTINE_STATES.get(vehicleId) == expected && expected.removing;
+		}
+	}
+
+	/** Claim once on the owning simulator, without holding the UI lock during vehicle cleanup. */
+	static boolean consumePendingRemoval(long vehicleId, QuarantineEntry expected, BooleanSupplier remove) {
+		synchronized (QUARANTINE_STATES) {
+			if (expected == null || expected.state != QuarantineState.DELETE_PENDING
+					|| QUARANTINE_STATES.get(vehicleId) != expected || expected.removing) return false;
+			expected.removing = true;
+		}
+		boolean removed = false;
+		try {
+			removed = remove.getAsBoolean();
+			return removed;
+		} finally {
+			synchronized (QUARANTINE_STATES) {
+				if (QUARANTINE_STATES.get(vehicleId) == expected) {
+					if (removed) QUARANTINE_STATES.remove(vehicleId);
+					else expected.removing = false;
+				}
+			}
+		}
+	}
+
+	/** Cancel an unstarted timeout; an unfinished started task returns an explicit pending outcome. */
+	static boolean runRemoval(Consumer<Runnable> schedule, BooleanSupplier action, long waitMillis) {
+		return runQueued(schedule, action::getAsBoolean, waitMillis, false, () -> { throw new RemovalInProgressException(); });
+	}
+
+	static DispatchResult runDispatch(Consumer<Runnable> schedule, Supplier<DispatchResult> action, long waitMillis) {
+		return runQueued(schedule, action, waitMillis,
+				new DispatchResult(false, "DISPATCH_TIMEOUT", ""),
+				() -> new DispatchResult(false, "DISPATCH_IN_PROGRESS", ""));
+	}
+
+	static <T> T runQueued(Consumer<Runnable> schedule, Supplier<T> action, long waitMillis, T timeout, Supplier<T> inProgress) {
+		final CompletableFuture<T> result = new CompletableFuture<>();
+		final AtomicBoolean claimed = new AtomicBoolean();
+		schedule.accept(() -> {
+			if (!claimed.compareAndSet(false, true)) return;
+			try {
+				result.complete(action.get());
+			} catch (RuntimeException | Error exception) {
+				result.completeExceptionally(exception);
+				if (exception instanceof Error error) throw error;
+			}
+		});
+		try {
+			return result.get(waitMillis, TimeUnit.MILLISECONDS);
+		} catch (TimeoutException | InterruptedException exception) {
+			if (exception instanceof InterruptedException) Thread.currentThread().interrupt();
+			if (claimed.compareAndSet(false, true)) return timeout;
+			if (!result.isDone()) return inProgress.get();
+			return result.join(); // Already completed, so this never waits.
+		} catch (ExecutionException exception) {
+			throw new CompletionException(exception.getCause());
+		}
 	}
 
 	public static String quarantineState(long vehicleId) {
 		synchronized (QUARANTINE_STATES) {
-			final QuarantineState state = QUARANTINE_STATES.get(vehicleId);
-			return state == null ? "NORMAL" : state.name();
+			final QuarantineEntry entry = QUARANTINE_STATES.get(vehicleId);
+			return entry == null ? "NORMAL" : entry.state.name();
 		}
 	}
 
@@ -344,27 +464,7 @@ public final class WebTopologySnapshot {
 			entry.addProperty("name", depot.getName());
 			entry.addProperty("fingerprint", depotFingerprint(depot));
 			final JsonArray nodes = DepotPathEditorService.editorNodesJson(depot.getPath());
-			final JsonArray segments = new JsonArray();
-			PathData previous = null;
-			for (int index = 0; index < depot.getPath().size(); index++) {
-				final PathData segment = depot.getPath().get(index);
-				final JsonObject segmentJson = new JsonObject();
-				segmentJson.addProperty("index", index);
-				segmentJson.addProperty("rail", segment.getHexId(false));
-				segmentJson.add("start", position(segment, 0));
-				segmentJson.add("end", position(segment, segment.getRailLength()));
-				segmentJson.addProperty("length", segment.getRailLength());
-				segmentJson.addProperty("platform", segment.getRail().isPlatform());
-				segmentJson.addProperty("direction", segment.reversePositions ? -1 : 1);
-				final Position travelStart = travelStart(segment);
-				final Position travelEnd = travelEnd(segment);
-				segmentJson.add("fromNode", node(travelStart));
-				segmentJson.add("toNode", node(travelEnd));
-				segmentJson.addProperty("disconnected", previous != null && !sameEnd(previous, segment));
-				segmentJson.add("points", samplePath(segment));
-				segments.add(segmentJson);
-				previous = segment;
-			}
+			final JsonArray segments = lineSegments(depot.getPath());
 			entry.add("nodes", nodes);
 			entry.add("segments", segments);
 			depots.add(entry);
@@ -379,6 +479,31 @@ public final class WebTopologySnapshot {
 
 	private static Position travelEnd(PathData segment) {
 		return segment.reversePositions ? segment.getOrderedPosition1() : segment.getOrderedPosition2();
+	}
+
+	static JsonArray lineSegments(List<PathData> path) {
+		final JsonArray segments = new JsonArray();
+		PathData previous = null;
+		for (int index = 0; index < path.size(); index++) {
+			final PathData segment = path.get(index);
+			final JsonObject segmentJson = new JsonObject();
+			segmentJson.addProperty("index", index);
+			segmentJson.addProperty("rail", segment.getHexId(false));
+			segmentJson.add("start", position(segment, 0));
+			segmentJson.add("end", position(segment, segment.getRailLength()));
+			segmentJson.addProperty("length", segment.getRailLength());
+			segmentJson.addProperty("platform", segment.getRail().isPlatform());
+			segmentJson.addProperty("direction", segment.reversePositions ? -1 : 1);
+			final Position travelStart = travelStart(segment);
+			final Position travelEnd = travelEnd(segment);
+			segmentJson.add("fromNode", node(travelStart));
+			segmentJson.add("toNode", node(travelEnd));
+			segmentJson.addProperty("disconnected", previous != null && !sameEnd(previous, segment));
+			segmentJson.add("points", samplePath(segment));
+			segments.add(segmentJson);
+			previous = segment;
+		}
+		return segments;
 	}
 
 	private static boolean sameEnd(PathData previous, PathData next) {
@@ -605,38 +730,42 @@ public final class WebTopologySnapshot {
 		}
 	}
 
-	private static JsonObject buildState(String dimension, Simulator simulator) {
+	private static JsonObject buildState(String dimension, Simulator simulator, long topologyRevision) {
 		final JsonObject result = new JsonObject();
 		result.addProperty("id", dimension);
 		result.addProperty("revision", SectionStateManager.getStateRevision(simulator));
+		result.addProperty("topologyRevision", topologyRevision);
 		final JsonArray sections = new JsonArray();
 		final Map<String, SectionStateManager.SectionSnapshot> sectionStates = SectionStateManager.getPublishedSections(simulator);
 		// A vehicle label is displayed only on a Section that the authoritative
 		// occupancy snapshot says it currently occupies. Among those Sections, use
 		// the one nearest to the train head so a long train appears at its front.
-		final Map<Long, String> displaySections = new java.util.HashMap<>();
+		final Map<Long, Set<String>> occupiedSections = new HashMap<>();
+		for (final SectionStateManager.SectionSnapshot section : sectionStates.values()) {
+			indexOccupiedSection(occupiedSections, section.sectionId, section.occupiedBy);
+		}
+		final Map<Long, String> displaySections = new HashMap<>();
 		for (final RouteRequestManager.VehicleSnapshot vehicle : RouteRequestManager.getVehicleSnapshots(simulator)) {
-			final java.util.Set<String> occupiedSectionIds = sectionStates.values().stream()
-					.filter(section -> section.occupiedBy.contains(vehicle.vehicleId()))
-					.map(section -> section.sectionId)
-					.collect(java.util.stream.Collectors.toSet());
+			final Set<String> occupiedSectionIds = occupiedSections.getOrDefault(vehicle.vehicleId(), Set.of());
 			final String sectionId = frontOccupiedSection(vehicle.path(), vehicle.head(), occupiedSectionIds);
 			if (!sectionId.isEmpty()) displaySections.put(vehicle.vehicleId(), sectionId);
 		}
+		final Map<String, List<Long>> displayVehicles = indexDisplaySections(displaySections);
 		for (final SectionStateManager.SectionSnapshot section : sectionStates.values()) {
 			final JsonObject entry = new JsonObject();
 			entry.addProperty("id", section.sectionId);
 			entry.addProperty("occupied", !section.occupiedBy.isEmpty());
 			entry.addProperty("reserved", !section.reservedBy.isEmpty());
 			entry.addProperty("locked", !section.lockedBy.isEmpty());
+			entry.add("occupiedBy", strings(section.occupiedBy.stream().sorted().map(String::valueOf).toList()));
+			entry.add("reservedBy", strings(section.reservedBy.stream().sorted().toList()));
+			entry.add("lockedBy", strings(section.lockedBy.stream().sorted().toList()));
 			final JsonArray vehicles = new JsonArray();
 			final JsonArray vehicleIds = new JsonArray();
-			displaySections.keySet().stream().sorted().forEach(vehicleId -> {
-				if (section.sectionId.equals(displaySections.get(vehicleId))) {
-					vehicles.add(RouteRequestManager.getVehicleCode(vehicleId));
-					vehicleIds.add(Long.toString(vehicleId));
-				}
-			});
+			for (final long vehicleId : displayVehicles.getOrDefault(section.sectionId, List.of())) {
+				vehicles.add(RouteRequestManager.getVehicleCode(vehicleId));
+				vehicleIds.add(Long.toString(vehicleId));
+			}
 			entry.add("vehicles", vehicles);
 			entry.add("vehicleIds", vehicleIds);
 			sections.add(entry);
@@ -652,6 +781,8 @@ public final class WebTopologySnapshot {
 		result.add("signalAspects", signalAspects);
 		final Map<Long, RouteRequestManager.VehicleSnapshot> vehicles = new java.util.HashMap<>();
 		for (final RouteRequestManager.VehicleSnapshot vehicle : RouteRequestManager.getVehicleSnapshots(simulator)) vehicles.put(vehicle.vehicleId(), vehicle);
+		final Map<Long, RouteRequestManager.AuthorizedPath> authorizedPaths = new HashMap<>();
+		for (final var path : RouteRequestManager.getAuthorizedPaths(simulator)) authorizedPaths.put(path.vehicleId(), path);
 		final JsonArray requests = new JsonArray();
 		for (final RouteRequestManager.RequestSnapshot request : RouteRequestManager.getRequestSnapshots(simulator)) {
 			final JsonObject entry = new JsonObject();
@@ -662,6 +793,7 @@ public final class WebTopologySnapshot {
 			entry.addProperty("next", request.nextStation());
 			entry.addProperty("destination", request.destination());
 			entry.addProperty("quarantineState", quarantineState(request.vehicleId()));
+			addRequestDetails(entry, request, authorizedPaths.get(request.vehicleId()));
 			final JsonArray requestSections = new JsonArray();
 			final RouteRequestManager.VehicleSnapshot vehicle = vehicles.get(request.vehicleId());
 			if (vehicle != null && vehicle.path() != null) {
@@ -673,6 +805,53 @@ public final class WebTopologySnapshot {
 			requests.add(entry);
 		}
 		result.add("requests", requests);
+		return result;
+	}
+
+	static void addRequestDetails(JsonObject entry, RouteRequestManager.RequestSnapshot request, RouteRequestManager.AuthorizedPath authorization) {
+		entry.addProperty("requestId", request.requestId());
+		entry.addProperty("reason", request.reason());
+		addFinite(entry, "speedKmh", request.speedKmh());
+		entry.addProperty("authorized", request.authorized());
+		entry.addProperty("oneShotOverride", request.oneShotOverride());
+		addFinite(entry, "head", request.head());
+		addFinite(entry, "controlDistance", request.controlDistance());
+		addFinite(entry, "endDistance", request.endDistance());
+		addFinite(entry, "authorizationEndDistance", request.authorizationEndDistance());
+		entry.addProperty("occupiedBlocks", request.occupiedBlocks());
+		entry.addProperty("authorizedBlocks", request.authorizedBlocks());
+		entry.addProperty("lockedBlocks", request.lockedBlocks());
+		entry.addProperty("approveCandidate", request.approveCandidate());
+		entry.addProperty("revokeCandidate", request.revokeCandidate());
+		entry.addProperty("overrideCandidate", request.overrideCandidate());
+		final JsonArray authorizedSections = new JsonArray();
+		if (request.authorized() && authorization != null) {
+			authorization.traversals().stream().filter(section -> section.endDistance() > authorization.startDistance()
+					&& section.startDistance() < authorization.endDistance()).map(org.mtrbr.server.PathSnapshot.PathTraversal::sectionId)
+					.distinct().forEach(authorizedSections::add);
+		}
+		entry.add("authorizedSections", authorizedSections);
+	}
+
+	private static void addFinite(JsonObject entry, String key, double value) {
+		if (Double.isFinite(value)) entry.addProperty(key, value);
+		else entry.add(key, org.mtr.libraries.com.google.gson.JsonNull.INSTANCE);
+	}
+
+	private static JsonArray strings(List<String> values) {
+		final JsonArray array = new JsonArray();
+		values.forEach(array::add);
+		return array;
+	}
+
+	static void indexOccupiedSection(Map<Long, Set<String>> occupiedSections, String sectionId, Set<Long> vehicleIds) {
+		for (final long vehicleId : vehicleIds) occupiedSections.computeIfAbsent(vehicleId, ignored -> new HashSet<>()).add(sectionId);
+	}
+
+	static Map<String, List<Long>> indexDisplaySections(Map<Long, String> displaySections) {
+		final Map<String, List<Long>> result = new HashMap<>();
+		displaySections.forEach((vehicleId, sectionId) -> result.computeIfAbsent(sectionId, ignored -> new ArrayList<>()).add(vehicleId));
+		result.values().forEach(ids -> ids.sort(Long::compare));
 		return result;
 	}
 

@@ -183,6 +183,50 @@ const I18N = {
   }
 };
 
+Object.assign(I18N['zh-Hans'], {
+  'SELECTED VEHICLE':'选中列车','Search requests':'搜索请求','SERVICE ROUTES':'服务线路','CLEAR ROUTE FILTER':'清除线路筛选','ALL STATES':'全部状态',
+  'REMOVAL / MAINTENANCE':'移除 / 维护','REMOVAL DOES NOT STOP THE VEHICLE':'标记移除不会使列车停车','SELECT A VEHICLE FROM MAP OR REQUEST QUEUE':'从地图或请求队列选择列车',
+  'SAVE OR CANCEL PATH EDIT FIRST':'请先保存或取消路径编辑'
+});
+Object.assign(I18N['zh-Hant'], {
+  'SELECTED VEHICLE':'已選列車','Search requests':'搜尋請求','SERVICE ROUTES':'服務路線','CLEAR ROUTE FILTER':'清除路線篩選','ALL STATES':'全部狀態',
+  'REMOVAL / MAINTENANCE':'移除 / 維護','REMOVAL DOES NOT STOP THE VEHICLE':'標記移除不會使列車停車','SELECT A VEHICLE FROM MAP OR REQUEST QUEUE':'從地圖或請求佇列選擇列車',
+  'SAVE OR CANCEL PATH EDIT FIRST':'請先儲存或取消路徑編輯'
+});
+Object.assign(I18N.ja, {
+  'SELECTED VEHICLE':'選択車両','Search requests':'要求を検索','SERVICE ROUTES':'運行系統','CLEAR ROUTE FILTER':'系統の絞り込みを解除','ALL STATES':'全状態',
+  'REMOVAL / MAINTENANCE':'撤去 / 保守','REMOVAL DOES NOT STOP THE VEHICLE':'撤去マークは列車を停止させません','SELECT A VEHICLE FROM MAP OR REQUEST QUEUE':'地図または要求一覧から車両を選択',
+  'SAVE OR CANCEL PATH EDIT FIRST':'経路編集を保存またはキャンセルしてください'
+});
+
+Object.assign(I18N['zh-Hans'], {
+  'ROUTE':'线路','DESTINATION':'终点','REQUEST ID':'请求 ID','SPEED':'速度','NEXT STOP':'下一站','DISPATCH RESULT':'调度结果','NO COMMAND RESULT':'尚无调度操作结果',
+  'REQUEST STATUS':'请求状态','REASON':'原因','AUTHORIZATION':'授权','ONE-SHOT OVERRIDE':'单次越红许可','GRANTED':'已授予','ACTIVE':'有效',
+  'REQUEST DISTANCES':'请求距离','HEAD':'车头','ROUTE END':'进路终点','CONTROL DISTANCE':'控制距离','AUTHORIZATION END':'授权终点',
+  'BLOCKS OCC / AUTH / LOCK':'区间 占用 / 授权 / 锁闭','SECTION EVIDENCE':'区段证据','PHYSICAL OCCUPANCY':'实体占用','AUTHORIZED SECTIONS':'已授权区段',
+  'RESERVED (THIS REQUEST)':'预留（本请求）','LOCKED (THIS REQUEST)':'锁闭（本请求）','REQUEST SECTIONS':'请求相关区段','REQUESTED':'请求中','THIS VEHICLE':'本列车','THIS REQUEST':'本请求',
+  'DISPATCH CONTROL':'调度控制','RECENT EVENTS':'最近事件','MAINTENANCE':'维护','REMOVAL PENDING':'等待移除','MARKED FOR REMOVAL':'已标记移除','NORMAL':'正常',
+  'ALL':'全部','WAITING':'等待','AUTHORIZED':'已授权','STATE':'状态','NEXT':'下一站','TRAIN':'列车'
+});
+Object.assign(I18N['zh-Hant'], {
+  'ROUTE':'路線','DESTINATION':'終點','REQUEST ID':'請求 ID','SPEED':'速度','NEXT STOP':'下一站','DISPATCH RESULT':'調度結果','NO COMMAND RESULT':'尚無調度操作結果',
+  'REQUEST STATUS':'請求狀態','REASON':'原因','AUTHORIZATION':'授權','ONE-SHOT OVERRIDE':'單次越紅許可','GRANTED':'已授予','ACTIVE':'有效',
+  'REQUEST DISTANCES':'請求距離','HEAD':'車頭','ROUTE END':'進路終點','CONTROL DISTANCE':'控制距離','AUTHORIZATION END':'授權終點',
+  'BLOCKS OCC / AUTH / LOCK':'區間 佔用 / 授權 / 鎖閉','SECTION EVIDENCE':'區段證據','PHYSICAL OCCUPANCY':'實體佔用','AUTHORIZED SECTIONS':'已授權區段',
+  'RESERVED (THIS REQUEST)':'預留（本請求）','LOCKED (THIS REQUEST)':'鎖閉（本請求）','REQUEST SECTIONS':'請求相關區段','REQUESTED':'請求中','THIS VEHICLE':'本列車','THIS REQUEST':'本請求',
+  'DISPATCH CONTROL':'調度控制','RECENT EVENTS':'最近事件','MAINTENANCE':'維護','REMOVAL PENDING':'等待移除','MARKED FOR REMOVAL':'已標記移除','NORMAL':'正常',
+  'ALL':'全部','WAITING':'等待','AUTHORIZED':'已授權','STATE':'狀態','NEXT':'下一站','TRAIN':'列車'
+});
+Object.assign(I18N.ja, {
+  'ROUTE':'運行系統','DESTINATION':'行先','REQUEST ID':'要求 ID','SPEED':'速度','NEXT STOP':'次駅','DISPATCH RESULT':'指令結果','NO COMMAND RESULT':'指令結果なし',
+  'REQUEST STATUS':'要求状態','REASON':'理由','AUTHORIZATION':'進路許可','ONE-SHOT OVERRIDE':'一回限りの停止信号通過許可','GRANTED':'許可済','ACTIVE':'有効',
+  'REQUEST DISTANCES':'要求距離','HEAD':'列車先頭','ROUTE END':'進路終端','CONTROL DISTANCE':'制御距離','AUTHORIZATION END':'許可終端',
+  'BLOCKS OCC / AUTH / LOCK':'閉塞 占有 / 許可 / 鎖錠','SECTION EVIDENCE':'区間情報','PHYSICAL OCCUPANCY':'物理占有','AUTHORIZED SECTIONS':'許可区間',
+  'RESERVED (THIS REQUEST)':'予約（本要求）','LOCKED (THIS REQUEST)':'鎖錠（本要求）','REQUEST SECTIONS':'要求関連区間','REQUESTED':'要求中','THIS VEHICLE':'当該車両','THIS REQUEST':'本要求',
+  'DISPATCH CONTROL':'指令操作','RECENT EVENTS':'最近の事象','MAINTENANCE':'保守','REMOVAL PENDING':'撤去待ち','MARKED FOR REMOVAL':'撤去マーク済','NORMAL':'通常',
+  'ALL':'全て','WAITING':'待機','AUTHORIZED':'許可済','STATE':'状態','NEXT':'次駅','TRAIN':'列車'
+});
+
 const THEME_META = [
   { id: 'day', label: 'DAY · LIEFLAT', detail: 'Paper desk / quiet hierarchy' },
   { id: 'night', label: 'NIGHT · CONTROL ROOM', detail: 'Original operator console' },
@@ -198,8 +242,8 @@ const THEME_META = [
   { id: 'bento', label: 'BENTO · DATA TILES', detail: 'Modular cards / compact workspace' }
 ];
 let language = storage.getItem('mtrbr-language') || 'en';
-let theme = storage.getItem('mtrbr-theme') || 'day';
-if (!THEME_META.some(option => option.id === theme)) theme = 'day';
+let theme = storage.getItem('mtrbr-theme') || 'night';
+if (!THEME_META.some(option => option.id === theme)) theme = 'night';
 function tr(value) {
   const table = I18N[language] || I18N.en;
   if (table[value]) return table[value];
@@ -230,7 +274,7 @@ function applyInspectorWidth(value) {
   document.documentElement.style.setProperty('--inspector-w', `${clamped}px`);
   storage.setItem('mtrbr-inspector-width', clamped);
 }
-applyInspectorWidth(storage.getItem('mtrbr-inspector-width') || '246');
+applyInspectorWidth(storage.getItem('mtrbr-inspector-width') || '344');
 function resizeDrawer(side, event) {
   if (document.body.classList.contains('resizing-drawer')) return;
   event.preventDefault();
@@ -343,10 +387,24 @@ const deviceId = (() => {
 })();
 const requestOptions = token ? { headers: { 'X-MTRBR-Token': token, 'X-MTRBR-Device': deviceId } } : {};
 let canDispatch = false;
+let sessionCanDispatch = false;
+let snapshotTimestamp = 0;
+let snapshotReceivedAt = 0;
+let connectionError = 'CONNECTING';
+let dispatchBusy = false;
+const SNAPSHOT_MAX_AGE = 6000;
+const recentEvents = [];
+let lastVehicleDetailMarkup = '', lastVehicleDetailId = null, lastVehicleOverviewMarkup = '';
+const vehicleDispatchResults = new Map();
+let lastHealthLabel = 'CONNECTING';
 let invalidationReason = '';
 let dismissedInvalidationReason = '';
 let refreshInFlight = false;
 let selectedVehicleId = null;
+let requestStateFilter = 'ALL', requestRouteFilter = null, requestSearch = '';
+let lastRequestMarkup = '', lastRouteMarkup = '';
+let vehicleActionBusy = false, panStart = null, suppressCanvasClick = false;
+let placedMapLabels = [];
 let hoveredVehicleId = null;
 let vehicleMarkers = [];
 let deleteVehicleId = null;
@@ -361,6 +419,9 @@ let nodeAddMode = false;
 let nodeCandidate = null;
 let nodeDraft = null;
 let nodePreview = null;
+let draftPreview = null;
+let lineSaveBusy = false;
+let lineSaveUncertain = false;
 let nodePreviewSerial = 0;
 let lineNodePress = null;
 const signalOffsets = JSON.parse(storage.getItem('mtrbr-signal-offsets') || '{}');
@@ -373,7 +434,10 @@ async function api(path, options = {}) {
     ...options,
     headers: { ...(requestOptions.headers || {}), ...(options.headers || {}) }
   });
-  if (response.status === 403) canDispatch = false;
+  if (response.status === 403) {
+    sessionCanDispatch = false;
+    updateSnapshotHealth();
+  }
   return response;
 }
 function escapeHtml(value) {
@@ -383,6 +447,48 @@ function setStatus(text, tone = '') {
   const element = document.querySelector('#status');
   element.textContent = tr(text);
   element.dataset.tone = tone;
+  element.dataset.duplicate = 'false';
+  element.dataset.empty = String(!text || text==='--');
+  if (tone === 'error') rememberEvent(text, tone);
+}
+function rememberEvent(text, tone) {
+  if (recentEvents[0]?.text === text && recentEvents[0]?.tone === tone) return;
+  recentEvents.unshift({ time: new Date().toLocaleTimeString(), text: String(text), tone });
+  recentEvents.splice(8);
+  document.querySelector('#command-history').innerHTML = recentEvents.map(entry =>
+    `<li data-tone="${escapeHtml(entry.tone)}"><time>${escapeHtml(entry.time)}</time> ${escapeHtml(tr(entry.text))}</li>`).join('');
+}
+function commandResult(text, tone) {
+  setStatus(text, tone);
+  rememberEvent(text, tone);
+}
+function snapshotAge() {
+  return snapshotTimestamp ? Math.max(0, Date.now() - snapshotTimestamp, performance.now() - snapshotReceivedAt) : Infinity;
+}
+function updateSnapshotHealth(render = true) {
+  const age = snapshotAge();
+  const fresh = Number.isFinite(age) && age <= SNAPSHOT_MAX_AGE && !connectionError;
+  const nextCanDispatch = fresh && sessionCanDispatch;
+  const changed = canDispatch !== nextCanDispatch;
+  canDispatch = nextCanDispatch;
+  const label = connectionError || (fresh ? 'LIVE' : 'STALE SNAPSHOT');
+  if (label === 'STALE SNAPSHOT' && lastHealthLabel !== label) rememberEvent(label, 'error');
+  lastHealthLabel = label;
+  const ageLabel = Number.isFinite(age) ? `${(age / 1000).toFixed(1)} s` : '-- s';
+  document.querySelector('#snapshot-age').textContent = ageLabel;
+  const health = document.querySelector('#snapshot-health');
+  const healthText = `${label}${fresh ? '' : ' · READ ONLY'}`;
+  if (health.textContent !== healthText) health.textContent = healthText;
+  health.dataset.tone = fresh ? 'ok' : 'error';
+  setConn(fresh ? 'live' : connectionError === 'CONNECTING' ? 'pending' : 'error', label);
+  if (changed) {
+    if (render) renderPanels();
+    if (deleteVehicleId !== null) openVehicleDeleteControls(deleteVehicleId);
+    const signalForm = document.querySelector('#signal-name-form');
+    signalForm.querySelector('button').disabled = !canDispatch;
+    document.querySelector('#signal-name').disabled = !canDispatch;
+    if (typeof renderSensorEditor === 'function') renderSensorEditor();
+  }
 }
 function setConn(stateName, text) {
   document.querySelector('#conn').dataset.state = stateName;
@@ -532,10 +638,42 @@ Object.assign(THEME_ASPECT, {
   bauhaus: { GREEN: '#18855d', RED: '#d92d20', YELLOW: '#f0c808', DOUBLE_YELLOW: '#1f4e9b', UNKNOWN: '#a5a095' },
   bento: { GREEN: '#16855f', RED: '#d95757', YELLOW: '#eaad22', DOUBLE_YELLOW: '#3f70d0', UNKNOWN: '#8492a3' }
 });
+const workspaceMounts = [
+  ['#vehicle-drawer', '#control-request-mount'],
+  ['#line-drawer', '#control-line-mount'],
+  ['#sensor-editor', '#control-editor-mount'],
+  ['#line-edit-prompt', '#control-editor-mount'],
+  ['.legend', '#night-legend-mount']
+].map(([source, target]) => {
+  const element = document.querySelector(source);
+  const anchor = document.createComment('workspace anchor');
+  element.before(anchor);
+  return { element, anchor, target: document.querySelector(target) };
+});
+function applyWorkspaceLayout() {
+  for (const { element, anchor, target } of workspaceMounts) {
+    if (theme === 'night') target.append(element);
+    else anchor.after(element);
+  }
+  const drawer = document.querySelector('#vehicle-drawer');
+  if (theme === 'night') {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.querySelector('#vehicle-toggle').setAttribute('aria-expanded', 'true');
+  } else {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.querySelector('#vehicle-toggle').setAttribute('aria-expanded', 'false');
+  }
+  lastRequestMarkup = '';
+  renderPanels();
+  resize();
+}
 function themeColor(name) { return THEME_CANVAS[theme][name]; }
 function applyTheme(nextTheme) {
   theme = THEME_META.some(option => option.id === nextTheme) ? nextTheme : 'day';
   document.body.dataset.theme = theme;
+  applyWorkspaceLayout();
   document.documentElement.style.colorScheme = ['day', 'schematic', 'metro', 'swiss', 'bauhaus', 'bento'].includes(theme) ? 'light' : 'dark';
   document.querySelectorAll('.rail, .inspector').forEach(panel => {
     panel.scrollTop = 0;
@@ -615,6 +753,7 @@ function trimRail(points, trimDistance) {
   return result;
 }
 function drawRail(points, trimDistance = .4312) {
+  ctx.setLineDash([]); // Every track and path stroke is solid.
   const visiblePoints = trimRail(points, trimDistance);
   if (visiblePoints.length < 2) return;
   ctx.beginPath();
@@ -639,7 +778,7 @@ function drawPlatform(platform) {
     ctx.save();
     ctx.strokeStyle = COLOR.platform;
     ctx.lineWidth = Math.max(.6, .75 / view.scale);
-    ctx.setLineDash([.8, .55]);
+    ctx.setLineDash([]);
     drawRail(offsetRail(platform.points, platform.side || 1, 2.6), 0);
     ctx.restore();
     return;
@@ -669,6 +808,42 @@ function drawRailroutePlaque(text, x, z, options = {}) {
   ctx.fillText(text, 0, 0);
   ctx.restore();
 }
+// Screen-space label reservations keep railway coordinates and sampled curves unchanged.
+function reserveMapLabel(x, z, w, h, offsets, required = false) {
+  const originX = view.x + x * view.scale, originZ = view.y + z * view.scale;
+  if (originX < -w || originX > canvas.clientWidth+w || originZ < -h || originZ > canvas.clientHeight+h) return null;
+  for (const [dx, dz] of offsets) {
+    const centerX = originX + dx, centerZ = originZ + dz;
+    const box = { left: centerX - w / 2, right: centerX + w / 2, top: centerZ - h / 2, bottom: centerZ + h / 2 };
+    if (box.left < 3 || box.right > canvas.clientWidth - 3 || box.top < 3 || box.bottom > canvas.clientHeight - 3) continue;
+    if (!placedMapLabels.some(other => box.left < other.right + 2 && box.right > other.left - 2 && box.top < other.bottom + 2 && box.bottom > other.top - 2)) {
+      placedMapLabels.push(box);
+      return { x: centerX, z: centerZ, w, h };
+    }
+  }
+  if (!required) return null;
+  // Even at extreme density keep a headcode visible, with bounded fallback.
+  const centerX = Math.max(w / 2 + 3, Math.min(canvas.clientWidth - w / 2 - 3, originX));
+  const centerZ = Math.max(h / 2 + 3, Math.min(canvas.clientHeight - h / 2 - 3, originZ + h));
+  placedMapLabels.push({ left: centerX-w/2, right:centerX+w/2,top:centerZ-h/2,bottom:centerZ+h/2 });
+  return { x: centerX, z: centerZ, w, h };
+}
+function drawWorkspaceLabel(text, x, z, { font, h = 12, padding = 4, fill = COLOR.halo, offsets = [[0,0],[0,14],[0,-14]], required = false } = {}) {
+  ctx.save();
+  ctx.font = font;
+  const w = ctx.measureText(text).width + padding;
+  const position = reserveMapLabel(x, z, w, h, offsets, required);
+  if (position) {
+    ctx.translate((position.x-view.x)/view.scale,(position.z-view.y)/view.scale);
+    ctx.scale(1/view.scale,1/view.scale);
+    ctx.fillStyle = fill;
+    ctx.fillRect(-w/2,-h/2,w,h);
+    ctx.fillStyle = COLOR.label; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(text,0,0);
+  }
+  ctx.restore();
+  return position;
+}
 function drawStationLabel(platforms) {
   if (!platforms.length || !platforms[0].name) return;
   const marker = railMidpoint(platforms[0].points);
@@ -679,6 +854,10 @@ function drawStationLabel(platforms) {
     : candidate.marker.x > best.marker.x ? candidate : best);
   const labelX = chosen.marker.x + (horizontal ? 0 : 4);
   const labelZ = chosen.marker.z + (horizontal ? 4 : 0);
+  if (theme === 'night') {
+    drawWorkspaceLabel(platforms[0].name, labelX, labelZ, {font: `600 12px ${SANS}`, h: 15, offsets: [[0,0],[0,16],[0,-16],[20,0],[-20,0]]});
+    return;
+  }
   if (theme === 'railroute') {
     drawRailroutePlaque(platforms[0].name, labelX, labelZ, { fill: railrouteIdentityColor(platforms[0].name), height: 20, padding: 16 });
     return;
@@ -696,6 +875,13 @@ function drawStationLabel(platforms) {
 function drawPlatformNumber(platform) {
   if (!platform.number) return;
   const points = offsetRail(platform.points, platform.side || 1, 2.6);
+  if (theme === 'night') {
+    const inset = 5 / view.scale;
+    for (const end of [pointAlongRail(points,inset), pointAlongRail([...points].reverse(),inset)]) {
+      drawWorkspaceLabel(platform.number, end[0], end[1], {font: `500 8px ${MONO}`, h: 10, padding: 3, offsets: [[0,0],[0,8],[0,-8]]});
+    }
+    return;
+  }
   if (theme === 'railroute') {
     const inset = 7 / view.scale;
     const ends = [pointAlongRail(points, inset), pointAlongRail([...points].reverse(), inset)];
@@ -713,37 +899,60 @@ function drawPlatformNumber(platform) {
   for (const end of ends) ctx.fillText(platform.number, end[0] * view.scale, end[1] * view.scale);
   ctx.restore();
 }
-function drawVehicle(code, marker, index) {
+function drawVehicle(code, marker, index, item) {
+  if (theme === 'night' && item) {
+    ctx.save(); ctx.font = `600 10px ${MONO}`;
+    const w = ctx.measureText(code).width + 6, h = 12;
+    const vertical = Math.abs(marker.dz) > Math.abs(marker.dx);
+    const stack = index * 14;
+    const offsets = vertical ? [[-stack-12,0],[stack+12,0],[-stack-12,-15],[stack+12,15],[0,-28],[0,28]] : [[0,-stack],[0,stack+14],[0,-stack-14],[-w,0],[w,0],[-w,-14],[w,14],[0,28],[0,-28]];
+    const position = reserveMapLabel(marker.x,marker.z,w,h,offsets,true);
+    item.labelPosition = position;
+    if(!position) {ctx.restore();return;}
+    const anchorX = view.x + marker.x*view.scale, anchorZ = view.y + marker.z*view.scale;
+    const selected = String(item.vehicleId) === selectedVehicleId;
+    const matches = requestMatches(currentRequests().find(request => request.vehicleId === String(item.vehicleId)));
+    if ((Math.abs(position.x-anchorX)>2 || Math.abs(position.z-anchorZ)>2)) {
+      ctx.strokeStyle = selected ? '#78c8d7' : '#687c8a'; ctx.lineWidth = .65/view.scale;
+      ctx.beginPath(); ctx.moveTo(marker.x,marker.z); ctx.lineTo((position.x-view.x)/view.scale,(position.z-view.y)/view.scale); ctx.stroke();
+    }
+    ctx.translate((position.x-view.x)/view.scale,(position.z-view.y)/view.scale); ctx.scale(1/view.scale,1/view.scale);
+    ctx.globalAlpha = matches || selected ? 1 : .6;
+    ctx.fillStyle = COLOR.vehicleBg; ctx.fillRect(-w/2,-h/2,w,h);
+    ctx.lineWidth = selected ? 1.25 : .7; ctx.strokeStyle = selected ? '#78c8d7' : '#687c8a'; ctx.strokeRect(-w/2,-h/2,w,h);
+    ctx.fillStyle = selected ? '#78c8d7' : COLOR.vehicle; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(code,0,0);
+    ctx.restore(); return;
+  }
   ctx.save();
   ctx.translate(marker.x, marker.z);
   if (Math.abs(marker.dz) > Math.abs(marker.dx)) ctx.rotate(Math.PI / 2);
   ctx.scale(1 / view.scale, 1 / view.scale);
-  ctx.font = `600 12.5px ${MONO}`;
+  ctx.font = `600 10px ${MONO}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const width = ctx.measureText(code).width + 8;
-  const y = index * -17;
+  const width = ctx.measureText(code).width + 6;
+  const y = index * -14;
   ctx.fillStyle = theme === 'railroute' ? '#111111' : COLOR.vehicleBg;
   ctx.globalAlpha = .92;
   if (theme === 'railroute') {
     ctx.beginPath();
-    ctx.moveTo(-width / 2 + 4, y - 8);
-    ctx.lineTo(width / 2 - 4, y - 8);
+    ctx.moveTo(-width / 2 + 4, y - 6);
+    ctx.lineTo(width / 2 - 4, y - 6);
     ctx.lineTo(width / 2, y - 4);
     ctx.lineTo(width / 2, y + 4);
-    ctx.lineTo(width / 2 - 4, y + 8);
-    ctx.lineTo(-width / 2 + 4, y + 8);
+    ctx.lineTo(width / 2 - 4, y + 6);
+    ctx.lineTo(-width / 2 + 4, y + 6);
     ctx.lineTo(-width / 2, y + 4);
     ctx.lineTo(-width / 2, y - 4);
     ctx.closePath();
     ctx.fill();
   } else {
-    ctx.fillRect(-width / 2, y - 8, width, 16);
+    ctx.fillRect(-width / 2, y - 6, width, 12);
   }
   ctx.globalAlpha = 1;
   ctx.strokeStyle = theme === 'railroute' ? '#cfcfcf' : 'rgba(90, 169, 230, .55)';
   ctx.lineWidth = .8;
-  ctx.strokeRect(-width / 2, y - 8, width, 16);
+  ctx.strokeRect(-width / 2, y - 6, width, 12);
   ctx.fillStyle = theme === 'railroute' ? '#ffffff' : COLOR.vehicle;
   ctx.fillText(code, 0, y);
   ctx.restore();
@@ -775,6 +984,18 @@ function drawSelectedLine(line) {
       ctx.fill();
     }
   }
+}
+function drawRoutePreview(preview) {
+  if (!preview?.ok || !Array.isArray(preview.segments)) return;
+  ctx.save();
+  ctx.strokeStyle = COLOR.candidateOk;
+  ctx.lineWidth = Math.max(.72, .544 / view.scale);
+  ctx.setLineDash([]);
+  for (const segment of preview.segments) {
+    if (!Array.isArray(segment.points) || segment.points.length < 2) continue;
+    drawRail(segment.points, 0);
+  }
+  ctx.restore();
 }
 function drawLineNodes(line) {
   const nodes = nodeDraft || line.nodes || [];
@@ -822,10 +1043,20 @@ function draw() {
   ctx.lineCap = 'butt';
   ctx.lineJoin = 'round';
   vehicleMarkers = [];
+  placedMapLabels = [];
+  if (theme === 'night') {
+    for (const signal of data.signals || []) {
+      const position = signalPosition(signal);
+      const x = view.x + position.x*view.scale, z = view.y + position.z*view.scale;
+      const radius = Math.max(4, view.scale*.8+3);
+      const angle = signal.angle * Math.PI / 180;
+      const tipX = x + Math.cos(angle)*2.8*view.scale, tipZ = z + Math.sin(angle)*2.8*view.scale;
+      placedMapLabels.push({left:Math.min(x,tipX)-radius,right:Math.max(x,tipX)+radius,top:Math.min(z,tipZ)-radius,bottom:Math.max(z,tipZ)+radius});
+    }
+  }
   const line = selectedLine();
   const highlighted = line ? null : highlightedRequest();
   const highlightedSections = new Set(highlighted?.sections || []);
-  const blinkYellow = reduceMotion || Math.floor(Date.now() / 420) % 2 === 0;
 
   for (const platform of (data.platforms || [])) drawPlatform(platform);
 
@@ -838,8 +1069,9 @@ function draw() {
   for (const rail of rails) {
     const section = sections.get(rail.id);
     const status = line ? 'trackDim' : sectionStatus(section);
-    ctx.strokeStyle = line ? COLOR.trackDim : sectionColor(section);
-    ctx.lineWidth = line ? Math.max(.72, .544 / view.scale) : Math.max(status === 'occupied' ? 1.35 : 1.05, .62 / view.scale);
+    ctx.strokeStyle = line ? COLOR.trackDim : status==='track' && highlightedSections.has(rail.id) ? COLOR.line : sectionColor(section);
+    ctx.lineWidth = Math.max(.72, .544 / view.scale);
+    ctx.setLineDash([]);
     drawRail(rail.points);
     if (typeof sensorDraft !== 'undefined' && sensorDraft && (sensorSelection.has(rail.id) || sensorDraft.approach.includes(rail.id) || sensorDraft.targets.includes(rail.id))) {
       ctx.save();
@@ -857,16 +1089,9 @@ function draw() {
     }
   }
 
-  if (!line && highlightedSections.size) {
-    for (const rail of data.rails) {
-      if (!highlightedSections.has(rail.id)) continue;
-      const section = sections.get(rail.id);
-      if (section?.occupied) continue;
-      ctx.strokeStyle = blinkYellow ? COLOR.highlight : COLOR.track;
-      ctx.lineWidth = Math.max(.72, .544 / view.scale);
-      drawRail(rail.points);
-    }
-  }
+  // Existing physical occupied, reserved and locked colours take priority over a selected request.
+  // The clear part of the selected request is coloured directly in the single solid rail pass above.
+
 
   const stations = new Map();
   for (const platform of (data.platforms || [])) {
@@ -886,6 +1111,10 @@ function draw() {
   }
   ctx.restore();
 
+  if (!line && theme === 'night') {
+    const priority = [...vehicleMarkers].sort((a,b) => Number(String(b.vehicleId)===selectedVehicleId)-Number(String(a.vehicleId)===selectedVehicleId));
+    priority.forEach(item => drawVehicle(item.code,item.marker,item.index,item));
+  }
   for (const signal of data.signals) {
     const position = signalPosition(signal);
     ctx.save();
@@ -921,6 +1150,20 @@ function draw() {
       ctx.strokeStyle = COLOR.signalRing;
       ctx.lineWidth = .18;
       ctx.stroke();
+      if (theme === 'night') {
+        const arrow = Math.max(.32, 2.2 / view.scale);
+        const tip = 1.92 + arrow * .7;
+        ctx.fillStyle = signalColor(signalAspects[signal.id] || 'UNKNOWN');
+        ctx.beginPath();
+        ctx.moveTo(tip, 0);
+        ctx.lineTo(tip-arrow*1.8, -arrow);
+        ctx.lineTo(tip-arrow*1.8, arrow);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = COLOR.signalRing;
+        ctx.lineWidth = .65 / view.scale;
+        ctx.stroke();
+      }
     }
     ctx.restore();
     const form = document.querySelector('#signal-name-form');
@@ -934,6 +1177,12 @@ function draw() {
       ctx.lineTo(signal.nodeX, signal.nodeZ);
       ctx.stroke();
       ctx.setLineDash([]);
+      if (theme === 'night') {
+        ctx.restore();
+        drawWorkspaceLabel(signal.name || `${signal.signalX}, ${signal.signalY}, ${signal.signalZ}`, position.x, position.z,
+          {font:`500 9px ${MONO}`, h:12, offsets:[[0,-13],[0,13],[22,-13],[-22,-13],[22,13],[-22,13]]});
+        continue;
+      }
       ctx.scale(1 / view.scale, 1 / view.scale);
       ctx.font = `500 11px ${MONO}`;
       ctx.textAlign = 'center';
@@ -944,20 +1193,52 @@ function draw() {
     }
   }
 
-  if (!line) vehicleMarkers.forEach(({ code, marker, index }) => drawVehicle(code, marker, index));
+  if (!line && theme !== 'night') vehicleMarkers.forEach(item => drawVehicle(item.code, item.marker, item.index, item));
   if (line) {
     drawSelectedLine(line);
+    drawRoutePreview(nodeChangeMode && nodePreview?.ok ? nodePreview : draftPreview);
     drawLineNodes(line);
   }
 
   if (typeof drawSensors === 'function') drawSensors();
   ctx.restore();
   positionVehicleDeleteForm();
+  positionSignalNameForm();
   document.querySelector('#scale-label').textContent = `${Math.round(100 / view.scale)} m`;
 }
 
 function currentRequests() { return (selectedState()?.requests || []).map(request => ({ ...request, vehicleId: String(request.vehicleId) })); }
 function highlightedRequest() { return currentRequests().find(request => request.vehicleId === (hoveredVehicleId ?? selectedVehicleId)); }
+const REQUEST_STATES = ['NONE','APPROACHING','REQUESTED','CHECKING','WAITING','AUTHORIZED','ACTIVE','PASSED','DENIED','REVOKED','CANCELED','INVALID','RELEASED','OVERRIDE'];
+function requestMatches(request) {
+  if (!request) return false;
+  if (theme !== 'night') return true;
+  if (requestStateFilter !== 'ALL' && request.state !== requestStateFilter) return false;
+  if (requestRouteFilter !== null && (request.route || '') !== requestRouteFilter) return false;
+  return !requestSearch || [request.code,request.route,request.next,request.destination,request.state,request.reason].some(value => String(value||'').toLowerCase().includes(requestSearch));
+}
+function renderRequestFilters(requests) {
+  const count = value => value === 'ALL' ? requests.length : requests.filter(request=>request.state===value).length;
+  const field = document.querySelector('#request-state-filter');
+  if (field.options.length === 1) REQUEST_STATES.forEach(value => field.add(new Option(tr(value),value)));
+  field.value=requestStateFilter;
+  document.querySelectorAll('[data-request-filter]').forEach(button=>{
+    button.textContent = `${tr(button.dataset.requestFilter)} ${count(button.dataset.requestFilter)}`;
+    button.setAttribute('aria-pressed', String(button.dataset.requestFilter===requestStateFilter));
+  });
+  const routes = new Map();
+  requests.forEach(request=>{const key=request.route||'';routes.set(key,(routes.get(key)||0)+1)});
+  if (requestRouteFilter !== null && !routes.has(requestRouteFilter)) requestRouteFilter=null;
+  const rows=[...routes].sort((a,b)=>a[0].localeCompare(b[0]));
+  const markup=rows.map(([name,n])=>`<button class="route-filter ${name===requestRouteFilter?'selected':''}" type="button" data-route-filter="${escapeHtml(name)}" title="${escapeHtml(name||tr('NONE'))}" aria-pressed="${name===requestRouteFilter}"><span>${escapeHtml(name||tr('NONE'))}</span><b>${n}</b></button>`).join('');
+  if (lastRouteMarkup!==markup) {
+    document.querySelector('#route-filter-list').innerHTML=markup;
+    lastRouteMarkup=markup;
+  }
+  document.querySelector('#route-filter-count').textContent=routes.size;
+  document.querySelector('#route-filter-clear').hidden=requestRouteFilter===null;
+}
+function updateRequestFilter() { renderPanels(); draw(); }
 function requestStateClass(stateName) {
   const value = String(stateName || '').toUpperCase();
   if (['ACTIVE', 'AUTHORIZED', 'APPROACHING', 'REQUESTED', 'CHECKING', 'PASSED'].includes(value)) return 'state-green';
@@ -967,23 +1248,180 @@ function requestStateClass(stateName) {
   return 'state-white';
 }
 
+function canRunDispatch(action, request) {
+  if (!canDispatch || dispatchBusy || !request) return false;
+  if ((vehicleQuarantineStates.get(request.vehicleId) || request.quarantineState || 'NORMAL') !== 'NORMAL') return false;
+  if (action === 'approve') return request.approveCandidate === true;
+  if (action === 'revoke') return request.revokeCandidate === true;
+  if (action === 'override') return request.overrideCandidate === true && !request.oneShotOverride;
+  return false;
+}
+function diagnosticNumber(value) { return Number.isFinite(value) ? value.toFixed(1) : '--'; }
+function diagnosticCount(value) { return Number.isInteger(value) ? value : '--'; }
+function diagnosticRow(label,value) { return `<dt>${escapeHtml(tr(label))}</dt><dd>${escapeHtml(value ?? '--')}</dd>`; }
+function vehicleOverviewMarkup(request) {
+  if (!request || theme !== 'night') return '';
+  return `<dl class="selected-identifiers">
+    ${diagnosticRow('ROUTE',request.route||'--')}${diagnosticRow('DESTINATION',request.destination||'--')}
+    ${diagnosticRow('REQUEST ID',request.requestId||'--')}
+  </dl><div class="selected-readouts">
+    <div><span>${escapeHtml(tr('SPEED'))}</span><strong>${escapeHtml(diagnosticNumber(request.speedKmh))} <small>km/h</small></strong></div>
+    <div><span>${escapeHtml(tr('NEXT STOP'))}</span><strong title="${escapeHtml(request.next||'--')}">${escapeHtml(request.next||'--')}</strong></div>
+  </div>`;
+}
+function vehicleEvidenceMarkup(request, sections) {
+  const id = String(request.vehicleId), recordId = request.requestId;
+  const physical = new Set(sections.filter(section=>section.occupiedBy?.map(String).includes(id)).map(section=>section.id));
+  const authorized = new Set(request.authorizedSections || []);
+  const reserved = new Set(sections.filter(section=>recordId && section.reservedBy?.includes(recordId)).map(section=>section.id));
+  const locked = new Set(sections.filter(section=>recordId && section.lockedBy?.includes(recordId)).map(section=>section.id));
+  const requested = new Set(request.sections || []);
+  const union = [...new Set([...requested,...physical,...authorized,...reserved,...locked])];
+  const byId = new Map(sections.map(section=>[section.id,section]));
+  const vehicles = new Map(currentRequests().map(req=>[String(req.vehicleId), req.code]));
+  const owners = new Map(currentRequests().filter(req=>req.requestId).map(req=>[req.requestId, req.code]));
+  const flags=(section,kind,own)=>{
+    if (!section) return '';
+    const ids = (section[kind+'By'] || []).map(String);
+    const title = ids.join(', ');
+    const shown = ids.map(owner => owner === (kind==='occupied'?id:recordId)
+      ? tr(kind==='occupied'?'THIS VEHICLE':'THIS REQUEST')
+      : (kind==='occupied'?vehicles:owners).get(owner)||owner);
+    return section[kind] || ids.length || own ? `<span class="evidence-flag flag-${kind}" title="${escapeHtml(title)}">${escapeHtml(tr(kind.toUpperCase()))}${shown.length?' · '+escapeHtml(shown.join(', ')):''}</span>` : '';
+  };
+  const rows = union.map(sectionId=>{
+    const section=byId.get(sectionId);
+    const labels=[
+      flags(section,'occupied',physical.has(sectionId)),
+      flags(section,'locked',locked.has(sectionId)),
+      flags(section,'reserved',reserved.has(sectionId)),
+      authorized.has(sectionId)?`<span class="evidence-flag flag-authorized">${escapeHtml(tr('AUTHORIZED'))}</span>`:'',
+      requested.has(sectionId)?`<span class="evidence-flag flag-requested">${escapeHtml(tr('REQUESTED'))}</span>`:''
+    ].filter(Boolean).join('');
+    return `<div class="evidence-row"><span class="evidence-id">${escapeHtml(sectionId)}</span><div class="evidence-flags">${labels||'--'}</div></div>`;
+  }).join('');
+  const summary = (name,n)=>`<span>${escapeHtml(tr(name))}<b>${n}</b></span>`;
+  return `<section class="diagnostic-section section-evidence"><h3>${escapeHtml(tr('SECTION EVIDENCE'))}</h3>
+     <div class="evidence-counts">${summary('PHYSICAL OCCUPANCY',physical.size)}${summary('AUTHORIZED SECTIONS',authorized.size)}${summary('RESERVED (THIS REQUEST)',reserved.size)}${summary('LOCKED (THIS REQUEST)',locked.size)}</div>
+     <details data-evidence-group="sections" ${union.length<=6 && window.innerHeight>850?'open':''}><summary>${escapeHtml(tr('REQUEST SECTIONS'))} · ${union.length}</summary><div class="evidence-list">${rows||'<p>--</p>'}</div></details>
+  </section>`;
+}
+function vehicleDiagnosticsMarkup(request,sections,quarantine) {
+  const head = request.head, end = request.endDistance;
+  const gauge = Number.isFinite(head)&&Number.isFinite(end)&&end>0&&head>=0&&head<=end
+    ? `<progress class="request-distance-meter" value="${head}" max="${end}" aria-label="${escapeHtml(tr('HEAD'))} ${head} m / ${escapeHtml(tr('ROUTE END'))} ${end} m"></progress>` : '';
+  return `<section class="diagnostic-section"><h3>${escapeHtml(tr('REQUEST STATUS'))}</h3>
+      <dl>${diagnosticRow('REASON',request.reason||'--')}${diagnosticRow('AUTHORIZATION',tr(request.authorized?'ACTIVE':'NONE'))}
+      ${diagnosticRow('ONE-SHOT OVERRIDE',tr(request.oneShotOverride?'GRANTED':'NONE'))}</dl>
+    </section>
+    <section class="diagnostic-section"><h3>${escapeHtml(tr('REQUEST DISTANCES'))}</h3>
+      ${gauge}<dl>${diagnosticRow('HEAD',diagnosticNumber(head)+' m')}${diagnosticRow('ROUTE END',diagnosticNumber(end)+' m')}
+      ${diagnosticRow('CONTROL DISTANCE',diagnosticNumber(request.controlDistance)+' m')}${diagnosticRow('AUTHORIZATION END',request.authorized?diagnosticNumber(request.authorizationEndDistance)+' m':'--')}
+      ${diagnosticRow('BLOCKS OCC / AUTH / LOCK', [request.occupiedBlocks,request.authorizedBlocks,request.lockedBlocks].map(diagnosticCount).join(' / '))}
+      ${diagnosticRow('MAINTENANCE',tr(quarantine))}</dl>
+    </section>${vehicleEvidenceMarkup(request,sections)}`;
+}
+function renderSelectedDispatchResult(request) {
+  const result = request && vehicleDispatchResults.get(request.vehicleId);
+  const record = result?.requestId===request?.requestId ? result : null;
+  const target = document.querySelector('#vehicle-dispatch-result-body');
+  const markup = record ? `<div class="dispatch-result-meta"><b>${escapeHtml(record.action.toUpperCase())}${record.statusCode?' · HTTP '+record.statusCode:''}</b><time>${escapeHtml(record.time)}</time></div>
+    <strong>${escapeHtml(record.reason)}</strong>${record.detail?`<p>${escapeHtml(record.detail)}</p>`:''}` : `<span class="result-empty">${escapeHtml(tr('NO COMMAND RESULT'))}</span>`;
+  if(target.innerHTML!==markup) target.innerHTML=markup;
+  target.dataset.tone=record?.tone||'';
+  const status=document.querySelector('#status');
+  status.dataset.duplicate=String(!!record&&status.textContent===tr(record.message));
+  status.dataset.empty=String(!status.textContent||status.textContent==='--');
+}
+function vehicleDetailMarkup(request) {
+  const id = String(request.vehicleId);
+  const sections = selectedState()?.sections || [];
+  const recordId = request.requestId;
+  const occupied = sections.filter(section => section.occupiedBy?.map(String).includes(id)).map(section => section.id);
+  const owned = field => recordId
+    ? sections.filter(section => section[field]?.includes(recordId)).map(section => section.id) : [];
+  const value = number => typeof number === 'number' && Number.isFinite(number) ? number.toFixed(1) : '--';
+  const count = number => Number.isInteger(number) ? number : '--';
+  const row = (title, content) => `<dt>${title}</dt><dd>${escapeHtml(String(content ?? '--'))}</dd>`;
+  const sectionList = (title, ids) => `<details><summary>${title} · ${ids.length}</summary><p>${ids.map(escapeHtml).join('<br>') || '--'}</p></details>`;
+  const maintenanceState = vehicleQuarantineStates.get(request.vehicleId) || request.quarantineState;
+  const quarantine = maintenanceState === 'DELETE_PENDING' ? 'REMOVAL PENDING'
+    : maintenanceState === 'QUARANTINED' ? 'MARKED FOR REMOVAL' : 'NORMAL';
+  if (theme === 'night') return vehicleDiagnosticsMarkup(request, sections, quarantine);
+  return `<dl>
+    ${row('STATE', request.state)}${row('REASON', request.reason || '--')}
+    ${row('ROUTE / NEXT', `${request.route || '--'} / ${request.next || '--'}`)}
+    ${row('DESTINATION', request.destination || '--')}
+    ${row('SPEED', `${value(request.speedKmh)} km/h`)}
+    ${row('AUTHORIZATION', request.authorized ? 'ACTIVE' : 'NONE')}
+    ${row('ONE-SHOT OVERRIDE', request.oneShotOverride ? 'GRANTED' : 'NONE')}
+    ${row('HEAD / ROUTE END', `${value(request.head)} / ${value(request.endDistance)} m`)}
+    ${row('CONTROL / AUTH END', `${value(request.controlDistance)} / ${request.authorized ? value(request.authorizationEndDistance) : '--'} m`)}
+    ${row('BLOCKS OCC / AUTH / LOCK', `${count(request.occupiedBlocks)} / ${count(request.authorizedBlocks)} / ${count(request.lockedBlocks)}`)}
+    ${row('MAINTENANCE', quarantine)}
+  </dl>
+  ${sectionList('PHYSICAL OCCUPANCY', occupied)}
+  ${sectionList('AUTHORIZED SECTIONS', request.authorizedSections || [])}
+  ${sectionList('RESERVED (THIS REQUEST)', owned('reservedBy'))}
+  ${sectionList('LOCKED (THIS REQUEST)', owned('lockedBy'))}`;
+}
 function renderPanels() {
   const players = state?.players || [];
   document.querySelector('#player-list').innerHTML = players.map(player => `<div class="player"><img src="${escapeHtml(encodeURI(player.avatar))}" alt="" loading="lazy"><span class="player-name">${escapeHtml(player.name)}</span><b class="player-state ${player.dispatching ? 'on' : 'off'}">${player.dispatching ? tr('ON') : tr('OFF')}</b></div>`).join('');
   const requests = [...currentRequests()].sort((left, right) => shortCodeCompare(left.code, right.code));
   requests.forEach(request => vehicleQuarantineStates.set(request.vehicleId, request.quarantineState || 'NORMAL'));
-  document.querySelector('#request-list').innerHTML = requests.map(request => `<div class="request ${request.vehicleId === selectedVehicleId ? 'selected' : ''}" role="button" tabindex="0" data-vehicle-id="${escapeHtml(request.vehicleId)}"><span class="request-code">${escapeHtml(request.code)}</span><span class="request-state ${requestStateClass(request.state)}">${escapeHtml(request.state)}</span><span class="request-detail">R: ${escapeHtml(request.route || '--')} | N: ${escapeHtml(request.next || '--')} | D: ${escapeHtml(request.destination || '--')}</span></div>`).join('');
+  renderRequestFilters(requests);
+  const shown = requests.filter(requestMatches);
+  const requestMarkup = shown.map(request => {
+    const description = `R: ${request.route||'--'} | N: ${request.next||'--'} | D: ${request.destination||'--'}`;
+    return `<div class="request ${request.vehicleId===selectedVehicleId?'selected':''}" role="button" tabindex="0" data-vehicle-id="${escapeHtml(request.vehicleId)}" title="${escapeHtml(description)}">
+      <span class="request-code">${escapeHtml(request.code)}</span><span class="request-state ${requestStateClass(request.state)}">${escapeHtml(request.state)}</span>
+      <span class="request-speed control-only">${diagnosticNumber(request.speedKmh)}</span><span class="request-next control-only" title="${escapeHtml(request.next||'--')}">${escapeHtml(request.next||'--')}</span>
+      <span class="request-detail">${escapeHtml(theme==='night'?`R: ${request.route||'--'} · D: ${request.destination||'--'}`:description)}</span></div>`;
+  }).join('');
+  const requestList = document.querySelector('#request-list');
+  if (requestMarkup!==lastRequestMarkup) {
+    const focusId = document.activeElement?.dataset?.vehicleId;
+    const scroll=requestList.scrollTop;
+    requestList.innerHTML=requestMarkup;
+    lastRequestMarkup=requestMarkup;
+    requestList.scrollTop=scroll;
+    if(focusId) [...requestList.children].find(row=>row.dataset.vehicleId===focusId)?.focus({preventScroll:true});
   document.querySelectorAll('.request').forEach(row => {
-    row.addEventListener('click', () => openVehicleDelete(row.dataset.vehicleId));
+    row.addEventListener('click', () => selectVehicle(row.dataset.vehicleId));
     row.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openVehicleDelete(row.dataset.vehicleId); }
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectVehicle(row.dataset.vehicleId); }
     });
   });
+  }
+  document.querySelector('#visible-request-count').textContent = shown.length===requests.length ? requests.length : `${shown.length}/${requests.length}`;
   const selected = requests.find(request => request.vehicleId === selectedVehicleId);
   const actions = document.querySelector('#action-drawer');
-  actions.hidden = !(canDispatch && selected);
-  document.querySelectorAll('[data-action]').forEach(button => { button.disabled = !canDispatch; });
+  actions.hidden = !selected;
+  document.querySelector('#vehicle-empty').hidden = !!selected;
+  document.querySelectorAll('[data-action]').forEach(button => { button.disabled = !canRunDispatch(button.dataset.action, selected); });
+  document.querySelector('#vehicle-maintenance').disabled = !canDispatch || !selected;
   document.querySelector('#action-code').textContent = selected?.code || '--';
+  const headingState=document.querySelector('#action-state');
+  headingState.textContent=selected?.state||'--'; headingState.className='control-only '+requestStateClass(selected?.state);
+  const overviewMarkup=vehicleOverviewMarkup(selected);
+  if (lastVehicleOverviewMarkup!==overviewMarkup) { document.querySelector('#vehicle-overview').innerHTML=overviewMarkup;lastVehicleOverviewMarkup=overviewMarkup; }
+  const activeVehicleIds=new Set(requests.map(request=>request.vehicleId));
+  for(const id of vehicleDispatchResults.keys()) if(!activeVehicleIds.has(id)) vehicleDispatchResults.delete(id);
+  renderSelectedDispatchResult(selected);
+  const detail = document.querySelector('#vehicle-detail');
+  const markup = selected ? vehicleDetailMarkup(selected) : '';
+  const expanded = lastVehicleDetailId===selected?.vehicleId ? [...detail.querySelectorAll('details')].map(element=>element.open) : [];
+  if (lastVehicleDetailMarkup !== markup) {
+    detail.innerHTML = markup;
+    lastVehicleDetailMarkup = markup;
+    detail.querySelectorAll('details').forEach((element, index) => { if(expanded[index]!==undefined) element.open=expanded[index]; });
+  }
+  lastVehicleDetailId = selected?.vehicleId;
+  if (deleteVehicleId !== null) {
+    if (requests.some(request => request.vehicleId === deleteVehicleId)) openVehicleDeleteControls(deleteVehicleId);
+    else closeVehicleDelete();
+  }
   document.querySelector('#request-count').textContent = requests.length;
   document.querySelector('#vehicle-count').textContent = requests.length;
   const mode = document.querySelector('#mode');
@@ -996,20 +1434,26 @@ function renderLineEditPrompt() {
   const prompt = document.querySelector('#line-edit-prompt');
   const line = selectedLine();
   if (line && selectedNodeIndex !== null) closeDrawer('line');
-  if (!line || selectedNodeIndex === null) prompt.hidden = true;
+  if (!line || (selectedNodeIndex === null && !nodeDraft)) prompt.hidden = true;
   else prompt.hidden = false;
   const nodeCount = line ? lineNodes(line).length : 0;
   const internal = selectedNodeIndex !== null && selectedNodeIndex > 0 && selectedNodeIndex < nodeCount - 1;
   document.querySelector('#node-info').textContent = line && selectedNodeIndex !== null
     ? `NODE ${selectedNodeIndex} / ${nodeCount - 1}${nodeChangeMode ? (nodeAddMode ? ' · INSERT' : ' · REPLACE') : ''}`
     : '';
-  document.querySelector('#node-change').disabled = !canDispatch || !internal || nodeChangeMode;
-  document.querySelector('#node-add').disabled = !canDispatch || selectedNodeIndex === null || selectedNodeIndex >= nodeCount - 1 || nodeChangeMode;
-  document.querySelector('#node-confirm').disabled = !canDispatch || !nodeChangeMode || !nodeCandidate || !nodePreview?.ok;
-  document.querySelector('#node-abandon').disabled = !nodeChangeMode;
-  document.querySelector('#node-delete').disabled = !canDispatch || !internal || nodeChangeMode;
-  document.querySelector('#node-cancel').disabled = !nodeDraft;
-  document.querySelector('#node-save').disabled = !canDispatch || !nodeDraft;
+  const editable = canDispatch && !lineSaveBusy && !lineSaveUncertain;
+  document.querySelector('#node-change').disabled = !editable || !internal || nodeChangeMode;
+  document.querySelector('#node-add').disabled = !editable || selectedNodeIndex === null || selectedNodeIndex >= nodeCount - 1 || nodeChangeMode;
+  document.querySelector('#node-confirm').disabled = !editable || !nodeChangeMode || !nodeCandidate || !nodePreview?.ok;
+  document.querySelector('#node-abandon').disabled = !nodeChangeMode || lineSaveBusy;
+  document.querySelector('#node-delete').disabled = !editable || !internal || nodeChangeMode;
+  document.querySelector('#node-cancel').disabled = !nodeDraft || lineSaveBusy;
+  document.querySelector('#node-cancel').textContent = lineSaveUncertain ? 'DISCARD LOCAL DRAFT' : tr('CANCEL');
+  document.querySelector('#node-save').disabled = !editable || !nodeDraft || !draftPreview?.ok || nodeChangeMode;
+  const previewInfo = document.querySelector('#path-preview-info');
+  const preview = nodeChangeMode ? nodePreview : draftPreview;
+  previewInfo.hidden = !preview?.ok;
+  previewInfo.textContent = preview?.ok ? `EXISTING: LINE · PREVIEW: CANDIDATE · ${preview.segments.length} SEG` : '';
 }
 
 function renderLines() {
@@ -1029,12 +1473,17 @@ function renderLines() {
 
 /* ── vehicles ────────────────────────────────────────────── */
 function selectLine(lineId) {
+  if (lineSaveBusy || lineSaveUncertain) {
+    setStatus('SAVE RESULT UNCONFIRMED // REFRESH LINE FIRST', 'warn');
+    return;
+  }
   selectedLineId = selectedLineId === lineId ? null : lineId;
   selectedVehicleId = null;
   hoveredVehicleId = null;
   closeDrawer('vehicle');
   const line = selectedLine();
   nodeDraft = null;
+  draftPreview = null;
   selectedNodeIndex = null;
   nodeChangeMode = false;
   nodeAddMode = false;
@@ -1053,6 +1502,7 @@ function exitLineMode() {
   if (selectedLineId === null) return;
   selectedLineId = null;
   nodeDraft = null;
+  draftPreview = null;
   selectedNodeIndex = null;
   nodeChangeMode = false;
   nodeAddMode = false;
@@ -1065,51 +1515,67 @@ function exitLineMode() {
 }
 
 async function loadLines(force = false) {
-  if (lines && !force) return;
-  const response = await api('api/lines');
+  if (lineSaveBusy || ((nodeDraft || nodeChangeMode) && !lineSaveUncertain) || (lines && !force)) return false;
+  const previousFingerprint = selectedLine()?.fingerprint;
+  const response = await api('api/lines', { signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error('line snapshot unavailable');
   lines = await response.json();
+  if (lineSaveUncertain) {
+    if (selectedLine()?.fingerprint === previousFingerprint) {
+      commandResult('SAVE RESULT UNCONFIRMED // REFRESH AGAIN OR DISCARD LOCAL DRAFT', 'warn');
+      return false;
+    }
+    lineSaveUncertain = false;
+    nodeDraft = null;
+    draftPreview = null;
+    selectedNodeIndex = null;
+    commandResult('SERVER PATH CHANGED // REVIEW CURRENT PATH', 'warn');
+  }
   if (selectedLineId && !selectedLine()) {
     selectedLineId = null;
     document.body.classList.remove('line-mode');
     setMapTitle('TOPOLOGY');
   }
   renderLines();
+  renderPanels();
   draw();
+  return true;
 }
 
-function selectVehicle(vehicleId) {
+function selectVehicle(vehicleId, focus = true) {
   vehicleId = String(vehicleId ?? '');
-  const deselected = selectedVehicleId === vehicleId;
-  selectedVehicleId = deselected ? null : vehicleId;
-  if (!deselected) {
-    openDrawer('vehicle');
-    focusVehicle(vehicleId);
+  if (lineMode()) {
+    if (nodeDraft || nodeChangeMode || lineSaveBusy || lineSaveUncertain) { setStatus('SAVE OR CANCEL PATH EDIT FIRST', 'warn'); return; }
+    exitLineMode(); fit();
   }
+  if (selectedVehicleId !== vehicleId) closeVehicleDelete();
+  selectedVehicleId = vehicleId || null;
+  if (selectedVehicleId && theme==='night') {
+    const request=currentRequests().find(item=>item.vehicleId===selectedVehicleId);
+    if(request && !requestMatches(request)) {requestStateFilter='ALL';requestRouteFilter=null;requestSearch='';document.querySelector('#request-search').value='';}
+  }
+  if (selectedVehicleId && focus) focusVehicle(vehicleId);
   renderPanels();
   draw();
 }
 function vehicleMarker(vehicleId) { return vehicleMarkers.find(marker => marker.vehicleId === vehicleId) || null; }
 function vehicleLabelPosition(vehicle) {
+  if (theme==='night' && vehicle.labelPosition) return vehicle.labelPosition;
   const vertical = Math.abs(vehicle.marker.dz) > Math.abs(vehicle.marker.dx);
-  const offset = vehicle.index * -17;
+  const offset = vehicle.index * -14;
   return {
     x: view.x + vehicle.marker.x * view.scale + (vertical ? -offset : 0),
     z: view.y + vehicle.marker.z * view.scale + (vertical ? 0 : offset)
   };
 }
 function positionVehicleDeleteForm() {
-  const form = document.querySelector('#vehicle-delete-form');
-  if (form.hidden || deleteVehicleId === null) return;
-  const marker = vehicleMarker(deleteVehicleId);
-  if (!marker) { closeVehicleDelete(); return; }
-  const position = vehicleLabelPosition(marker);
-  form.style.left = `${position.x}px`;
-  form.style.top = `${position.z - 14}px`;
+  // Maintenance popup stays inside the selected vehicle inspector.
 }
+
 function closeVehicleDelete() {
   const form = document.querySelector('#vehicle-delete-form');
   form.hidden = true;
+  document.querySelector('#vehicle-maintenance').setAttribute('aria-expanded','false');
   deleteVehicleId = null;
   deleteArmed = false;
   document.querySelector('#vehicle-delete-confirm').disabled = true;
@@ -1125,13 +1591,14 @@ function openVehicleDelete(vehicleId) {
     return;
   }
   closeOverlappingOverlays('vehicle');
-  selectVehicle(vehicleId);
+  if (selectedVehicleId !== vehicleId) selectVehicle(vehicleId);
   closeDrawer('vehicle');
   const form = document.querySelector('#vehicle-delete-form');
   deleteVehicleId = vehicleId;
   deleteArmed = vehicleQuarantineStates.get(vehicleId) === 'DELETE_PENDING';
   form.dataset.vehicleId = String(vehicleId);
   form.hidden = false;
+  document.querySelector('#vehicle-maintenance').setAttribute('aria-expanded','true');
   openVehicleDeleteControls(vehicleId);
   positionVehicleDeleteForm();
   draw();
@@ -1141,39 +1608,50 @@ function openVehicleDeleteControls(vehicleId) {
   const quarantine = document.querySelector('#vehicle-quarantine');
   const deleteButton = document.querySelector('#vehicle-delete');
   const confirm = document.querySelector('#vehicle-delete-confirm');
-  quarantine.textContent = quarantineState === 'QUARANTINED' || quarantineState === 'DELETE_PENDING' ? tr('RELEASE') : tr('QUARANTINE');
+  quarantine.textContent = quarantineState === 'QUARANTINED' || quarantineState === 'DELETE_PENDING' ? 'UNMARK' : 'MARK FOR REMOVAL';
   deleteButton.textContent = quarantineState === 'DELETE_PENDING' ? tr('CANCEL') : tr('DELETE');
-  quarantine.disabled = !canDispatch || quarantineState === 'DELETE_PENDING';
-  deleteButton.disabled = !canDispatch || quarantineState === 'NORMAL';
-  confirm.disabled = !canDispatch || quarantineState !== 'DELETE_PENDING';
+  quarantine.disabled = !canDispatch || vehicleActionBusy || quarantineState === 'DELETE_PENDING';
+  deleteButton.disabled = !canDispatch || vehicleActionBusy || quarantineState === 'NORMAL';
+  confirm.disabled = !canDispatch || vehicleActionBusy || quarantineState !== 'DELETE_PENDING';
 }
 function armVehicleDelete() {
   if (!canDispatch || deleteVehicleId === null) return;
   const current = vehicleQuarantineStates.get(deleteVehicleId) || 'NORMAL';
   const action = current === 'DELETE_PENDING' ? 'cancel_delete' : 'delete_pending';
   postVehicleAction(action,
-    action === 'delete_pending' ? 'DELETE PENDING // CONFIRM TO REMOVE' : 'DELETE CANCELED // VEHICLE QUARANTINED',
+    action === 'delete_pending' ? 'REMOVAL PENDING // CONFIRM TO REMOVE' : 'REMOVAL CANCELED // STILL MARKED',
     action === 'delete_pending' ? 'DELETE REJECTED // VEHICLE NOT QUARANTINED' : 'CANCEL REJECTED // INVALID DELETE STATE',
     action === 'delete_pending' ? 'DELETE_PENDING' : 'QUARANTINED');
 }
 async function postVehicleAction(action, successText, failureText, nextState) {
-  if (!canDispatch || deleteVehicleId === null) return;
+  if (!canDispatch || vehicleActionBusy || deleteVehicleId === null) return;
+  vehicleActionBusy=true;
   const vehicleId = deleteVehicleId;
   const buttons = [document.querySelector('#vehicle-quarantine'), document.querySelector('#vehicle-delete'), document.querySelector('#vehicle-delete-confirm')];
   buttons.forEach(button => { button.disabled = true; });
   try {
     const response = await api('api/commands', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, vehicleId }) });
     if (!response.ok) {
-      setStatus(failureText, 'error');
+      const result = await response.json().catch(() => null);
+      commandResult(result?.reason ? `${failureText} // ${result.reason}` : failureText, 'error');
       openVehicleDeleteControls(vehicleId);
       return;
     }
-    if (nextState) vehicleQuarantineStates.set(vehicleId, nextState);
-    setStatus(successText, 'ok');
+    if (nextState) {
+      vehicleQuarantineStates.set(vehicleId,nextState);
+      const request = selectedState()?.requests?.find(item=>String(item.vehicleId)===vehicleId);
+      if (request) request.quarantineState=nextState; // HTTP success confirmed this staging transition.
+    }
+    commandResult(successText, 'ok');
+    renderPanels();
+    await refresh();
     openVehicleDeleteControls(vehicleId);
   } catch (_) {
     setStatus(`${action.toUpperCase()} FAILED // SERVER UNAVAILABLE`, 'error');
     openVehicleDeleteControls(vehicleId);
+  } finally {
+    vehicleActionBusy=false;
+    if (deleteVehicleId===vehicleId) openVehicleDeleteControls(vehicleId);
   }
 }
 async function toggleVehicleQuarantine() {
@@ -1182,38 +1660,52 @@ async function toggleVehicleQuarantine() {
   const current = vehicleQuarantineStates.get(vehicleId) || 'NORMAL';
   const action = current === 'QUARANTINED' ? 'release' : 'quarantine';
   await postVehicleAction(action,
-    action === 'quarantine' ? 'VEHICLE QUARANTINED' : 'QUARANTINE RELEASED',
+    action === 'quarantine' ? 'MARKED FOR REMOVAL // NOT A STOP COMMAND' : 'REMOVAL MARK CLEARED',
     action === 'quarantine' ? 'QUARANTINE REJECTED // VEHICLE NOT FOUND' : 'RELEASE REJECTED // INVALID STATE',
     action === 'quarantine' ? 'QUARANTINED' : 'NORMAL');
 }
 async function confirmVehicleDelete() {
-  if (!canDispatch || deleteVehicleId === null || vehicleQuarantineStates.get(deleteVehicleId) !== 'DELETE_PENDING') {
+  if (!canDispatch || vehicleActionBusy || deleteVehicleId === null || vehicleQuarantineStates.get(deleteVehicleId) !== 'DELETE_PENDING') {
     setStatus('CONFIRM REJECTED // DELETE NOT PENDING', 'error');
     return;
   }
   const vehicleId = deleteVehicleId;
+  vehicleActionBusy=true;
+  openVehicleDeleteControls(vehicleId);
   try {
     const response = await api('api/commands', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'confirm_quarantine_removal', vehicleId })
     });
+    if (response.status === 409) {
+      const result = await response.json().catch(() => null);
+      if (result?.reason === 'REMOVAL_IN_PROGRESS') {
+        commandResult('REMOVAL IN PROGRESS // CHECK LIVE STATUS', 'warn');
+        return;
+      }
+    }
     if (!response.ok) {
-      setStatus('CONFIRM REJECTED // VEHICLE NOT FOUND', 'error');
+      commandResult('CONFIRM REJECTED // CHECK LIVE STATE', 'error');
       return;
     }
     if (selectedVehicleId === vehicleId) selectedVehicleId = null;
     closeVehicleDelete();
-    setStatus('QUARANTINED VEHICLE REMOVED', 'ok');
+    commandResult('VEHICLE REMOVED', 'ok');
     await refresh();
   } catch (_) {
     setStatus('COMMAND FAILED // SERVER UNAVAILABLE', 'error');
     openVehicleDeleteControls(vehicleId);
+  } finally {
+    vehicleActionBusy=false;
+    if(deleteVehicleId===vehicleId) openVehicleDeleteControls(vehicleId);
   }
 }
 function focusVehicle(vehicleId) {
   const vehicle = vehicleMarkers.find(marker => marker.vehicleId === vehicleId);
   if (!vehicle) return;
+  const label = vehicleLabelPosition(vehicle);
+  if (theme==='night' && label.x>20 && label.x<canvas.clientWidth-20 && label.z>20 && label.z<canvas.clientHeight-20) return;
   view.x = canvas.clientWidth / 2 - vehicle.marker.x * view.scale;
   view.y = canvas.clientHeight / 2 - vehicle.marker.z * view.scale;
   view.fitted = true;
@@ -1221,10 +1713,12 @@ function focusVehicle(vehicleId) {
 function vehicleAt(event) {
   const rect = canvas.getBoundingClientRect();
   const x = event.clientX - rect.left, z = event.clientY - rect.top;
-  return vehicleMarkers.find(vehicle => {
+  const hits = vehicleMarkers.filter(vehicle => {
+    if(theme==='night' && !vehicle.labelPosition) return false;
     const label = vehicleLabelPosition(vehicle);
-    return Math.abs(label.x - x) < 16 && Math.abs(label.z - z) < 10;
+    return Math.abs(label.x - x) < Math.max(16,(label.w||0)/2+4) && Math.abs(label.z - z) < Math.max(10,(label.h||0)/2+4);
   });
+  return hits.sort((a,b)=>Math.hypot(vehicleLabelPosition(a).x-x,vehicleLabelPosition(a).z-z)-Math.hypot(vehicleLabelPosition(b).x-x,vehicleLabelPosition(b).z-z))[0];
 }
 
 /* ── signals ─────────────────────────────────────────────── */
@@ -1238,6 +1732,18 @@ function signalAt(event) {
     const position = signalPosition(signal);
     return Math.hypot(position.x - point.x, position.z - point.z) <= tolerance;
   }) || null;
+}
+function positionSignalNameForm() {
+  const form=document.querySelector('#signal-name-form');
+  if(form.hidden || theme!=='night') return;
+  const signal=selectedDimension()?.signals?.find(value=>value.id===form.dataset.signalId);
+  if(!signal) return;
+  const position=signalPosition(signal), w=form.getBoundingClientRect().width, h=form.getBoundingClientRect().height;
+  const x=Math.max(w/2+8,Math.min(canvas.clientWidth-w/2-8,view.x+position.x*view.scale));
+  const localZ=view.y+position.z*view.scale;
+  const z=localZ<h+20?localZ+h+16:localZ-12;
+  form.style.left=`${canvas.offsetLeft+x}px`;
+  form.style.top=`${canvas.offsetTop+Math.max(h+4,Math.min(canvas.clientHeight-4,z))}px`;
 }
 function openSignalName(signal) {
   const position = signalPosition(signal);
@@ -1281,20 +1787,45 @@ async function saveSignalName(event) {
   }
 }
 async function dispatch(action) {
-  if (!canDispatch || selectedVehicleId === null) return;
+  const request = currentRequests().find(item => item.vehicleId === selectedVehicleId);
+  if (!canRunDispatch(action, request)) return;
+  const vehicleId = request.vehicleId;
+  if (action === 'override' && !window.confirm(`Grant ${request.code} a one-shot permit past the next applicable red signal? This is not a general route clearance.`)) return;
+  updateSnapshotHealth();
+  if (!canRunDispatch(action, currentRequests().find(item => item.vehicleId === vehicleId && item.requestId === request.requestId))) return;
+  dispatchBusy = true;
+  const prefix = `${request.code} · ${action.toUpperCase()}`;
+  const record=(reason,detail,tone,message,statusCode=null)=>{
+    vehicleDispatchResults.set(vehicleId,{requestId:request.requestId,action,reason,detail,tone,message,statusCode,time:new Date().toLocaleTimeString()});
+  };
+  record('WAITING FOR SERVER RESULT','', 'warn', `${prefix} // WAITING FOR SERVER RESULT`);
+  setStatus(`${prefix} // WAITING FOR SERVER RESULT`, 'warn');
+  renderPanels();
   try {
-    const response = await api('api/commands', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, vehicleId: String(selectedVehicleId) }) });
-    if (!response.ok) {
-      let reason = 'COMMAND REJECTED';
-      try { reason = `COMMAND REJECTED // ${(await response.json()).reason || response.status}`; } catch (_) { reason += ` // ${response.status}`; }
-      setStatus(reason, 'error');
-      return;
+    const response = await api('api/commands', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, vehicleId, requestId: request.requestId }), signal: AbortSignal.timeout(7000)
+    });
+    const result = await response.json().catch(() => null);
+    const reason = result?.reason || `HTTP ${response.status}`;
+    const detail = result?.detail ? ` // ${result.detail}` : '';
+    if (response.ok && result?.ok === true) {
+      const message=`${prefix} // ${reason}${detail}`;
+      record(reason,result?.detail||'','ok',message,response.status);commandResult(message, 'ok');
+    } else if (reason === 'DISPATCH_IN_PROGRESS' || reason === 'DISPATCH_TIMEOUT') {
+      const message=`${prefix} // ${reason}${detail}`;
+      record(reason,result?.detail||'','warn',message,response.status);commandResult(message, 'warn');
+    } else {
+      const message=`${prefix} // REJECTED // ${reason}${detail}`;
+      record(reason,result?.detail||'','error',message,response.status);commandResult(message, 'error');
     }
-    setStatus(`${action.toUpperCase()} SUBMITTED`, 'ok');
-    flash(`${action.toUpperCase()} SUBMITTED`, 'ok');
     await refresh();
   } catch (_) {
-    setStatus('COMMAND FAILED // SERVER UNAVAILABLE', 'error');
+    const message=`${prefix} // RESULT UNKNOWN // CHECK LIVE STATE`;
+    record('RESULT UNKNOWN // CHECK LIVE STATE','', 'warn', message);commandResult(message, 'warn');
+  } finally {
+    dispatchBusy = false;
+    renderPanels();
   }
 }
 
@@ -1320,7 +1851,7 @@ function previewFailureText(result) {
     const to = `${result.to.x},${result.to.y},${result.to.z}`;
     return `${result.reason || result.error} // ${result.fromIndex}-${result.toIndex} // ${from} > ${to}`;
   }
-  return result?.error || 'UNKNOWN';
+  return result?.reason || result?.error || 'UNKNOWN';
 }
 async function previewNodeCandidate() {
   const line = selectedLine();
@@ -1344,12 +1875,14 @@ async function previewNodeCandidate() {
     const response = await api('api/lines/preview-nodes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dimension: dimension.id, depotId: line.id, fingerprint: line.fingerprint, nodes: draft })
+      body: JSON.stringify({ dimension: dimension.id, depotId: line.id, fingerprint: line.fingerprint, nodes: draft }),
+      signal: AbortSignal.timeout(7000)
     });
     const result = await response.json();
     if (serial !== nodePreviewSerial) return;
-    nodePreview = result;
-    setStatus(result.ok ? 'NODE CANDIDATE VALID // CONFIRM TO APPLY' : `NODE CANDIDATE REJECTED // ${previewFailureText(result)}`, result.ok ? 'ok' : 'error');
+    nodePreview = response.ok && result.ok && Array.isArray(result.segments) ? result
+      : { ...result, ok: false, error: result.error || 'PREVIEW_GEOMETRY_UNAVAILABLE' };
+    setStatus(nodePreview.ok ? 'NODE CANDIDATE VALID // CONFIRM TO APPLY' : `NODE CANDIDATE REJECTED // ${previewFailureText(nodePreview)}`, nodePreview.ok ? 'ok' : 'error');
   } catch (_) {
     if (serial !== nodePreviewSerial) return;
     nodePreview = { ok: false, error: 'PREVIEW_UNAVAILABLE' };
@@ -1384,7 +1917,7 @@ function graphNodeAt(event) {
   return nodeAt(event, [...nodes.values()], null)?.node || null;
 }
 function changeNode() {
-  if (!canDispatch || selectedNodeIndex === null) return;
+  if (!canDispatch || lineSaveBusy || lineSaveUncertain || selectedNodeIndex === null) return;
   nodeChangeMode = true;
   nodeAddMode = false;
   nodeCandidate = null;
@@ -1395,7 +1928,7 @@ function changeNode() {
   draw();
 }
 function confirmNodeChange() {
-  if (!nodeChangeMode || !nodeCandidate || !nodePreview?.ok || selectedNodeIndex === null) return;
+  if (!canDispatch || lineSaveBusy || lineSaveUncertain || !nodeChangeMode || !nodeCandidate || !nodePreview?.ok || selectedNodeIndex === null) return;
   const draft = candidateDraft();
   const repeated = repeatedNodePair(draft);
   if (repeated) {
@@ -1406,6 +1939,7 @@ function confirmNodeChange() {
   }
   if (nodeAddMode) selectedNodeIndex++;
   nodeDraft = draft;
+  draftPreview = nodePreview;
   nodeChangeMode = false;
   nodeAddMode = false;
   nodeCandidate = null;
@@ -1425,64 +1959,104 @@ function abandonNodeChange() {
   renderPanels();
   draw();
 }
-function deleteNode() {
+async function deleteNode() {
   const line = selectedLine();
-  if (!canDispatch || !line || selectedNodeIndex === null || selectedNodeIndex <= 0 || selectedNodeIndex >= lineNodes(line).length - 1) return;
+  const dimension = selectedDimension();
+  if (!canDispatch || lineSaveBusy || lineSaveUncertain || !line || !dimension || selectedNodeIndex === null || selectedNodeIndex <= 0 || selectedNodeIndex >= lineNodes(line).length - 1) return;
   const draft = lineNodes(line).map(node => ({ ...node }));
   draft.splice(selectedNodeIndex, 1);
   nodeDraft = draft;
+  draftPreview = null;
   selectedNodeIndex = Math.min(selectedNodeIndex, draft.length - 2);
-  setStatus('NODE DELETED // UNSAVED', 'warn');
+  const serial = ++nodePreviewSerial;
+  setStatus('CHECKING DELETED NODE PATH // UNSAVED', 'warn');
+  renderPanels();
+  draw();
+  try {
+    const response = await api('api/lines/preview-nodes', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dimension: dimension.id, depotId: line.id, fingerprint: line.fingerprint, nodes: draft }),
+      signal: AbortSignal.timeout(7000)
+    });
+    const result = await response.json();
+    if (serial !== nodePreviewSerial) return;
+    draftPreview = response.ok && result.ok && Array.isArray(result.segments) ? result : { ...result, ok: false };
+    setStatus(draftPreview.ok ? 'NODE DELETED // UNSAVED' : `PATH REJECTED // ${previewFailureText(result)}`, draftPreview.ok ? 'warn' : 'error');
+  } catch (_) {
+    if (serial !== nodePreviewSerial) return;
+    setStatus('PATH PREVIEW UNAVAILABLE // UNSAVED', 'error');
+  }
   renderPanels();
   draw();
 }
 function cancelNodeDraft() {
+  if (lineSaveBusy) return;
+  const uncertain = lineSaveUncertain;
+  lineSaveUncertain = false;
   nodeDraft = null;
+  draftPreview = null;
   nodeChangeMode = false;
   nodeAddMode = false;
   nodeCandidate = null;
   nodePreview = null;
   nodePreviewSerial++;
-  setStatus('NODE CHANGES CANCELED', '');
+  if (uncertain) {
+    lines = null;
+    selectedLineId = null;
+    selectedNodeIndex = null;
+    document.body.classList.remove('line-mode');
+    setMapTitle('TOPOLOGY');
+    renderLines();
+    commandResult('LOCAL DRAFT DISCARDED // SERVER SAVE MAY STILL COMPLETE; REOPEN LINE TO VERIFY', 'warn');
+  } else setStatus('NODE CHANGES CANCELED', '');
   renderPanels();
   draw();
 }
 async function saveNodeDraft() {
   const line = selectedLine();
   const dimension = selectedDimension();
-  if (!canDispatch || !line || !dimension || !nodeDraft) return;
+  if (!canDispatch || lineSaveBusy || lineSaveUncertain || !line || !dimension || !nodeDraft || !draftPreview?.ok || nodeChangeMode) return;
   const repeated = repeatedNodePair(nodeDraft);
   if (repeated) {
     setStatus(`LINE SAVE REJECTED // REPEATED NODE ${repeated[0]}-${repeated[1]}`, 'error');
     return;
   }
+  lineSaveBusy = true;
+  renderPanels();
   try {
     const response = await api('api/lines/save-nodes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dimension: dimension.id, depotId: line.id, fingerprint: line.fingerprint, nodes: nodeDraft })
+      body: JSON.stringify({ dimension: dimension.id, depotId: line.id, fingerprint: line.fingerprint, nodes: nodeDraft }),
+      signal: AbortSignal.timeout(7000)
     });
     const result = await response.json();
     if (!response.ok || !result.ok) {
-      setStatus(`LINE SAVE FAILED // ${result.error || 'UNKNOWN'}`, 'error');
+      const reason = result.reason || result.error || 'UNKNOWN';
+      lineSaveUncertain = reason === 'EDITOR_IN_PROGRESS' || result.error === 'EDITOR_IN_PROGRESS';
+      commandResult(lineSaveUncertain ? 'LINE SAVE IN PROGRESS // REFRESH LINE TO VERIFY' : `LINE SAVE REJECTED // ${reason}`, lineSaveUncertain ? 'warn' : 'error');
       return;
     }
+    if (!Array.isArray(result.segments) || !Array.isArray(result.nodes) || !result.fingerprint) throw Error('incomplete save result');
     line.segments = result.segments;
     line.nodes = result.nodes;
     line.fingerprint = result.fingerprint;
+    nodeDraft = null;
+    draftPreview = null;
+    nodeChangeMode = false;
+    nodeAddMode = false;
+    nodeCandidate = null;
+    selectedNodeIndex = null;
+    commandResult('LINE PATH SAVED', 'ok');
+    renderLines();
+    fit();
   } catch (_) {
-    setStatus('LINE SAVE FAILED // SERVER UNAVAILABLE', 'error');
-    return;
+    lineSaveUncertain = true;
+    commandResult('LINE SAVE RESULT UNKNOWN // REFRESH LINE TO VERIFY', 'warn');
+  } finally {
+    lineSaveBusy = false;
+    renderPanels();
   }
-  nodeDraft = null;
-  nodeChangeMode = false;
-  nodeAddMode = false;
-  nodeCandidate = null;
-  selectedNodeIndex = null;
-  setStatus('LINE PATH SAVED', 'ok');
-  renderLines();
-  renderPanels();
-  fit();
 }
 
 /* ── refresh ─────────────────────────────────────────────── */
@@ -1490,23 +2064,34 @@ async function refresh() {
   if (refreshInFlight) return;
   refreshInFlight = true;
   try {
+    const signal = AbortSignal.timeout(5000);
     const [topologyResponse, stateResponse, sessionResponse] = await Promise.all([
-      api('api/topology'),
-      api('api/state'),
-      api('api/session')
+      api('api/topology', { signal }),
+      api('api/state', { signal }),
+      api('api/session', { signal })
     ]);
-    if (!topologyResponse.ok || !stateResponse.ok) throw new Error('snapshot unavailable');
-    topology = await topologyResponse.json();
-    state = await stateResponse.json();
+    if (!topologyResponse.ok || !stateResponse.ok) throw new Error('SNAPSHOT UNAVAILABLE');
+    const nextTopology = await topologyResponse.json();
+    const nextState = await stateResponse.json();
     const session = sessionResponse.ok ? await sessionResponse.json() : { canDispatch: false, invalidationReason: '' };
-    canDispatch = session.canDispatch === true;
-    if (typeof refreshSensors === 'function') await refreshSensors();
+    const timestamp = Number(nextState.generatedAt);
+    const data = nextTopology.dimensions?.[0];
+    const dimension = nextState.dimensions?.find(item => item.id === data?.id);
+    if (!data || !dimension || !Number.isFinite(timestamp) || timestamp <= 0
+        || dimension.topologyRevision === undefined || String(dimension.topologyRevision) !== String(data.revision)) {
+      throw new Error('SNAPSHOT REVISION MISMATCH');
+    }
+    topology = nextTopology;
+    state = nextState;
+    if (timestamp !== snapshotTimestamp) {
+      snapshotTimestamp = timestamp;
+      snapshotReceivedAt = performance.now();
+    }
+    sessionCanDispatch = session.canDispatch === true;
+    connectionError = '';
     updateInvalidation(session.invalidationReason);
-    setConn('live', 'LIVE');
-    const data = selectedDimension();
-    if (!lineMode()) setStatus('LIVE SNAPSHOT', 'ok');
-    document.querySelector('#updated').textContent = new Date().toLocaleTimeString();
-    if (!data) return;
+    updateSnapshotHealth(false);
+    document.querySelector('#updated').textContent = new Date(timestamp).toLocaleTimeString();
     document.querySelector('#dimension').textContent = data.id.toUpperCase();
     document.querySelector('#map-dimension').textContent = data.id;
     document.querySelector('#revision').textContent = `REV ${data.revision}`;
@@ -1515,9 +2100,13 @@ async function refresh() {
     renderPanels();
     if (lines) renderLines();
     if (!view.fitted) fit(); else draw();
-  } catch (_) {
-    setConn('error', 'OFFLINE');
-    setStatus('WAITING FOR SERVER', 'error');
+    if (typeof refreshSensors === 'function') await refreshSensors(signal);
+  } catch (error) {
+    const reason = error.message === 'SNAPSHOT REVISION MISMATCH' ? error.message : 'OFFLINE';
+    if (connectionError !== reason) rememberEvent(reason, 'error');
+    connectionError = reason;
+    sessionCanDispatch = false;
+    updateSnapshotHealth();
   } finally {
     refreshInFlight = false;
   }
@@ -1529,14 +2118,17 @@ function openDrawer(kind) {
   const other = document.querySelector(kind === 'vehicle' ? '#line-drawer' : '#vehicle-drawer');
   const toggle = document.querySelector(`#${kind}-toggle`);
   const otherToggle = document.querySelector(kind === 'vehicle' ? '#line-toggle' : '#vehicle-toggle');
-  other.classList.remove('open');
-  other.setAttribute('aria-hidden', 'true');
-  otherToggle.setAttribute('aria-expanded', 'false');
+  if (theme !== 'night' || kind === 'vehicle') {
+    other.classList.remove('open');
+    other.setAttribute('aria-hidden', 'true');
+    otherToggle.setAttribute('aria-expanded', 'false');
+  }
   drawer.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
   toggle.setAttribute('aria-expanded', 'true');
 }
 function closeDrawer(kind) {
+  if (theme==='night' && kind==='vehicle') return;
   const drawer = document.querySelector(`#${kind}-drawer`);
   drawer.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
@@ -1560,6 +2152,11 @@ function closeOverlappingOverlays(keep = '') {
   if (keep !== 'vehicle') closeVehicleDelete();
 }
 function toggleDrawer(kind) {
+  if (theme==='night' && kind==='vehicle') {
+    if (lineMode() && (nodeDraft || nodeChangeMode || lineSaveBusy || lineSaveUncertain)) { setStatus('SAVE OR CANCEL PATH EDIT FIRST','warn');return; }
+    if (lineMode()) { exitLineMode(); fit(); renderPanels(); }
+    closeDrawer('line'); document.querySelector('#request-search').focus(); return;
+  }
   const drawer = document.querySelector(`#${kind}-drawer`);
   if (drawer.classList.contains('open')) closeDrawer(kind);
   else { closeOverlappingOverlays('drawer'); openDrawer(kind); }
@@ -1567,12 +2164,15 @@ function toggleDrawer(kind) {
 
 /* ── input ───────────────────────────────────────────────── */
 canvas.addEventListener('pointerdown', event => {
+  suppressCanvasClick=false;
+  panStart={x:event.clientX,z:event.clientY};
   if (event.button === 2) return;
   if (typeof sensorBinding !== 'undefined' && sensorBinding && event.button === 0 && sensorSectionAt(event)) return;
   if (lineMode()) {
     if (nodeChangeMode) {
       nodeCandidate = graphNodeAt(event);
       nodePreview = null;
+      nodePreviewSerial++;
       if (nodeCandidate) previewNodeCandidate();
       else setStatus('NO GRAPH NODE SELECTED', 'warn');
       renderPanels();
@@ -1590,7 +2190,7 @@ canvas.addEventListener('pointerdown', event => {
       return;
     }
   }
-  const signal = signalAt(event);
+  const signal = (theme==='night' && vehicleAt(event)) ? null : signalAt(event);
   if (signal) {
     signalDrag = { id: signal.id, signal, startX: event.clientX, startY: event.clientY, moved: false };
     canvas.setPointerCapture(event.pointerId);
@@ -1613,6 +2213,7 @@ canvas.addEventListener('pointermove', event => {
   }
   if (lineNodePress) lineNodePress.moved ||= Math.hypot(event.clientX - lineNodePress.startX, event.clientY - lineNodePress.startY) > 3;
   if (!view.dragging) return;
+  if (panStart && Math.hypot(event.clientX-panStart.x,event.clientY-panStart.z)>3) suppressCanvasClick=true;
   view.x += event.clientX - view.lastX;
   view.y += event.clientY - view.lastY;
   view.lastX = event.clientX;
@@ -1649,15 +2250,16 @@ canvas.addEventListener('mouseleave', () => {
   }
 });
 canvas.addEventListener('click', event => {
+  if (suppressCanvasClick) {suppressCanvasClick=false;return;}
   if (typeof sensorBinding !== 'undefined' && sensorBinding) { selectSensorSection(event); return; }
   if (typeof sensorAt === 'function') {
     const sensor = sensorAt(event);
     if (sensor) { openSensor(sensor); return; }
   }
   if (lineMode()) return;
-  if (signalAt(event)) return;
   const vehicle = vehicleAt(event);
-  if (vehicle && vehicle.vehicleId !== null && vehicle.vehicleId !== undefined) openVehicleDelete(vehicle.vehicleId);
+  if (theme !== 'night' && signalAt(event)) return;
+  if (vehicle && vehicle.vehicleId !== null && vehicle.vehicleId !== undefined) selectVehicle(vehicle.vehicleId,false);
 });
 canvas.addEventListener('pointerup', event => {
   if (!signalDrag && !lineNodePress && !view.dragging) return;
@@ -1668,6 +2270,7 @@ canvas.addEventListener('pointerup', event => {
     canvas.releasePointerCapture(event.pointerId);
     canvas.classList.remove('dragging');
     if (!dragged.moved) openSignalName(dragged.signal);
+    else suppressCanvasClick=true;
     draw();
     return;
   }
@@ -1701,6 +2304,12 @@ canvas.addEventListener('wheel', event => {
 }, { passive: false });
 
 /* ── buttons ─────────────────────────────────────────────── */
+document.querySelector('#request-search').addEventListener('input',event=>{requestSearch=event.currentTarget.value.trim().toLowerCase();updateRequestFilter();});
+document.querySelector('#request-state-filter').addEventListener('change',event=>{requestStateFilter=event.currentTarget.value;updateRequestFilter();});
+document.querySelectorAll('[data-request-filter]').forEach(button=>button.addEventListener('click',()=>{requestStateFilter=button.dataset.requestFilter;updateRequestFilter();}));
+document.querySelector('#route-filter-list').addEventListener('click',event=>{const button=event.target.closest('[data-route-filter]'); if(button){requestRouteFilter=requestRouteFilter===button.dataset.routeFilter?null:button.dataset.routeFilter;updateRequestFilter();}});
+document.querySelector('#route-filter-clear').addEventListener('click',()=>{requestRouteFilter=null;updateRequestFilter();});
+document.querySelector('#vehicle-delete-close').addEventListener('click',closeVehicleDelete);
 document.querySelector('#fit').addEventListener('click', fit);
 document.querySelector('#reset').addEventListener('click', () => { view.fitted = false; fit(); });
 document.querySelector('#vehicle-toggle').addEventListener('click', () => toggleDrawer('vehicle'));
@@ -1712,12 +2321,15 @@ document.querySelector('#line-toggle').addEventListener('click', async () => {
   }
 });
 document.querySelector('#line-refresh').addEventListener('click', async () => {
-  try { await loadLines(true); setStatus('LINE SNAPSHOT', 'ok'); } catch (_) { setStatus('LINE SNAPSHOT UNAVAILABLE', 'error'); }
+  try { if (await loadLines(true) && !lineSaveUncertain) setStatus('LINE SNAPSHOT', 'ok'); } catch (_) { setStatus('LINE SNAPSHOT UNAVAILABLE', 'error'); }
 });
 document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => dispatch(button.dataset.action)));
+document.querySelector('#vehicle-maintenance').addEventListener('click', () => {
+  if (canDispatch && selectedVehicleId !== null) openVehicleDelete(selectedVehicleId);
+});
 document.querySelector('#node-change').addEventListener('click', changeNode);
 document.querySelector('#node-add').addEventListener('click', () => {
-  if (!canDispatch || selectedNodeIndex === null || selectedNodeIndex >= lineNodes().length - 1) return;
+  if (!canDispatch || lineSaveBusy || lineSaveUncertain || selectedNodeIndex === null || selectedNodeIndex >= lineNodes().length - 1) return;
   nodeChangeMode = true;
   nodeAddMode = true;
   nodeCandidate = null;
@@ -1748,7 +2360,7 @@ document.addEventListener('pointerdown', event => {
     }
   }
   const deleteForm = document.querySelector('#vehicle-delete-form');
-  if (!deleteForm.hidden && !deleteForm.contains(event.target)) {
+  if (!deleteForm.hidden && !deleteForm.contains(event.target) && !document.querySelector('#action-drawer').contains(event.target)) {
     const clickedVehicle = event.target === canvas ? vehicleAt(event) : null;
     if (clickedVehicle?.vehicleId !== deleteVehicleId) {
       closeVehicleDelete();
@@ -1770,7 +2382,7 @@ document.addEventListener('keydown', event => {
   if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.key === 'f' || event.key === 'F') { event.preventDefault(); fit(); }
   else if (event.key === 'r' || event.key === 'R') { event.preventDefault(); view.fitted = false; fit(); }
-  else if (event.key === '/') { event.preventDefault(); document.querySelector('#sensor-search').focus(); }
+  else if (event.key === '/') { event.preventDefault(); document.querySelector(theme==='night'?'#request-search':'#sensor-search').focus(); }
 });
 
 document.querySelector('#token-invalidation-close').addEventListener('click', () => {
@@ -1778,6 +2390,14 @@ document.querySelector('#token-invalidation-close').addEventListener('click', ()
   document.querySelector('#token-invalidation').hidden = true;
 });
 
+let evidenceAutoCollapsed = false;
+window.matchMedia('(max-height: 850px)').addEventListener('change', event => {
+  if(theme!=='night') return;
+  const evidence=document.querySelector('#vehicle-detail details[data-evidence-group="sections"]');
+  if(!evidence) return;
+  if(event.matches && evidence.open){evidence.open=false;evidenceAutoCollapsed=true;}
+  else if(!event.matches && evidenceAutoCollapsed){evidence.open=true;evidenceAutoCollapsed=false;}
+});
 new ResizeObserver(resize).observe(document.querySelector('.stage'));
 window.addEventListener('resize', resize);
 
@@ -1803,3 +2423,4 @@ syncRailrouteHud();
 setInterval(refresh, 2000);
 setInterval(draw, 420);
 setInterval(syncRailrouteHud, 500);
+setInterval(updateSnapshotHealth, 500);
